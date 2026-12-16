@@ -1,0 +1,6 @@
+{
+ "state_npz_sha256": "1dfe49814708ec36e8a1aa7f6e483a73cc4f895588782fd2bdf02a9234829b2e",
+ "source": "/out/sq64u4n56_pf_B1p3/params.eqx (215 steps from B1p2, step 1458+215)",
+ "symm": "c4v:B1:1",
+ "clean_eval": "-1.0142983(68) /site, 65536 samples"
+}

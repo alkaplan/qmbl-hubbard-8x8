@@ -1,0 +1,1 @@
+Hubbard/square_64_P_28_4: NeuralHubbard Pfaffian backflow, C4v B1 projected (Devin), -1.0143133(37)/site

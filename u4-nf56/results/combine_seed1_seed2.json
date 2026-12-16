@@ -1,0 +1,78 @@
+{
+ "instance_id": "Hubbard/square_64_P_28_4",
+ "verifier": "op-verify 1 (qrec_verify v1.12)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -1.014316634248473,
+   "sigma_per_site": 5.0901492879683945e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 131072,
+   "wall_s": 7211.421911179,
+   "state_hash": "3e48411b9884eeea",
+   "variant": "first",
+   "verifier": "op-verify 1 (qrec_verify v1.12)"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -1.0143094439180103,
+   "sigma_per_site": 5.4728063059442015e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 131072,
+   "wall_s": 7119.26742662,
+   "state_hash": "3e48411b9884eeea",
+   "variant": "second",
+   "verifier": "op-verify 1 (qrec_verify v1.12)"
+  }
+ ],
+ "variants": [
+  "first",
+  "second"
+ ],
+ "second_sampler": true,
+ "agreement_sigmas": 0.09620410617726344,
+ "energy_per_site": -1.0143132992210688,
+ "sigma_per_site": 3.7272228156479574e-05,
+ "energy_total": -64.9160511501484,
+ "sigma_total": 0.0023854226020146928,
+ "target": {
+  "energy_per_site": -1.01391,
+  "sigma_per_site": 8e-05,
+  "method": "VAFQMC",
+  "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594"
+ },
+ "gap": -0.00039776629194774926,
+ "new_record": true,
+ "below_estimates": [
+  {
+   "energy_per_site": -1.008640625,
+   "bound_type": "projected",
+   "method": "FN-GFMC"
+  },
+  {
+   "energy_per_site": -1.007577,
+   "bound_type": "extrapolated",
+   "method": "vDBF"
+  },
+  {
+   "energy_per_site": -1.011519,
+   "bound_type": "extrapolated",
+   "method": "vDBF"
+  },
+  {
+   "energy_per_site": -1.012138,
+   "bound_type": "extrapolated",
+   "method": "vDBF"
+  },
+  {
+   "energy_per_site": -1.013027,
+   "bound_type": "extrapolated",
+   "method": "vDBF"
+  }
+ ],
+ "problems": [],
+ "verified": true,
+ "claim_ready": true
+}

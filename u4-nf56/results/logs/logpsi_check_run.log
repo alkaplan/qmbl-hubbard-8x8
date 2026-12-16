@@ -1,0 +1,5 @@
+# entry python:u4-nf56/qmbl_state.py:build (PF_CHUNK=64 for a CPU run; log psi is chunk-independent)
+ls_host: L=8 nup=28 U=4.0 alpha=0.0 chunk=64
+
+# entry python:u4-nf56/ls_host.py:build with the scored environment variables (PF_CHUNK=64)
+ls_host: L=8 nup=28 U=4.0 alpha=0.0 chunk=64

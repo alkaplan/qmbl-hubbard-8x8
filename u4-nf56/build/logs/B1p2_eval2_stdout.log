@@ -1,0 +1,88 @@
+Wed Dec 16 12:31:07 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:53:00.0 Off |                    0 |
+| N/A   39C    P0             68W /  700W |       4MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+/usr/local/lib/python3.12/site-packages/quantax/state/variational.py:198: UserWarning: The `forward_chunk` is None and low precision is used, so the wave function is evaluated in batches of varying sizes, which may give different results for the same configuration. The state might violate strict variationality.
+  warn(
+symm=c4v:B1:1 chains=1024: thermalised in 29.2 s
+sweep 0: E/N -1.014785 +- 0.000464 (0.4 min)
+sweep 1: E/N -1.014395 +- 0.000352 (0.6 min)
+sweep 2: E/N -1.014227 +- 0.000280 (0.8 min)
+sweep 3: E/N -1.014194 +- 0.000262 (0.9 min)
+sweep 4: E/N -1.014083 +- 0.000233 (1.1 min)
+sweep 5: E/N -1.014078 +- 0.000217 (1.3 min)
+sweep 6: E/N -1.013977 +- 0.000197 (1.5 min)
+sweep 7: E/N -1.013934 +- 0.000183 (1.7 min)
+sweep 8: E/N -1.013987 +- 0.000174 (1.9 min)
+sweep 9: E/N -1.013985 +- 0.000164 (2.1 min)
+sweep 10: E/N -1.013998 +- 0.000155 (2.3 min)
+sweep 11: E/N -1.014090 +- 0.000148 (2.5 min)
+sweep 12: E/N -1.014082 +- 0.000145 (2.7 min)
+sweep 13: E/N -1.014210 +- 0.000158 (2.9 min)
+sweep 14: E/N -1.014159 +- 0.000153 (3.0 min)
+sweep 15: E/N -1.014131 +- 0.000149 (3.2 min)
+sweep 16: E/N -1.014120 +- 0.000144 (3.4 min)
+sweep 17: E/N -1.014091 +- 0.000138 (3.6 min)
+sweep 18: E/N -1.014102 +- 0.000134 (3.8 min)
+sweep 19: E/N -1.014087 +- 0.000132 (4.0 min)
+sweep 20: E/N -1.014124 +- 0.000128 (4.2 min)
+sweep 21: E/N -1.014122 +- 0.000124 (4.4 min)
+sweep 22: E/N -1.014108 +- 0.000121 (4.5 min)
+sweep 23: E/N -1.014132 +- 0.000118 (4.7 min)
+sweep 24: E/N -1.014127 +- 0.000116 (4.9 min)
+sweep 25: E/N -1.014130 +- 0.000113 (5.1 min)
+sweep 26: E/N -1.014141 +- 0.000111 (5.3 min)
+sweep 27: E/N -1.014135 +- 0.000108 (5.5 min)
+sweep 28: E/N -1.014139 +- 0.000106 (5.6 min)
+sweep 29: E/N -1.014148 +- 0.000103 (5.8 min)
+sweep 30: E/N -1.014140 +- 0.000102 (6.0 min)
+sweep 31: E/N -1.014133 +- 0.000099 (6.2 min)
+sweep 32: E/N -1.014147 +- 0.000097 (6.4 min)
+sweep 33: E/N -1.014127 +- 0.000096 (6.6 min)
+sweep 34: E/N -1.014111 +- 0.000095 (6.8 min)
+sweep 35: E/N -1.014119 +- 0.000093 (7.0 min)
+sweep 36: E/N -1.014112 +- 0.000092 (7.1 min)
+sweep 37: E/N -1.014098 +- 0.000091 (7.3 min)
+sweep 38: E/N -1.014085 +- 0.000090 (7.5 min)
+sweep 39: E/N -1.014102 +- 0.000089 (7.7 min)
+sweep 40: E/N -1.014098 +- 0.000088 (7.9 min)
+sweep 41: E/N -1.014086 +- 0.000087 (8.1 min)
+sweep 42: E/N -1.014074 +- 0.000085 (8.3 min)
+sweep 43: E/N -1.014081 +- 0.000085 (8.5 min)
+sweep 44: E/N -1.014115 +- 0.000085 (8.6 min)
+sweep 45: E/N -1.014119 +- 0.000084 (8.8 min)
+sweep 46: E/N -1.014133 +- 0.000082 (9.0 min)
+sweep 47: E/N -1.014113 +- 0.000082 (9.2 min)
+sweep 48: E/N -1.014121 +- 0.000081 (9.4 min)
+sweep 49: E/N -1.014118 +- 0.000079 (9.6 min)
+sweep 50: E/N -1.014114 +- 0.000078 (9.8 min)
+sweep 51: E/N -1.014113 +- 0.000077 (10.0 min)
+sweep 52: E/N -1.014102 +- 0.000077 (10.1 min)
+sweep 53: E/N -1.014103 +- 0.000076 (10.3 min)
+sweep 54: E/N -1.014096 +- 0.000074 (10.5 min)
+sweep 55: E/N -1.014078 +- 0.000074 (10.7 min)
+sweep 56: E/N -1.014089 +- 0.000073 (10.9 min)
+sweep 57: E/N -1.014085 +- 0.000072 (11.1 min)
+sweep 58: E/N -1.014082 +- 0.000072 (11.3 min)
+sweep 59: E/N -1.014097 +- 0.000071 (11.5 min)
+sweep 60: E/N -1.014103 +- 0.000071 (11.6 min)
+sweep 61: E/N -1.014105 +- 0.000070 (11.8 min)
+sweep 62: E/N -1.014101 +- 0.000069 (12.0 min)
+sweep 63: E/N -1.014101 +- 0.000068 (12.2 min)
+{"args": {"LX": 8, "LY": 8, "nup": 28, "U": 4.0, "params": "/out/sq64u4n56_pf_B1p2/params.eqx", "spins": "/out/sq64u4n56_pf_B1p2/spins.npy", "symm": "c4v:B1:1", "chains": 1024, "nmeas": 64, "thermal": 10, "sweep": 2, "chunk": 128, "kernel": true, "max_minutes": 1000000000.0, "outdir": "/out/sq64u4n56_pf_B1p2_eval2"}, "n": 65536, "sweeps": 64, "E_per_site": -1.014101266860962, "E_err": 6.83319813106209e-05, "VarE_per_site": 0.020369399338960648, "E_unweighted_per_site": -1.014101266860962, "r_std": 0.0, "wall_s": 732.340204161}

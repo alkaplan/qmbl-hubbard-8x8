@@ -1,0 +1,24 @@
+Official bundle, QMBL Hubbard/square_64_P_28_4, seeds 1 (first sampler) + 2 (--second); state_hash 3e48411b9884eeea
+Bundle (flat directory, uploaded to the qmbl-lanczos Modal volume as /sq64u4n56_B1p3_official_s{1,2}/bundle):
+  inst.json ls_host.py pf_state.py state.npz state_manifest.json op_verify.py qrec_verify/
+Run: detached Modal .spawn() of run_remote_dir on the deployed qmbl-lanczos app (one H100 80GB per seed), image =
+  verifier pins (Python 3.13, jax[cuda12]==0.8.3, jaxlib 0.8.3, netket 3.22.4) + cupy-cuda12x 14.2.0,
+  nvidia-cuda-nvrtc-cu12 12.9.86, nvidia-cublas-cu12, scipy; image env XLA_PYTHON_CLIENT_PREALLOCATE=false.
+  Spawn call ids: seed 1 fc-01M9ZKS6T860FWHR6VXRZ6BPR6, seed 2 fc-01M9ZKS6TV8DWFZH9H3NEHE0JT.
+Command per seed (reconstructed from the run logs, which print the seed, sampler and the 8.0 h cap; the spawned
+command string itself was not saved):
+  PF_CONV=matmul PF_PFAFF=shrink PF_CHUNK=1024 PF_MIN_CHUNK=64 python -u op_verify.py score --instance-file inst.json \
+    --state python:ls_host.py:build --params state.npz --seed 1 --max-hours 8 --out out/score_1.json
+  ... --seed 2 --second --max-hours 8 --out out/score_2.json
+  python op_verify.py combine --instance-file inst.json score_1.json score_2.json --out entry.json
+state_hash = verifier external.files_sha256 over (ls_host.py, state.npz) -> 3e48411b9884eeea (recomputed locally)
+sha256:
+  state.npz    1dfe49814708ec36e8a1aa7f6e483a73cc4f895588782fd2bdf02a9234829b2e
+  ls_host.py   daf7819f790d24f34c9ab2aa49eeb60134e7eac35339c7d2afb53bec8d731162
+  pf_state.py  8c363b51813fb9e0a26df50eb255c58518a0bcafa8ae9f163a3025aeafc1686f
+  inst.json    1bed2c15b677318779777e34398a40be93b7cf19f9ec10a576c034b3b4aa26e9
+verifier: quantum-many-body-leaderboard/verifier @ 922cbd9e751712b2247d7328967ea5c1f32ec582 (op_verify.py and
+  qrec_verify/ in the bundle identical to that tree)
+code: alkaplan/qmbl-hubbard @ 20f8084bc334384ae1c643b875ffc9960f73d479 (branch devin/1797421491-pf-eval, PR #51):
+  ls_host.py and pf_state.py identical to neuralhubbard/ in that commit
+qmbl_state.py (QMBL entry point) is not part of the scored bundle; see ../README.md.

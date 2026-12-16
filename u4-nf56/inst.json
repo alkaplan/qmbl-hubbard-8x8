@@ -1,0 +1,899 @@
+{
+  "model": "Hubbard",
+  "lattice": "square",
+  "n_sites": 64,
+  "boundary": "P",
+  "params": {
+    "Nf": 28,
+    "U": 4
+  },
+  "instance_id": "Hubbard/square_64_P_28_4",
+  "rows": [
+    {
+      "energy": -64.371,
+      "sigma": 0.002,
+      "energy_variance": 2.79,
+      "dof": 56,
+      "einf": 49,
+      "v_score": 0.012155932378347296,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Jastrow + backflow",
+      "method_as_published": "VMC with uniform BCS pairing (+Jastrow and backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-06, commit c0aae00) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 20,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh: \"../../../../programs/vmc_hubbard/Prep_uniform_wf.x < datprep.d > prep.out\" ; \"../../../../programs/vmc_hubbard/Main_uniform_wf.x < datasvmc.d > VMC.out\" ; \"echo \\\"0 1000 5 0\\\" | .../Energy.x  #energy (<H>/N) + error\" || scripts/Hubbard/square_64_P_28_4/VMC-uniform/datasvmc.d: \"itestr=2\" \"ngen=2000000\" \"nscra=200\" \"&vmc nbra=64\" \"&optimization nbra=64 ... nweight=5000 ibinit=50 ... tau=0.02\" || scripts/Hubbard/square_64_P_28_4/VMC-uniform/datprep.d &wavefunction: iesd=14 iback(1)=1 iback(2)=1 iback(3)=1 iback(4)=1 iesfree=1 ieskin=1 ; &nelectrons nelup=28 neldo=36 || programs/vmc_hubbard/Main_uniform_wf.f: \"np=iesm+iesd+iesh+ibacktot+iesfree+iessw+iesup+ieskin\"; \"c     itestr=2 VMC ... c     itestr=-2 Full Minimizator\"; \"parameter(nx=45,L=270,...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_28_4/VMC-uniform/datasvmc.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_28_4/VMC-uniform/datprep.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L205 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L152 (compute pass 2026-09-24)",
+        "scope": "row",
+        "confidence": "medium",
+        "note": "parameters = np = iesm + iesd + iesh + (iback(1..4)) + iesfree + iessw + iesup + ieskin = 0 + 14 + 0 + 4 + 1 + 0 + 0 + 1 = 20 variational parameters (the code's own formula, Main_uniform_wf.f), matching the 20 optimised values listed in datprep.d after the namelists (Jastrow, backflow, pairing/field and chemical-potential terms, in the order the code reads them; &nelectrons nelup=28 neldo=36; one determinant of backflow orbitals per configuration). The script does NOT optimise: datasvmc.d sets itestr=2 (\"VMC\", measurement with the fixed parameters read from datprep.d; itestr=-2 is the minimiser) and the program README says the input files contain \"the optimal variational parameters\". The run it scripts is one measurement of ngen = 2000000 Monte Carlo generations of nbra = 64 = N single-electron proposals each (one walker, nw=1), from which Energy.x takes bins of 1000 and drops the first 5. The &optimization namelist in the same file (nweight=5000 generations per SR step, ibinit=50, tau=0.02) is not read at itestr=2, and no file states how many optimisation steps produced the parameters, so samples and iterations (per optimisation step, and optimisation steps) are null. Doubt: the Fortran as committed is compiled for nx=45, L=270 (Main_uniform_wf.f parameter statement), so for this 64-site instance the program must be edited and recompiled before the script can run. Searched for the optimisation run: the script, both input files, programs/vmc_hubbard (README, Main_*/Prep_* sources), the VarBench data file and Hubbard/supplements (Imada_group_overview.md, AFQMC.md), the VarBench paper (arXiv:2302.04919, Sec. S3 on VMC). No time is recorded anywhere."
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-06, commit c0aae00) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh)",
+          "reported_as": "VarBench upload c0aae00: -64.371",
+          "location": "VarBench history of Hubbard/square_64_P_28_4.md: 2021-10-06, commit c0aae00",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds no valid cluster, not this instance; the inputs otherwise match it (VB2). Levy et al. quote the 8 x 8 VMC energies as 'VMC [14]' (arXiv:2308.08594 Table I), but the reader found the stored digits only in the upload. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#88 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh",
+        "script": "scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-06, commit c0aae00) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/VMC-uniform/vmc_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/square_64_P_28_4.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -64.553,
+      "sigma": 0.001,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Jastrow + backflow",
+      "method_as_published": "FN on the state above",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "fixed[- ]node|^fn\\b|\\bfn",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-08, commit 0e69c1b) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/FN-uniform/fn_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-08, commit 0e69c1b) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/FN-uniform/fn_hubbard.sh)",
+          "reported_as": "VarBench upload 0e69c1b: -64.553",
+          "location": "VarBench history of Hubbard/square_64_P_28_4.md: 2021-10-08, commit 0e69c1b",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds no valid cluster, not this instance; the inputs otherwise match it (VB2). The reader found the stored digits only in the upload. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#89 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/FN-uniform/fn_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/FN-uniform/fn_hubbard.sh",
+        "script": "scripts/Hubbard/square_64_P_28_4/FN-uniform/fn_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-08, commit 0e69c1b) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_28_4/FN-uniform/fn_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/square_64_P_28_4.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -65.23072,
+      "sigma": 0.00384,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": null,
+      "method_detail": "",
+      "method_as_published": "AFQMC (constrained-path)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594 (Table I, constrained-path AFQMC, a cell without the release-constraint star; the column names AFQMC [17, 18], H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015), as its method references)",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2308.08594 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "−1.01923(6)",
+        "note": "Table I | 8x8=64 sites P; n=0.875 filling => Nf=28 per spin; U=4; catalogue best_per_site for this instance is -1.0086406, so this quoted value is notably lower (stronger) than the current catalogue best",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 6, 013237 (2024), sources/journal/prresearch6-013237.pdf, sha256 6fb243ee; compared arXiv:2308.08594v2 (sources/arxiv/2308.08594v2.pdf, sha256 236ccded): Table I identical cell for cell; pypdf layout mode unless noted",
+          "location": "Table I (p. 013237-4), column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N",
+          "reported_as": "-1.01923(6) (per site, units of t)",
+          "conversion": "-1.01923 x 64 = -65.23072; sigma 0.00006 x 64 = 0.00384",
+          "note": "No release-constraint star on this cell, so constrained-path AFQMC; the methods paragraph says 'Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28,34-36] including self-consistently optimized constraints [37]' (p. 013237-3), i.e. the authors' own run; the value is absent from Ref. [18] (LeBlanc et al. PRX 5, 041041: main text and Data_supplemental.zip searched, no 8x8 AFQMC file) and the starred cells are Ref. [17]'s. bound_type projected is right (not a bound). Fully periodic square lattice (Table I caption 'on a PBC square Hubbard model'); Nf = 28 per spin gives n = 0.87500; U = 4, t' = 0; H = -t sum c^dag c + h.c. + U sum n_up n_dn (Eq. 2), no constant shift. Journal and arXiv v2 values identical. No duplicate on the instance.",
+          "source_entry": "JP10-hubbard-heisenberg#7"
+        }
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "arXiv:1505.02290 (LeBlanc et al., PRX 5, 041041), Sec. II B AFQMC: The second approach we employ, to treat cases where the sign problem does occur, is referred to as the constrained path Monte Carlo method. [...] Both methods obtain the ground state of the Hamiltonian for a supercell of size L x L under twist-averaged boundary conditions. [...] The total projection length is typically beta = 64 in the ground state projection method, although test calculations with imaginary-time lengths several times larger were performed. [...] In the constrained path method, the runs are open-ended and tend to correspond to much larger values of beta. [...] Most calculations reported here use a time-step fixed at Delta tau = 0.01 in units of t. [...] For small systems a large number of Theta values are needed (~200 for 4 x 4 or 6 x 6), but for larger systems, far fewer Theta are required [...] || arXiv:1307.2147 (Shi & Zhang, PRB 88, 125132), Sec. III A (a different 8 x 8 run, N_up = N_dn = 13, U = 4, free projection): The run took ~17 hours on 100 AMD Opteron 2.4GHz cores. [...] Fig. 3/4 captions: The number of walkers was 10^5 [...] The number of walkers is 5 x 10^5, with total 100 separate runs to estimate the error bars. || arXiv:2308.08594 (the citing paper) states nothing about the cost of its refs [17, 18].",
+        "source": "arXiv:1505.02290 Sec. II B (AFQMC method) and Tables IV-V; arXiv:1307.2147 Sec. III A, Fig. 3-4 captions, Tables I-II; arXiv:2308.08594 (citing paper, Sec. I-III), arXiv:1505.02290 (compute pass 2026-09-16)",
+        "scope": "paper",
+        "confidence": "low",
+        "note": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. arXiv:2308.08594, whose own constrained-path runs these are ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), gives no cost for them that the compute pass of 2026-09-16 found. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt."
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.01923(6) (E_AFQMC/N, unstarred = constrained path)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.01923 x 64 = -65.23072; sigma 6e-5 x 64 = 0.00384 (both as stored)",
+          "checked_on": "2026-09-29",
+          "reason": "peer_reviewed is null (M10 'peer_reviewed missing'). Every candidate source is refereed: the quoting paper (Phys. Rev. Research 6, 013237 (2024)) and the two papers the caption cites (Phys. Rev. B 88, 125132 (2013); Phys. Rev. X 5, 041041 (2015)). The value, the 8 x 8 PBC column, Nf and U agree with the quoting paper; bound_type projected is right for an unstarred (constrained-path, no release) AFQMC cell. Its producer is open: see the ambiguous entry.",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#31 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": null
+        },
+        {
+          "field": "reference",
+          "to": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594 (Table I, constrained-path AFQMC, a cell without the release-constraint star; the column names AFQMC [17, 18], H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015), as its method references)",
+          "reported_as": "-1.01923(6) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#32 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#14 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "-1.01923 x 64 = -65.23072; sigma 6e-5 x 64 = 0.00384 (both as stored, unchanged)",
+          "reason": "VP12 asked which calculation produced this cell and at which boundary. Table I of arXiv:2308.08594v2 credits its AFQMC column to [17, 18] and stars the cells that are exact from release-constraint AFQMC [17]; this cell has no star. The reader read neither cited paper's text nor data to contain it: Shi & Zhang (arXiv:1307.2147v3) print 8 x 8 entries at (14,14) and (22,22) only, and LeBlanc et al.'s supplemental data (Caltech authors record k3sdg-d1267) hold densities 0.3, 0.6, 0.8, 0.875 and 1 with no 8 x 8 AFQMC file (their 8 x 8 files are the fixed-node DMC that Table I credits to [18]; their finite-size AFQMC is twist-averaged, arXiv:1505.02290v2 Sec. II). The paper says it obtained constrained-path results itself ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), on the PBC square cluster its caption names, which is this instance. So the number is cited to arXiv:2308.08594 as its own, with [17, 18] named as the method references; a confirmation from S. Zhang would close it. Projected, not a variational bound: no record either way.",
+          "from": "H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015) (AFQMC, cited jointly as refs [17,18] in arXiv:2308.08594)"
+        },
+        {
+          "field": "provenance",
+          "to": "primary",
+          "reported_as": "-1.01923(6) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#32 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#14 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none",
+          "reason": "Follows the reference entry: the cell is arXiv:2308.08594's own constrained-path run, not a quote of [17, 18], so the row is primary.",
+          "from": "secondary"
+        },
+        {
+          "field": "verified.secondary_of",
+          "from": "arXiv:2308.08594",
+          "to": null,
+          "reported_as": "-1.01923(6) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#32 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#14 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none",
+          "reason": "The 2026-09-15 reading named arXiv:2308.08594 as the paper quoting the number; it is the paper that produced it (reference entry), so that reading was of the primary source. Left standing, it would also make the row's own identifier read as a quoting source (paperOf, enrich_sources.mjs)."
+        },
+        {
+          "field": "compute.note",
+          "edit": [
+            "Neither original paper states a cost for this 8 x 8 constrained-path AFQMC energy: the finite-size 8 x 8 doped entries (N = 50 and 56 electrons) are in the supplemental data sets of LeBlanc et al., whose main text gives only the generic AFQMC settings",
+            "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings"
+          ],
+          "reported_as": "-1.01923(6) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#32 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#14 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none (text field)",
+          "reason": "The 2026-09-16 compute pass placed this cell in LeBlanc et al.'s supplemental data; the reader of 2026-10-02 found no 8 x 8 AFQMC file there (see the reference entry). Wording only.",
+          "from": "Neither original paper states a cost for this 8 x 8 constrained-path AFQMC energy: the finite-size 8 x 8 doped entries (N = 50 and 56 electrons) are in the supplemental data sets of LeBlanc et al., whose main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. The citing paper arXiv:2308.08594 quotes the numbers without cost information. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt.",
+          "to": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. The citing paper arXiv:2308.08594 quotes the numbers without cost information. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt."
+        },
+        {
+          "field": "compute.note",
+          "edit": [
+            "The citing paper arXiv:2308.08594 quotes the numbers without cost information.",
+            "arXiv:2308.08594, whose own constrained-path runs these are ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), gives no cost for them that the compute pass of 2026-09-16 found."
+          ],
+          "reported_as": "-1.01923(6) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.875, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#32 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#14 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none (text field)",
+          "reason": "The note called arXiv:2308.08594 the citing paper; it produced the number (reference entry). Wording only; no cost statement is added.",
+          "from": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. The citing paper arXiv:2308.08594 quotes the numbers without cost information. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt.",
+          "to": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. arXiv:2308.08594, whose own constrained-path runs these are ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), gives no cost for them that the compute pass of 2026-09-16 found. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt."
+        }
+      ]
+    },
+    {
+      "energy": -64.89024,
+      "sigma": 0.00512,
+      "energy_variance": 0.6,
+      "dof": 56,
+      "einf": 49,
+      "v_score": 0.0025903965984157657,
+      "method": "VAFQMC",
+      "ansatz": null,
+      "method_detail": "N_l = 4",
+      "method_as_published": "VAFQMC (N_l=4)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2308.08594 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "−1.01391(8)",
+        "note": "Table I | same instance as above; also lower than the current catalogue best_per_site -1.0086406 | variance reported as 0.6, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 6, 013237 (2024), sources/journal/prresearch6-013237.pdf, sha256 6fb243ee; compared arXiv:2308.08594v2 (sources/arxiv/2308.08594v2.pdf, sha256 236ccded): Table I identical cell for cell; pypdf layout mode unless noted",
+          "location": "Table I (p. 013237-4), column 8 x 8, n = 0.875, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "reported_as": "-1.01391(8) (per site, units of t); sigma^2_VAFQMC = 0.6(3)",
+          "conversion": "-1.01391 x 64 = -64.89024; sigma 0.00008 x 64 = 0.00512; variance stored as printed central value 0.6 (caption: sigma^2 = <H^2> - <H>^2, i.e. total Var(H); the main text's 'energy variance per site (<H^2>-<H>^2)/N of less than 1' disagrees with its own caption, unchanged from arXiv v2)",
+          "note": "VAFQMC N_l = 4 (caption), energy measured on ~1e6 fresh samples after optimisation; variational. Fully periodic square lattice (Table I caption 'on a PBC square Hubbard model'); Nf = 28 per spin gives n = 0.87500; U = 4, t' = 0; H = -t sum c^dag c + h.c. + U sum n_up n_dn (Eq. 2), no constant shift. Journal and arXiv v2 values identical. No duplicate on the instance.",
+          "source_entry": "JP10-hubbard-heisenberg#8"
+        }
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 189000,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": 180,
+        "reported_as": "Our implementation utilizes Jax [29] to perform automatic differentiation and sampling, alongside the Optax package [30] for optimization. (...) Optimization generally uses around 180 optimization steps with varying and decaying step size (see appendix); gradients are accumulated with 189,000 samples and parameters are updated using a random step with the computed sign [11]. || After optimization, parameters are selected based on the lowest observed average energy. Using this parameter set, observables such as the local energy and electron occupation are measured with approximately 10^6 samples with a thermalization of 10^3 sweeps. || Most of these parameters are in T_l^sigma, with O(N_l * N^2) parameters. || The step sizes during the first 79 steps of optimization is 0.01 and then is lowered to 0.001 for the remaining 100 steps. The optimal point is selected by the lowest energy during the optimization, normally somewhere after the first 80 steps. Optimization was performed with 126 independent walkers contributing to the total sample collection, while the additional measurement of the optimized parameters used 120 walkers. Each measurement was collected after N * N_l Metropolis updates and values reported in the main text were averaged over walkers and a 1000 sweep thermalization time was used. (...) Variance measurement was performed with an additional 10x samples.",
+        "source": "Sec. II A Implementation Details; Sec. II (parameter scaling); Appendix A Further Computational Details, arXiv:2308.08594 (compute pass 2026-09-16) (compute pass 2026-09-24)",
+        "scope": "paper",
+        "confidence": "medium",
+        "note": "Blanket statements for all VAFQMC (N_l = 4) results; nothing is given per system size. samples = the \"approximately 10^6 samples\" used for the final energy measurement; gradients during optimization used 189,000 samples per step; 126 walkers (optimization) / 120 walkers (measurement); 1000-sweep thermalization; variance measured with 10x more samples. iterations = \"around 180 optimization steps\" (79 at step size 0.01 + 100 at 0.001 per Appendix A). Parameter count not stated, only the scaling O(N_l * N^2), dominated by the T_l^sigma hopping matrices. No hardware, GPU/CPU-hours or wall-clock stated anywhere (JAX + Optax implementation; affiliation Flatiron Institute, no machine named). || route2b-pass 2026-09-24: Parameters: only the scaling is stated (\"Most of these parameters are in T_l^sigma, with O(N_l * N^2) parameters\"; alpha = {lambda_i, tau_l^sigma, t_l^sigma_ij}, T_l not Hermitian). Not countable: whether T_l^sigma is a dense N x N matrix, whether lambda_i is per slice, and whether |phi_0> is optimised are not stated. Searched: arXiv v2 (= PRR 6, 013237 text, Sections II-III, Appendices A-B), GitHub (no code by the authors; icf/vafqmc_afqmc is unrelated). DISAGREEMENT with the stored samples: the paper states \"gradients are accumulated with 189,000 samples\" per optimisation step; the stored samples = 1e6 is the post-optimisation measurement (\"measured with approximately 10^6 samples\"). Kept as stored; per DATA.md (samples per optimisation step) the value should be 189,000. VAFQMC is not a network: a cost model needs N_l = 4 slices, the k = 3 product formula for exp(T), the O(N_l N^3) per-sample cost, 126 walkers x N N_l Metropolis updates per measurement, 189,000 samples x 180 steps. || Ruling 2026-09-24: samples = 189000 per optimisation step as the quoted sentence states; the stored 1e6 was the measurement count."
+      },
+      "error_metrics": {
+        "fields": [
+          "energy_variance"
+        ],
+        "measured_by": "authors",
+        "checked_on": "2026-09-16",
+        "source": "arXiv:2308.08594v2 Table I, row sigma^2_VAFQMC (printed in the paper; the first reading took only the energy row)",
+        "source_file": "sources/2308.08594-table1.json",
+        "reported_as": "\"8x8 n=0.875 U=4\": \"0.6(3)\"",
+        "conversion": "var_as_stored",
+        "note": "Printed 0.6(3), stored as the central value; the error on the variance is not carried. The caption defines sigma^2 = <H^2> - <H>^2, and the VMC variances in the same table equal VarBench's stored values for those rows, so the numbers are already in the stored convention (the main text's \"per site\" wording disagrees with its own table)."
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.01391(8) (E_VAFQMC/N, units of t); sigma^2_VAFQMC = 0.6(3)",
+          "location": "Table I, column 8 x 8, n = 0.875, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.01391 x 64 = -64.89024; sigma 0.00008 x 64 = 0.00512; energy_variance 0.6(3) stored as its central value (total Var(H), see card C7); all equal to the stored values",
+          "checked_on": "2026-09-29",
+          "reason": "arXiv:2308.08594 is published: the abs page (fetched 2026-09-29) gives journal reference 'Phys. Rev. Research 6, 013237 (2024)', DOI 10.1103/PhysRevResearch.6.013237. Answers the M10 flag. Value, sigma, variance, lattice (PBC 8 x 8), Nf = 28 per spin, U, t' = 0 and bound_type variational (fresh 1e6-sample measurement of the optimized state, not an extrapolation) all agree; record row read hardest, own computation ('this work').",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#21 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+          "reported_as": "-1.01391(8) (E_VAFQMC/N, units of t); sigma^2_VAFQMC = 0.6(3)",
+          "location": "Table I, column 8 x 8, n = 0.875, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.01391 x 64 = -64.89024; sigma 0.00008 x 64 = 0.00512; energy_variance 0.6(3) stored as its central value (total Var(H), see card C7); all equal to the stored values",
+          "checked_on": "2026-09-29",
+          "reason": "The stored reference is the bare arXiv id; the row should name the authors, title and venue (the paper is Phys. Rev. Research 6, 013237 (2024)). The new string still contains 'arXiv:2308.08594', so the loader's duplicate check keeps skipping the second copies of these rows (sweep-rows-2026-09-15.json lines 6034-6254, 'VAFQMC (Nl=4)').",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#22 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": "arXiv:2308.08594"
+        }
+      ]
+    },
+    {
+      "energy": -63.0048,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 1e-3, 50 rotations per iteration",
+      "method_as_published": "vDBF eps=1e-3, n_rots=50",
+      "family": "other",
+      "bound_type": "approximate",
+      "bound_type_reason": "corrected: The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.984450 per site printed identically in arXiv v3 and the journal; -0.984450 x 64 (N = 64, Hubbard per site) = -63.0048; stored -63.0048. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.984450",
+        "note": "Table 5, vDBF Energy, eps=1e-3, 1000 iterations | Table 5 caption: energy per site at U/t=4, Ne=56, PBC; mu term inclusion not stated | variance reported as 0.1344, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Energy, eps = 1e-3",
+          "reported_as": "-0.984450 (energy per site, t units)",
+          "conversion": "-0.98445 x 64 = -63.0048",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. raw vDBF energy, approximate. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#10 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "bound_type",
+          "to": "approximate",
+          "reported_as": "Energy: −0.984450 (per site)",
+          "location": "Table 5 (journal Table V), column eps = 1e-3; Table 1 (journal Table I) caption; Sec. II.3.2 and Appendix B Eqs. 26-29",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.984450 x 64 (N = 64, Hubbard per site) = -63.0048",
+          "checked_on": "2026-11-28",
+          "reason": "The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.984450 per site printed identically in arXiv v3 and the journal; -0.984450 x 64 (N = 64, Hubbard per site) = -63.0048; stored -63.0048. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#0 (qmbl-verify 2026-11-28)",
+          "from": "variational"
+        },
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.984450 x 64 (N = 64, Hubbard per site) = -63.0048",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy. RULES.md 6: sampled is read from the source per row. Value check passed: -0.984450 per site printed identically in arXiv v3 and the journal; -0.984450 x 64 (N = 64, Hubbard per site) = -63.0048; stored -63.0048. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#1 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -64.484928,
+      "sigma": 0.000384,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 1e-3, 50 rotations per iteration; extrapolated: variance → 0",
+      "method_as_published": "vDBF eps=1e-3, zero-variance extrapolation",
+      "family": "other",
+      "bound_type": "extrapolated",
+      "bound_type_reason": "zero-variance or bond-dimension extrapolation; not an upper bound (assigned during source reading)",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-1.007577(6)",
+        "note": "Table 5, Extrap. E, eps=1e-3 | as above | variance reported as 0.1344, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Extrap. E, eps = 1e-3",
+          "reported_as": "-1.007577(6) (energy per site, t units)",
+          "conversion": "-1.007577 x 64 = -64.484928; sigma 0.000006 x 64 = 0.000384",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. zero-variance extrapolation; bar = half linear-quadratic difference. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#11 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-1.007577(6) x 64 (N = 64, Hubbard per site) = -64.484928; sigma 6e-6 x 64 = 0.000384",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy or the fit; the bar in parentheses is half the difference between the linear and quadratic zero-variance intercepts (Table caption), a fit-model spread, kept as sigma like other extrapolation uncertainties. RULES.md 6: sampled is read from the source per row. Value check passed: -1.007577(6) per site printed identically in arXiv v3 and the journal; -1.007577(6) x 64 (N = 64, Hubbard per site) = -64.484928; sigma 6e-6 x 64 = 0.000384; stored -64.484928 / 0.000384. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#2 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -63.001536,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 8e-4, 50 rotations per iteration",
+      "method_as_published": "vDBF eps=8e-4, n_rots=50",
+      "family": "other",
+      "bound_type": "approximate",
+      "bound_type_reason": "corrected: The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.984399 per site printed identically in arXiv v3 and the journal; -0.984399 x 64 (N = 64, Hubbard per site) = -63.001536; stored -63.001536. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.984399",
+        "note": "Table 5, vDBF Energy, eps=8e-4 | as above | variance reported as 0.1392, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Energy, eps = 8e-4",
+          "reported_as": "-0.984399 (energy per site, t units)",
+          "conversion": "-0.984399 x 64 = -63.001536",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. raw vDBF energy, approximate. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#12 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "bound_type",
+          "to": "approximate",
+          "reported_as": "Energy: −0.984399 (per site)",
+          "location": "Table 5 (journal Table V), column eps = 8e-4; Table 1 (journal Table I) caption; Sec. II.3.2 and Appendix B Eqs. 26-29",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.984399 x 64 (N = 64, Hubbard per site) = -63.001536",
+          "checked_on": "2026-11-28",
+          "reason": "The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.984399 per site printed identically in arXiv v3 and the journal; -0.984399 x 64 (N = 64, Hubbard per site) = -63.001536; stored -63.001536. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#3 (qmbl-verify 2026-11-28)",
+          "from": "variational"
+        },
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.984399 x 64 (N = 64, Hubbard per site) = -63.001536",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy. RULES.md 6: sampled is read from the source per row. Value check passed: -0.984399 per site printed identically in arXiv v3 and the journal; -0.984399 x 64 (N = 64, Hubbard per site) = -63.001536; stored -63.001536. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#4 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -64.737216,
+      "sigma": 0.000128,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 8e-4, 50 rotations per iteration; extrapolated: variance → 0",
+      "method_as_published": "vDBF eps=8e-4, zero-variance extrapolation",
+      "family": "other",
+      "bound_type": "extrapolated",
+      "bound_type_reason": "zero-variance or bond-dimension extrapolation; not an upper bound (assigned during source reading)",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-1.011519(2)",
+        "note": "Table 5, Extrap. E, eps=8e-4 | as above | variance reported as 0.1392, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Extrap. E, eps = 8e-4",
+          "reported_as": "-1.011519(2) (energy per site, t units)",
+          "conversion": "-1.011519 x 64 = -64.737216; sigma 0.000002 x 64 = 0.000128",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. zero-variance extrapolation. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#13 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-1.011519(2) x 64 (N = 64, Hubbard per site) = -64.737216; sigma 2e-6 x 64 = 0.000128",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy or the fit; the bar in parentheses is half the difference between the linear and quadratic zero-variance intercepts (Table caption), a fit-model spread, kept as sigma like other extrapolation uncertainties. RULES.md 6: sampled is read from the source per row. Value check passed: -1.011519(2) per site printed identically in arXiv v3 and the journal; -1.011519(2) x 64 (N = 64, Hubbard per site) = -64.737216; sigma 2e-6 x 64 = 0.000128; stored -64.737216 / 0.000128. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#5 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -62.94432,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 6e-4, 50 rotations per iteration",
+      "method_as_published": "vDBF eps=6e-4, n_rots=50",
+      "family": "other",
+      "bound_type": "approximate",
+      "bound_type_reason": "corrected: The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.983505 per site printed identically in arXiv v3 and the journal; -0.983505 x 64 (N = 64, Hubbard per site) = -62.94432; stored -62.94432. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.983505",
+        "note": "Table 5, vDBF Energy, eps=6e-4 | as above | variance reported as 0.1451, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Energy, eps = 6e-4",
+          "reported_as": "-0.983505 (energy per site, t units)",
+          "conversion": "-0.983505 x 64 = -62.94432",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. raw vDBF energy, approximate. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#14 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "bound_type",
+          "to": "approximate",
+          "reported_as": "Energy: −0.983505 (per site)",
+          "location": "Table 5 (journal Table V), column eps = 6e-4; Table 1 (journal Table I) caption; Sec. II.3.2 and Appendix B Eqs. 26-29",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.983505 x 64 (N = 64, Hubbard per site) = -62.94432",
+          "checked_on": "2026-11-28",
+          "reason": "The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.983505 per site printed identically in arXiv v3 and the journal; -0.983505 x 64 (N = 64, Hubbard per site) = -62.94432; stored -62.94432. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#6 (qmbl-verify 2026-11-28)",
+          "from": "variational"
+        },
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.983505 x 64 (N = 64, Hubbard per site) = -62.94432",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy. RULES.md 6: sampled is read from the source per row. Value check passed: -0.983505 per site printed identically in arXiv v3 and the journal; -0.983505 x 64 (N = 64, Hubbard per site) = -62.94432; stored -62.94432. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#7 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -64.776832,
+      "sigma": 0.000256,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 6e-4, 50 rotations per iteration; extrapolated: variance → 0",
+      "method_as_published": "vDBF eps=6e-4, zero-variance extrapolation",
+      "family": "other",
+      "bound_type": "extrapolated",
+      "bound_type_reason": "zero-variance or bond-dimension extrapolation; not an upper bound (assigned during source reading)",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-1.012138(4)",
+        "note": "Table 5, Extrap. E, eps=6e-4 | as above | variance reported as 0.1451, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Extrap. E, eps = 6e-4",
+          "reported_as": "-1.012138(4) (energy per site, t units)",
+          "conversion": "-1.012138 x 64 = -64.776832; sigma 0.000004 x 64 = 0.000256",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. zero-variance extrapolation. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#15 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-1.012138(4) x 64 (N = 64, Hubbard per site) = -64.776832; sigma 4e-6 x 64 = 0.000256",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy or the fit; the bar in parentheses is half the difference between the linear and quadratic zero-variance intercepts (Table caption), a fit-model spread, kept as sigma like other extrapolation uncertainties. RULES.md 6: sampled is read from the source per row. Value check passed: -1.012138(4) per site printed identically in arXiv v3 and the journal; -1.012138(4) x 64 (N = 64, Hubbard per site) = -64.776832; sigma 4e-6 x 64 = 0.000256; stored -64.776832 / 0.000256. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#8 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -62.881408,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 4e-4, 50 rotations per iteration",
+      "method_as_published": "vDBF eps=4e-4, n_rots=50",
+      "family": "other",
+      "bound_type": "approximate",
+      "bound_type_reason": "corrected: The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.982522 per site printed identically in arXiv v3 and the journal; -0.982522 x 64 (N = 64, Hubbard per site) = -62.881408; stored -62.881408. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.982522",
+        "note": "Table 5, vDBF Energy, eps=4e-4 | as above | variance reported as 0.1517, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Energy, eps = 4e-4",
+          "reported_as": "-0.982522 (energy per site, t units)",
+          "conversion": "-0.982522 x 64 = -62.881408",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. raw vDBF energy, approximate. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#16 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "bound_type",
+          "to": "approximate",
+          "reported_as": "Energy: −0.982522 (per site)",
+          "location": "Table 5 (journal Table V), column eps = 4e-4; Table 1 (journal Table I) caption; Sec. II.3.2 and Appendix B Eqs. 26-29",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.982522 x 64 (N = 64, Hubbard per site) = -62.881408",
+          "checked_on": "2026-11-28",
+          "reason": "The vDBF 'Energy' is the reference-state expectation <0|H^(N)|0> of the Hamiltonian after N Pauli rotations with coefficient truncation after each one (Algorithm 1 line 19, 'clip'); after the first truncation it is not <psi|H|psi> for any state, so it is not an upper bound. The authors say so: 'note that while vDBF is variational in principle, coefficient truncation removes the strict-upper bound in practice' (journal Table I caption), and 'these guarantees do not transfer as a formal theorem to our deterministic, truncated implementation' (Sec. II.2). Appendix D adds that single Pauli-string rotations do not conserve particle number or Sz. RULES.md 4: a number built on a fixed approximation with an error of unknown sign is 'approximate'. Alternative for the ruling: hold it, as for the cluster-approximation PEPS of arXiv:2610.30321 (2026-11-11), which was neither a bound nor an extrapolation. Value check passed: -0.982522 per site printed identically in arXiv v3 and the journal; -0.982522 x 64 (N = 64, Hubbard per site) = -62.881408; stored -62.881408. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#9 (qmbl-verify 2026-11-28)",
+          "from": "variational"
+        },
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-0.982522 x 64 (N = 64, Hubbard per site) = -62.881408",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy. RULES.md 6: sampled is read from the source per row. Value check passed: -0.982522 per site printed identically in arXiv v3 and the journal; -0.982522 x 64 (N = 64, Hubbard per site) = -62.881408; stored -62.881408. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#10 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    },
+    {
+      "energy": -64.833728,
+      "sigma": 0.000192,
+      "energy_variance": null,
+      "dof": 56,
+      "einf": 49,
+      "v_score": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 4e-4, 50 rotations per iteration; extrapolated: variance → 0",
+      "method_as_published": "vDBF eps=4e-4, zero-variance extrapolation",
+      "family": "other",
+      "bound_type": "extrapolated",
+      "bound_type_reason": "zero-variance or bond-dimension extrapolation; not an upper bound (assigned during source reading)",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-26",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-26",
+        "method": "source text of arXiv:2511.21651 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-1.013027(3)",
+        "note": "Table 5, Extrap. E, eps=4e-4 | as above | variance reported as 0.1517, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-12-02",
+          "scope": "value",
+          "method": "PRX Quantum 7, 043022 (2026), DOI 10.1103/kq3v-whcq: publisher PDF from journals.aps.org (open access, HTTP 200), sources/JP4/PRXQ-kq3v-whcq.pdf, pypdf layout mode (stream parsing budget raised; pages 9, 18, 19 otherwise fail); cross-read arXiv:2511.21651v3 HTML (repo sources/2511.21651.html), same digits; version: PRX Quantum 7, 043022 (2026) (journal); arXiv:2511.21651v3 identical",
+          "location": "Table V (doped 8 x 8, U/t = 4, Ne = 56, PBC), vDBF Extrap. E, eps = 4e-4",
+          "reported_as": "-1.013027(3) (energy per site, t units)",
+          "conversion": "-1.013027 x 64 = -64.833728; sigma 0.000003 x 64 = 0.000192",
+          "note": "Sec. III C 3: 'periodic 8 x 8 lattice with 56 electrons, equally divided between the two spin sectors' (28 up, 28 down); Eq. 24 carries -mu sum n, mu printed only for the half-filled clusters (mu = U/2); the doped energies are compared in the same table with VAFQMC -1.013910, VMC -1.00579, FN -1.01153, AFQMC -1.01923 (standard U n_up n_dn form) and the printed Error column reproduces from them ((1.013910 - 1.007577)/1.013910 = 0.625%), so no mu N term is in the printed energies. All four runs 1000 iterations, n_rots = 50. zero-variance extrapolation. Variance row (0.1344 ... 0.1517) is the variance of the truncated transformed Hamiltonian on the reference state, labelled Variance/site in Table III; left unstored. Journal and arXiv v3 print the same digits.",
+          "source_entry": "JP4-heisenberg-hubbard-j1j2-molecule#17 (qmbl-verify 2026-12-02, journal versions)"
+        }
+      },
+      "corrections": [
+        {
+          "field": "sampled",
+          "to": false,
+          "reported_as": "our deterministic vDBF approach allows for scalable classical simulation of much larger systems",
+          "location": "Sec. II.2 (arXiv v3; journal p. 4)",
+          "version_read": "arXiv:2511.21651v3 (arXiv HTML, parsed with node) and PRX Quantum 7, 043022 (2026) publisher PDF (pypdf, per-page plain and layout modes; pages 9, 18, 19 failed in plain mode, Table V read on its page in plain mode)",
+          "conversion": "-1.013027(3) x 64 (N = 64, Hubbard per site) = -64.833728; sigma 3e-6 x 64 = 0.000192",
+          "checked_on": "2026-11-28",
+          "reason": "vDBF is a deterministic Pauli-propagation calculation: no Monte Carlo sampling enters the energy or the fit; the bar in parentheses is half the difference between the linear and quadratic zero-variance intercepts (Table caption), a fit-model spread, kept as sigma like other extrapolation uncertainties. RULES.md 6: sampled is read from the source per row. Value check passed: -1.013027(3) per site printed identically in arXiv v3 and the journal; -1.013027(3) x 64 (N = 64, Hubbard per site) = -64.833728; sigma 3e-6 x 64 = 0.000192; stored -64.833728 / 0.000192. Instance agrees: 8x8 periodic, 56 electrons = 28 up + 28 down, U/t = 4; the printed energies are mu-free (they sit 0.09-0.63% from the mu-free VAFQMC -1.013910 in the same table).",
+          "source_entry": "RP3-hubbard-j1j2-heisenberg-heg2d#11 (qmbl-verify 2026-11-28)",
+          "from": true
+        }
+      ],
+      "sampled": false
+    }
+  ],
+  "coverage": [
+    {
+      "checked_on": "2026-09-15",
+      "method": "table harvest of cached arXiv sources (match_tables.mjs --all), every matched paper read for this instance",
+      "screened": [
+        "arXiv:2404.07869",
+        "arXiv:2502.17144",
+        "arXiv:2507.01856",
+        "arXiv:2507.10705",
+        "arXiv:2511.12551",
+        "arXiv:2604.25775",
+        "arXiv:2606.00924",
+        "arXiv:2607.00398"
+      ],
+      "found": 0,
+      "note": "Only papers whose tables matched the instance by size were read; not a citation screen."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the arXiv:2302.04919 benchmark instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 61,
+      "found": 1,
+      "note": "116 citing works, 116 on arXiv, 115 fetched; 61 read in full, 54 excluded by a text filter (no energy to four decimals, or no QMBL model named). Energies from: arXiv:2511.21651."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the Hubbard-square instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 26,
+      "found": 1,
+      "note": "53 citing works, 53 on arXiv, 53 fetched; 26 read in full, 27 excluded by a text filter (no energy to four decimals, or no QMBL model named). Energies from: arXiv:2511.21651."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "method": "citation screen of the seed papers of the multi-2302_04919 instances, restricted to citing works dated before 2024 whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened": [
+        "arXiv:2303.06672",
+        "arXiv:2303.14108",
+        "arXiv:2210.05871",
+        "arXiv:2306.16877",
+        "arXiv:2308.07669"
+      ],
+      "found": 0,
+      "note": "10 citing works, 10 on arXiv, 10 fetched; 5 read in full, 5 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    }
+  ],
+  "url": "https://qmbl.org/i/Hubbard/square_64_P_28_4/",
+  "per_site_divisor": 64,
+  "per_site_label": "E/site",
+  "best": {
+    "exact": null,
+    "variational": {
+      "energy": -64.89024,
+      "sigma": 0.00512,
+      "method": "VAFQMC",
+      "ansatz": null,
+      "method_detail": "N_l = 4",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+      "bound_type": "variational",
+      "energy_per_site": -1.01391
+    },
+    "projected": {
+      "energy": -65.23072,
+      "sigma": 0.00384,
+      "method": "CP-AFQMC",
+      "ansatz": null,
+      "method_detail": "",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594 (Table I, constrained-path AFQMC, a cell without the release-constraint star; the column names AFQMC [17, 18], H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015), as its method references)",
+      "bound_type": "projected",
+      "energy_per_site": -1.01923
+    },
+    "extrapolated": {
+      "energy": -64.833728,
+      "sigma": 0.000192,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 4e-4, 50 rotations per iteration; extrapolated: variance → 0",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "bound_type": "extrapolated",
+      "energy_per_site": -1.013027
+    },
+    "approximate": {
+      "energy": -63.0048,
+      "sigma": null,
+      "method": "vDBF",
+      "ansatz": null,
+      "method_detail": "ε = 1e-3, 50 rotations per iteration",
+      "reference": "Pauli Propagation Enables Fast Classical Simulation of Strongly Correlated Quantum Systems, PRX Quantum, arXiv:2511.21651",
+      "bound_type": "approximate",
+      "energy_per_site": -0.98445
+    },
+    "below_exact": []
+  },
+  "no_best_reason": null,
+  "record": {
+    "energy": -65.23072,
+    "sigma": 0.00384,
+    "method": "CP-AFQMC",
+    "ansatz": null,
+    "method_detail": "",
+    "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594 (Table I, constrained-path AFQMC, a cell without the release-constraint star; the column names AFQMC [17, 18], H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015), as its method references)",
+    "bound_type": "projected",
+    "energy_per_site": -1.01923
+  },
+  "no_record_reason": null
+}

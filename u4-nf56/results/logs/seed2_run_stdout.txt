@@ -1,0 +1,12 @@
+[score] Hubbard/square_64_P_28_4: second sampler: hop (graph distance <= 2) 0.50 + site exchange 0.50, 128 chains; budget 131072 samples; cap 8.0 h; seed 2
+[score] burn-in 256/256 sweeps per chain, 0.1 min
+[score] local-energy check (block 0): max |dE| 0.00e+00, pass True
+[score] 16384 samples, 15.0 min, E_total -64.920004, sigma_total 0.00889
+[score] 32768 samples, 29.8 min, E_total -64.920493, sigma_total 0.00657
+[score] 49152 samples, 44.6 min, E_total -64.921332, sigma_total 0.0061
+[score] 65536 samples, 59.4 min, E_total -64.918134, sigma_total 0.0048
+[score] 81920 samples, 74.2 min, E_total -64.917126, sigma_total 0.0043
+[score] 98304 samples, 89.0 min, E_total -64.916048, sigma_total 0.00427
+[score] 114688 samples, 103.8 min, E_total -64.914425, sigma_total 0.00421
+[score] 131072 samples, 118.7 min, E_total -64.915804, sigma_total 0.0035
+[score] E/site -1.01430944 +- 5.5e-05, status warn, qualified True, 131072 samples, 1.98 h
