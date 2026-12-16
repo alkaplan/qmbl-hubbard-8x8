@@ -1,0 +1,71 @@
+Wed Dec 16 11:23:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:B9:00.0 Off |                    0 |
+| N/A   35C    P0             67W /  700W |       4MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+/usr/local/lib/python3.12/site-packages/quantax/state/variational.py:198: UserWarning: The `forward_chunk` is None and low precision is used, so the wave function is evaluated in batches of varying sizes, which may give different results for the same configuration. The state might violate strict variationality.
+  warn(
+symm=None chains=1024: thermalised in 8.5 s
+sweep 0: n=1024 <g>/<e^2> 0.99989 E0/N -1.13006 E_LS/N -1.13055 (alpha 0.0179) sample 0.1s eloc 56.0s (143 conn/sample, 381010 psi evals/s approx, 10371 unique/sample)
+sweep 1: n=2048 <g>/<e^2> 0.99990 E0/N -1.13010 E_LS/N -1.13067 (alpha 0.0176) sample 0.1s eloc 46.0s (144 conn/sample, 419115 psi evals/s approx, 10395 unique/sample)
+sweep 2: n=3072 <g>/<e^2> 0.99995 E0/N -1.12998 E_LS/N -1.13079 (alpha 0.0168) sample 0.1s eloc 44.8s (144 conn/sample, 436152 psi evals/s approx, 10381 unique/sample)
+sweep 3: n=4096 <g>/<e^2> 0.99998 E0/N -1.12972 E_LS/N -1.13071 (alpha 0.0163) sample 0.1s eloc 42.6s (144 conn/sample, 450905 psi evals/s approx, 10386 unique/sample)
+sweep 4: n=5120 <g>/<e^2> 0.99998 E0/N -1.12968 E_LS/N -1.13094 (alpha 0.0160) sample 0.1s eloc 41.8s (144 conn/sample, 461651 psi evals/s approx, 10382 unique/sample)
+sweep 5: n=6144 <g>/<e^2> 0.99986 E0/N -1.12978 E_LS/N -1.13119 (alpha 0.0165) sample 0.1s eloc 43.0s (144 conn/sample, 467282 psi evals/s approx, 10385 unique/sample)
+sweep 6: n=7168 <g>/<e^2> 0.99988 E0/N -1.12977 E_LS/N -1.13107 (alpha 0.0165) sample 0.1s eloc 42.7s (144 conn/sample, 471477 psi evals/s approx, 10381 unique/sample)
+sweep 7: n=8192 <g>/<e^2> 0.99988 E0/N -1.12978 E_LS/N -1.13098 (alpha 0.0166) sample 0.1s eloc 41.9s (144 conn/sample, 476018 psi evals/s approx, 10384 unique/sample)
+sweep 8: n=9216 <g>/<e^2> 0.99990 E0/N -1.12969 E_LS/N -1.13094 (alpha 0.0165) sample 0.1s eloc 39.2s (144 conn/sample, 482573 psi evals/s approx, 10381 unique/sample)
+sweep 9: n=10240 <g>/<e^2> 0.99991 E0/N -1.12972 E_LS/N -1.13091 (alpha 0.0165) sample 0.1s eloc 39.4s (144 conn/sample, 488105 psi evals/s approx, 10385 unique/sample)
+sweep 10: n=11264 <g>/<e^2> 0.99993 E0/N -1.12963 E_LS/N -1.13090 (alpha 0.0164) sample 0.1s eloc 42.1s (144 conn/sample, 490023 psi evals/s approx, 10390 unique/sample)
+sweep 11: n=12288 <g>/<e^2> 0.99993 E0/N -1.12963 E_LS/N -1.13090 (alpha 0.0163) sample 0.1s eloc 40.4s (144 conn/sample, 493000 psi evals/s approx, 10389 unique/sample)
+sweep 12: n=13312 <g>/<e^2> 0.99994 E0/N -1.12960 E_LS/N -1.13090 (alpha 0.0163) sample 0.1s eloc 40.6s (144 conn/sample, 495297 psi evals/s approx, 10387 unique/sample)
+sweep 13: n=14336 <g>/<e^2> 0.99994 E0/N -1.12962 E_LS/N -1.13084 (alpha 0.0163) sample 0.1s eloc 40.8s (144 conn/sample, 497266 psi evals/s approx, 10387 unique/sample)
+sweep 14: n=15360 <g>/<e^2> 0.99995 E0/N -1.12960 E_LS/N -1.13086 (alpha 0.0162) sample 0.1s eloc 40.5s (144 conn/sample, 499139 psi evals/s approx, 10387 unique/sample)
+sweep 15: n=16384 <g>/<e^2> 0.99995 E0/N -1.12960 E_LS/N -1.13084 (alpha 0.0163) sample 0.1s eloc 39.4s (144 conn/sample, 501621 psi evals/s approx, 10387 unique/sample)
+sweep 16: n=17408 <g>/<e^2> 0.99996 E0/N -1.12957 E_LS/N -1.13084 (alpha 0.0162) sample 0.1s eloc 40.2s (144 conn/sample, 503287 psi evals/s approx, 10386 unique/sample)
+sweep 17: n=18432 <g>/<e^2> 0.99996 E0/N -1.12956 E_LS/N -1.13083 (alpha 0.0162) sample 0.1s eloc 40.4s (144 conn/sample, 504622 psi evals/s approx, 10386 unique/sample)
+sweep 18: n=19456 <g>/<e^2> 0.99997 E0/N -1.12951 E_LS/N -1.13085 (alpha 0.0161) sample 0.1s eloc 38.1s (144 conn/sample, 507267 psi evals/s approx, 10385 unique/sample)
+sweep 19: n=20480 <g>/<e^2> 0.99998 E0/N -1.12952 E_LS/N -1.13088 (alpha 0.0161) sample 0.1s eloc 37.3s (144 conn/sample, 510106 psi evals/s approx, 10384 unique/sample)
+sweep 20: n=21504 <g>/<e^2> 0.99998 E0/N -1.12953 E_LS/N -1.13089 (alpha 0.0161) sample 0.1s eloc 37.6s (144 conn/sample, 512598 psi evals/s approx, 10384 unique/sample)
+sweep 21: n=22528 <g>/<e^2> 0.99997 E0/N -1.12954 E_LS/N -1.13088 (alpha 0.0161) sample 0.1s eloc 37.1s (144 conn/sample, 515131 psi evals/s approx, 10384 unique/sample)
+sweep 22: n=23552 <g>/<e^2> 0.99998 E0/N -1.12955 E_LS/N -1.13087 (alpha 0.0161) sample 0.1s eloc 37.3s (144 conn/sample, 517376 psi evals/s approx, 10384 unique/sample)
+sweep 23: n=24576 <g>/<e^2> 0.99998 E0/N -1.12953 E_LS/N -1.13087 (alpha 0.0161) sample 0.1s eloc 36.7s (144 conn/sample, 519673 psi evals/s approx, 10381 unique/sample)
+sweep 24: n=25600 <g>/<e^2> 0.99998 E0/N -1.12952 E_LS/N -1.13085 (alpha 0.0161) sample 0.1s eloc 36.9s (144 conn/sample, 521828 psi evals/s approx, 10382 unique/sample)
+sweep 25: n=26624 <g>/<e^2> 0.99998 E0/N -1.12951 E_LS/N -1.13085 (alpha 0.0160) sample 0.1s eloc 37.2s (144 conn/sample, 523750 psi evals/s approx, 10384 unique/sample)
+sweep 26: n=27648 <g>/<e^2> 0.99998 E0/N -1.12951 E_LS/N -1.13084 (alpha 0.0160) sample 0.1s eloc 37.8s (144 conn/sample, 525288 psi evals/s approx, 10387 unique/sample)
+sweep 27: n=28672 <g>/<e^2> 0.99998 E0/N -1.12953 E_LS/N -1.13084 (alpha 0.0161) sample 0.1s eloc 37.4s (144 conn/sample, 526833 psi evals/s approx, 10387 unique/sample)
+sweep 28: n=29696 <g>/<e^2> 0.99998 E0/N -1.12956 E_LS/N -1.13081 (alpha 0.0161) sample 0.1s eloc 37.3s (144 conn/sample, 528449 psi evals/s approx, 10390 unique/sample)
+sweep 29: n=30720 <g>/<e^2> 0.99998 E0/N -1.12957 E_LS/N -1.13083 (alpha 0.0161) sample 0.1s eloc 37.4s (144 conn/sample, 529828 psi evals/s approx, 10391 unique/sample)
+sweep 30: n=31744 <g>/<e^2> 0.99998 E0/N -1.12956 E_LS/N -1.13082 (alpha 0.0161) sample 0.1s eloc 36.2s (144 conn/sample, 531632 psi evals/s approx, 10392 unique/sample)
+sweep 31: n=32768 <g>/<e^2> 0.99998 E0/N -1.12959 E_LS/N -1.13084 (alpha 0.0161) sample 0.1s eloc 37.4s (144 conn/sample, 532738 psi evals/s approx, 10391 unique/sample)
+sweep 32: n=33792 <g>/<e^2> 0.99998 E0/N -1.12956 E_LS/N -1.13083 (alpha 0.0160) sample 0.1s eloc 37.7s (144 conn/sample, 533709 psi evals/s approx, 10391 unique/sample)
+sweep 33: n=34816 <g>/<e^2> 0.99998 E0/N -1.12952 E_LS/N -1.13084 (alpha 0.0160) sample 0.1s eloc 36.0s (144 conn/sample, 535219 psi evals/s approx, 10390 unique/sample)
+sweep 34: n=35840 <g>/<e^2> 0.99998 E0/N -1.12952 E_LS/N -1.13082 (alpha 0.0161) sample 0.1s eloc 38.4s (144 conn/sample, 535826 psi evals/s approx, 10390 unique/sample)
+sweep 35: n=36864 <g>/<e^2> 0.99999 E0/N -1.12951 E_LS/N -1.13083 (alpha 0.0160) sample 0.1s eloc 39.2s (144 conn/sample, 536039 psi evals/s approx, 10389 unique/sample)
+sweep 36: n=37888 <g>/<e^2> 0.99999 E0/N -1.12952 E_LS/N -1.13086 (alpha 0.0160) sample 0.1s eloc 38.9s (144 conn/sample, 536443 psi evals/s approx, 10391 unique/sample)
+sweep 37: n=38912 <g>/<e^2> 0.99999 E0/N -1.12950 E_LS/N -1.13086 (alpha 0.0160) sample 0.1s eloc 38.2s (144 conn/sample, 537057 psi evals/s approx, 10391 unique/sample)
+sweep 38: n=39936 <g>/<e^2> 0.99999 E0/N -1.12949 E_LS/N -1.13085 (alpha 0.0159) sample 0.1s eloc 38.0s (144 conn/sample, 537725 psi evals/s approx, 10393 unique/sample)
+sweep 39: n=40960 <g>/<e^2> 0.99999 E0/N -1.12949 E_LS/N -1.13083 (alpha 0.0160) sample 0.1s eloc 36.6s (144 conn/sample, 538825 psi evals/s approx, 10393 unique/sample)
+sweep 40: n=41984 <g>/<e^2> 1.00000 E0/N -1.12949 E_LS/N -1.13084 (alpha 0.0159) sample 0.1s eloc 37.3s (144 conn/sample, 539578 psi evals/s approx, 10393 unique/sample)
+sweep 41: n=43008 <g>/<e^2> 1.00000 E0/N -1.12949 E_LS/N -1.13083 (alpha 0.0159) sample 0.1s eloc 37.1s (144 conn/sample, 540378 psi evals/s approx, 10393 unique/sample)
+sweep 42: n=44032 <g>/<e^2> 1.00000 E0/N -1.12949 E_LS/N -1.13084 (alpha 0.0159) sample 0.1s eloc 36.7s (144 conn/sample, 541317 psi evals/s approx, 10393 unique/sample)
+sweep 43: n=45056 <g>/<e^2> 1.00000 E0/N -1.12948 E_LS/N -1.13083 (alpha 0.0159) sample 0.1s eloc 36.0s (144 conn/sample, 542394 psi evals/s approx, 10393 unique/sample)
+sweep 44: n=46080 <g>/<e^2> 1.00000 E0/N -1.12948 E_LS/N -1.13086 (alpha 0.0159) sample 0.1s eloc 37.2s (144 conn/sample, 543085 psi evals/s approx, 10393 unique/sample)
+sweep 45: n=47104 <g>/<e^2> 1.00000 E0/N -1.12947 E_LS/N -1.13087 (alpha 0.0159) sample 0.1s eloc 37.5s (144 conn/sample, 543598 psi evals/s approx, 10392 unique/sample)
+stopping at sweep 46: --max-minutes
+{"args": {"LX": 8, "LY": 8, "nup": 25, "U": 4.0, "params": "/out/sq64u4n50_pf_b4/params.eqx", "spins": "/out/sq64u4n50_pf_b4/spins.npy", "symm": null, "chains": 1024, "nmeas": 200, "thermal": 10, "sweep": 2, "cb": 32, "chunk": 1024, "kernel": true, "max_minutes": 30.0, "dedup": true, "eval_block": 8192, "outdir": "/out/sq64u4n50_lsd_b4"}, "n": 47104, "alpha": 0.015906701446680518, "conn_per_sample": 143.65349014945653, "E0_per_site": -1.129472938965091, "E0_err": 6.587914715304662e-05, "ELS_per_site": -1.1308684438448475, "ELS_err": 7.040063741807946e-05, "VarE0_per_site": 0.013271800732133441, "wall_s": 1813.4041029480002}

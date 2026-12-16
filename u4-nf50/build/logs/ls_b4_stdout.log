@@ -1,0 +1,82 @@
+Wed Dec 16 11:02:12 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:53:00.0 Off |                    0 |
+| N/A   28C    P0             69W /  700W |       4MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+/usr/local/lib/python3.12/site-packages/quantax/state/variational.py:198: UserWarning: The `forward_chunk` is None and low precision is used, so the wave function is evaluated in batches of varying sizes, which may give different results for the same configuration. The state might violate strict variationality.
+  warn(
+symm=None chains=1024: thermalised in 8.4 s
+sweep 0: n=1024 <g>/<e^2> 1.00008 E0/N -1.12901 E_LS/N -1.13102 (alpha 0.0158) sample 0.2s eloc 142.5s (144 conn/sample, 150706 psi evals/s approx)
+sweep 1: n=2048 <g>/<e^2> 1.00000 E0/N -1.12918 E_LS/N -1.13057 (alpha 0.0161) sample 0.1s eloc 95.6s (144 conn/sample, 179880 psi evals/s approx)
+sweep 2: n=3072 <g>/<e^2> 1.00003 E0/N -1.12930 E_LS/N -1.13081 (alpha 0.0158) sample 0.1s eloc 84.2s (144 conn/sample, 199112 psi evals/s approx)
+sweep 3: n=4096 <g>/<e^2> 1.00003 E0/N -1.12927 E_LS/N -1.13075 (alpha 0.0157) sample 0.1s eloc 74.6s (144 conn/sample, 215733 psi evals/s approx)
+sweep 4: n=5120 <g>/<e^2> 1.00003 E0/N -1.12926 E_LS/N -1.13064 (alpha 0.0157) sample 0.1s eloc 66.2s (144 conn/sample, 231114 psi evals/s approx)
+sweep 5: n=6144 <g>/<e^2> 1.00004 E0/N -1.12926 E_LS/N -1.13067 (alpha 0.0157) sample 0.1s eloc 59.5s (144 conn/sample, 245784 psi evals/s approx)
+sweep 6: n=7168 <g>/<e^2> 1.00005 E0/N -1.12931 E_LS/N -1.13074 (alpha 0.0156) sample 0.1s eloc 68.3s (144 conn/sample, 253739 psi evals/s approx)
+sweep 7: n=8192 <g>/<e^2> 1.00004 E0/N -1.12940 E_LS/N -1.13079 (alpha 0.0156) sample 0.1s eloc 68.0s (144 conn/sample, 260022 psi evals/s approx)
+sweep 8: n=9216 <g>/<e^2> 1.00003 E0/N -1.12938 E_LS/N -1.13077 (alpha 0.0158) sample 0.1s eloc 66.3s (144 conn/sample, 265660 psi evals/s approx)
+sweep 9: n=10240 <g>/<e^2> 1.00003 E0/N -1.12939 E_LS/N -1.13074 (alpha 0.0158) sample 0.1s eloc 69.2s (144 conn/sample, 269163 psi evals/s approx)
+sweep 10: n=11264 <g>/<e^2> 1.00004 E0/N -1.12935 E_LS/N -1.13077 (alpha 0.0157) sample 0.1s eloc 52.4s (144 conn/sample, 277799 psi evals/s approx)
+sweep 11: n=12288 <g>/<e^2> 1.00003 E0/N -1.12931 E_LS/N -1.13074 (alpha 0.0158) sample 0.1s eloc 60.0s (144 conn/sample, 283067 psi evals/s approx)
+sweep 12: n=13312 <g>/<e^2> 1.00003 E0/N -1.12934 E_LS/N -1.13075 (alpha 0.0158) sample 0.1s eloc 57.3s (144 conn/sample, 288492 psi evals/s approx)
+sweep 13: n=14336 <g>/<e^2> 1.00003 E0/N -1.12931 E_LS/N -1.13068 (alpha 0.0159) sample 0.1s eloc 56.3s (144 conn/sample, 293686 psi evals/s approx)
+sweep 14: n=15360 <g>/<e^2> 1.00002 E0/N -1.12935 E_LS/N -1.13066 (alpha 0.0159) sample 0.1s eloc 54.5s (144 conn/sample, 298737 psi evals/s approx)
+Traceback (most recent call last):
+  File "/root/nh/ls_energy.py", line 139, in <module>
+    e, g, nc = eg(x[i:i + args.cb])
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/root/nh/ls_energy.py", line 92, in eg
+    ey = np.asarray(H.Oloc(state, sy)).real
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 841, in Oloc
+    return _Oloc(state, samples, self.jax_op_list)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 342, in _Oloc
+    Olocx, psi_out = get_Olocx_terms(spins, psi, internal, off_diags)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 261, in chunked_f
+    out = fn_loop(static_args, *dynamic_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 252, in fn_loop
+    outputs = [f(*eqx.combine(args, static_args)) for args in dynamic_args]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 331, in get_Olocx_terms
+    psi_conn = state(s_conn)
+               ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/state/variational.py", line 444, in __call__
+    psi = self._direct_forward(self.model, s)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 261, in chunked_f
+    out = fn_loop(static_args, *dynamic_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 252, in fn_loop
+    outputs = [f(*eqx.combine(args, static_args)) for args in dynamic_args]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/state/variational.py", line 332, in <lambda>
+    sharded_forward = lambda model, s: self._batch_forward(
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 209, in __call__
+    return _call(self, False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 263, in _call
+    marker, _, _ = out = jit_wrapper._cached(
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/big_array.py", line 155, in tree_unflatten
+    @classmethod
+
+KeyboardInterrupt

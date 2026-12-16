@@ -1,0 +1,24 @@
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+[score] Hubbard/square_64_P_25_4: hop 0.75 + site exchange 0.25, 64 chains; budget 131072 samples; cap 4.0 h; seed 1
+[score] burn-in 256/256 sweeps per chain, 0.9 min
+[score] local-energy check (block 0): max |dE| 7.11e-14, pass True
+[score] 8192 samples, 14.4 min, E_total -72.367731, sigma_total 0.00528
+[score] 16384 samples, 26.0 min, E_total -72.368188, sigma_total 0.00382
+[score] 24576 samples, 36.5 min, E_total -72.368896, sigma_total 0.00387
+[score] 32768 samples, 46.7 min, E_total -72.368626, sigma_total 0.00276
+[score] 40960 samples, 56.9 min, E_total -72.365581, sigma_total 0.00275
+[score] 49152 samples, 67.1 min, E_total -72.365575, sigma_total 0.00277
+[score] 57344 samples, 77.3 min, E_total -72.366732, sigma_total 0.00284
+[score] 65536 samples, 87.5 min, E_total -72.366302, sigma_total 0.002
+[score] 73728 samples, 97.7 min, E_total -72.366248, sigma_total 0.00198
+[score] 81920 samples, 107.9 min, E_total -72.366921, sigma_total 0.00203
+[score] 90112 samples, 118.1 min, E_total -72.367134, sigma_total 0.00202
+[score] 98304 samples, 128.2 min, E_total -72.367263, sigma_total 0.00201
+[score] 106496 samples, 138.4 min, E_total -72.367252, sigma_total 0.00201
+[score] 114688 samples, 148.7 min, E_total -72.367759, sigma_total 0.00201
+[score] 122880 samples, 158.9 min, E_total -72.367054, sigma_total 0.00202
+[score] 131072 samples, 169.1 min, E_total -72.367120, sigma_total 0.00141
+[score] E/site -1.13073625 +- 2.2e-05, status warn, qualified True, 131072 samples, 2.82 h

@@ -1,0 +1,8 @@
+# Reference: build/neuralhubbard/ls_host.py (python host, pf_state Pfaffian via PF_PFAFF=loop, PF_CONV=matmul) on 48 random
+# 25+25 configurations (numpy seed 20261216), written to logpsi_ref_configs.npz. Run on an NVIDIA T4, float64.
+
+# entry jax:u4-nf50/qmbl_state.py:build inside maintainer/jail.sh (empty environment; read-only: verifier, venv, u4-nf50)
+-> logpsi_check.json: n 48, max |d log|psi|| 2.08e-11, max |d phase| 0, pass; state_hash 2befe0c159cdf938
+
+# entry jax:u4-nf50/ls_fast.py:build with PF_CHUNK=2048 (the scored entry), outside the jail
+-> logpsi_check_scored_entry.json: n 48, max |d log|psi|| 2.08e-11, max |d phase| 0, pass; state_hash 2befe0c159cdf938

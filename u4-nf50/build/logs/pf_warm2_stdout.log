@@ -1,0 +1,703 @@
+Wed Dec 16 08:56:51 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:64:00.0 Off |                    0 |
+| N/A   50C    P0             73W /  700W |       4MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+warm start from /root/NeuralHubbard/weights/tp0_L16_pfaffian.eqx
+pfaffian 8x8 U=4.0 t'=0.0 n=(25,25): 1191936 params
+thermalised in 15.3 s
+W1216 08:57:31.014611      96 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+step 0: E/N -0.94739 VarE/N 0.5855 |step| 44.092 sample 1.0s total 21.5s wall 0.4min
+step 1: E/N -0.94893 VarE/N 0.6109 |step| 32.749 sample 0.9s total 3.0s wall 0.4min
+step 2: E/N -0.95543 VarE/N 0.5378 |step| 30.656 sample 0.9s total 4.3s wall 0.5min
+step 3: E/N -0.96672 VarE/N 0.5123 |step| 29.968 sample 0.9s total 3.0s wall 0.5min
+step 4: E/N -0.97458 VarE/N 0.4559 |step| 29.783 sample 0.9s total 4.3s wall 0.6min
+step 5: E/N -0.98110 VarE/N 0.3724 |step| 29.486 sample 0.9s total 3.0s wall 0.7min
+step 6: E/N -0.98713 VarE/N 0.4361 |step| 29.579 sample 0.9s total 3.0s wall 0.7min
+step 7: E/N -0.99723 VarE/N 0.3158 |step| 28.907 sample 0.9s total 3.0s wall 0.8min
+step 8: E/N -1.00452 VarE/N 0.3026 |step| 28.730 sample 0.9s total 3.0s wall 0.8min
+step 9: E/N -1.00846 VarE/N 0.3212 |step| 29.366 sample 0.9s total 4.3s wall 0.9min
+step 10: E/N -1.01270 VarE/N 0.3226 |step| 28.871 sample 0.9s total 2.9s wall 0.9min
+step 11: E/N -1.02181 VarE/N 0.2469 |step| 28.977 sample 0.9s total 3.0s wall 1.0min
+step 12: E/N -1.02561 VarE/N 0.2597 |step| 29.660 sample 0.9s total 3.0s wall 1.0min
+step 13: E/N -1.02805 VarE/N 0.2394 |step| 28.119 sample 0.9s total 3.0s wall 1.1min
+step 14: E/N -1.03106 VarE/N 0.2302 |step| 27.815 sample 0.9s total 3.0s wall 1.1min
+step 15: E/N -1.03616 VarE/N 0.2170 |step| 28.564 sample 0.9s total 3.0s wall 1.2min
+step 16: E/N -1.03928 VarE/N 0.2118 |step| 28.992 sample 0.9s total 2.9s wall 1.2min
+step 17: E/N -1.04341 VarE/N 0.1791 |step| 28.451 sample 0.9s total 2.9s wall 1.3min
+step 18: E/N -1.04454 VarE/N 0.2125 |step| 27.714 sample 0.9s total 3.0s wall 1.3min
+step 19: E/N -1.04684 VarE/N 0.1580 |step| 27.118 sample 0.9s total 4.4s wall 1.4min
+step 20: E/N -1.05090 VarE/N 0.1503 |step| 26.928 sample 0.9s total 3.0s wall 1.4min
+step 21: E/N -1.05237 VarE/N 0.1359 |step| 26.267 sample 0.9s total 3.0s wall 1.5min
+step 22: E/N -1.05726 VarE/N 0.1691 |step| 26.992 sample 0.9s total 3.0s wall 1.5min
+step 23: E/N -1.06043 VarE/N 0.1547 |step| 26.401 sample 0.9s total 3.0s wall 1.6min
+step 24: E/N -1.06118 VarE/N 0.1294 |step| 27.233 sample 0.9s total 2.9s wall 1.6min
+step 25: E/N -1.06248 VarE/N 0.1676 |step| 27.508 sample 0.9s total 3.0s wall 1.7min
+step 26: E/N -1.06488 VarE/N 0.1205 |step| 26.727 sample 0.9s total 3.0s wall 1.7min
+step 27: E/N -1.06795 VarE/N 0.1084 |step| 26.577 sample 0.9s total 3.0s wall 1.8min
+step 28: E/N -1.06858 VarE/N 0.1224 |step| 26.889 sample 0.9s total 3.0s wall 1.8min
+step 29: E/N -1.07065 VarE/N 0.1200 |step| 27.114 sample 0.9s total 2.9s wall 1.9min
+step 30: E/N -1.07237 VarE/N 0.1047 |step| 26.387 sample 0.9s total 3.0s wall 1.9min
+step 31: E/N -1.07251 VarE/N 0.0931 |step| 27.449 sample 0.9s total 3.0s wall 2.0min
+step 32: E/N -1.07402 VarE/N 0.0985 |step| 26.452 sample 1.0s total 3.0s wall 2.0min
+step 33: E/N -1.07500 VarE/N 0.0915 |step| 25.875 sample 0.9s total 3.0s wall 2.1min
+step 34: E/N -1.07616 VarE/N 0.0810 |step| 25.793 sample 0.9s total 3.0s wall 2.1min
+step 35: E/N -1.07681 VarE/N 0.0880 |step| 25.938 sample 0.9s total 3.0s wall 2.2min
+step 36: E/N -1.08057 VarE/N 0.0755 |step| 26.034 sample 0.9s total 3.0s wall 2.2min
+step 37: E/N -1.07910 VarE/N 0.0701 |step| 26.481 sample 0.9s total 3.0s wall 2.3min
+step 38: E/N -1.08171 VarE/N 0.0709 |step| 25.821 sample 0.9s total 3.0s wall 2.3min
+step 39: E/N -1.08162 VarE/N 0.0886 |step| 26.486 sample 1.0s total 3.0s wall 2.4min
+step 40: E/N -1.08403 VarE/N 0.0742 |step| 25.915 sample 0.9s total 3.0s wall 2.4min
+step 41: E/N -1.08477 VarE/N 0.0699 |step| 25.232 sample 0.9s total 2.9s wall 2.5min
+step 42: E/N -1.08638 VarE/N 0.0639 |step| 24.796 sample 0.9s total 3.0s wall 2.5min
+step 43: E/N -1.08676 VarE/N 0.0656 |step| 24.722 sample 0.9s total 3.0s wall 2.6min
+step 44: E/N -1.08766 VarE/N 0.0630 |step| 25.377 sample 0.9s total 3.0s wall 2.6min
+step 45: E/N -1.08863 VarE/N 0.0590 |step| 24.897 sample 1.0s total 4.6s wall 2.7min
+step 46: E/N -1.08896 VarE/N 0.0633 |step| 26.501 sample 1.0s total 3.1s wall 2.8min
+step 47: E/N -1.08847 VarE/N 0.0494 |step| 25.922 sample 0.9s total 3.0s wall 2.8min
+step 48: E/N -1.08890 VarE/N 0.0530 |step| 24.504 sample 0.9s total 3.0s wall 2.9min
+step 49: E/N -1.09111 VarE/N 0.0556 |step| 25.123 sample 0.9s total 3.0s wall 2.9min
+step 50: E/N -1.09228 VarE/N 0.0607 |step| 24.474 sample 0.9s total 3.0s wall 3.0min
+step 51: E/N -1.09136 VarE/N 0.0474 |step| 25.085 sample 0.9s total 2.9s wall 3.0min
+step 52: E/N -1.09225 VarE/N 0.0663 |step| 24.465 sample 0.9s total 2.8s wall 3.1min
+step 53: E/N -1.09212 VarE/N 0.0486 |step| 24.625 sample 1.0s total 3.0s wall 3.1min
+step 54: E/N -1.09384 VarE/N 0.0534 |step| 23.919 sample 0.9s total 3.0s wall 3.2min
+step 55: E/N -1.09251 VarE/N 0.0417 |step| 24.912 sample 0.9s total 3.0s wall 3.2min
+step 56: E/N -1.09438 VarE/N 0.0457 |step| 23.322 sample 0.9s total 3.0s wall 3.3min
+step 57: E/N -1.09406 VarE/N 0.0416 |step| 24.594 sample 0.9s total 2.9s wall 3.3min
+step 58: E/N -1.09491 VarE/N 0.0445 |step| 23.421 sample 0.9s total 3.0s wall 3.4min
+step 59: E/N -1.09496 VarE/N 0.0453 |step| 23.865 sample 1.0s total 3.1s wall 3.4min
+step 60: E/N -1.09645 VarE/N 0.0400 |step| 23.248 sample 0.9s total 3.1s wall 3.5min
+step 61: E/N -1.09560 VarE/N 0.0475 |step| 23.766 sample 0.9s total 3.0s wall 3.5min
+step 62: E/N -1.09806 VarE/N 0.0436 |step| 24.129 sample 1.0s total 3.0s wall 3.6min
+step 63: E/N -1.09761 VarE/N 0.0399 |step| 23.572 sample 0.9s total 3.0s wall 3.6min
+step 64: E/N -1.09745 VarE/N 0.0390 |step| 22.920 sample 1.0s total 3.0s wall 3.7min
+step 65: E/N -1.09835 VarE/N 0.0390 |step| 23.507 sample 0.9s total 3.0s wall 3.7min
+step 66: E/N -1.09764 VarE/N 0.0379 |step| 23.598 sample 1.0s total 3.1s wall 3.8min
+step 67: E/N -1.09895 VarE/N 0.0590 |step| 22.375 sample 0.9s total 3.0s wall 3.8min
+step 68: E/N -1.09816 VarE/N 0.0392 |step| 22.154 sample 1.0s total 3.1s wall 3.9min
+step 69: E/N -1.10107 VarE/N 0.0373 |step| 22.693 sample 1.0s total 3.0s wall 3.9min
+step 70: E/N -1.09944 VarE/N 0.0329 |step| 21.733 sample 0.9s total 3.0s wall 4.0min
+step 71: E/N -1.09936 VarE/N 0.0464 |step| 23.283 sample 1.0s total 3.0s wall 4.0min
+step 72: E/N -1.10119 VarE/N 0.0379 |step| 21.766 sample 0.9s total 3.0s wall 4.1min
+step 73: E/N -1.10087 VarE/N 0.0323 |step| 22.236 sample 1.0s total 3.0s wall 4.1min
+step 74: E/N -1.10035 VarE/N 0.0314 |step| 22.412 sample 0.9s total 3.0s wall 4.2min
+step 75: E/N -1.10118 VarE/N 0.0394 |step| 22.447 sample 1.0s total 3.0s wall 4.2min
+step 76: E/N -1.10157 VarE/N 0.0318 |step| 21.973 sample 0.9s total 3.0s wall 4.3min
+step 77: E/N -1.10082 VarE/N 0.0388 |step| 22.334 sample 0.9s total 3.0s wall 4.3min
+step 78: E/N -1.10170 VarE/N 0.0309 |step| 22.048 sample 1.0s total 3.0s wall 4.4min
+step 79: E/N -1.10242 VarE/N 0.0321 |step| 21.809 sample 0.9s total 2.9s wall 4.4min
+step 80: E/N -1.10277 VarE/N 0.0313 |step| 23.391 sample 0.9s total 3.0s wall 4.5min
+step 81: E/N -1.10306 VarE/N 0.0352 |step| 21.352 sample 0.9s total 3.0s wall 4.5min
+step 82: E/N -1.10281 VarE/N 0.0302 |step| 21.729 sample 0.9s total 3.0s wall 4.6min
+step 83: E/N -1.10344 VarE/N 0.0276 |step| 21.088 sample 0.9s total 2.9s wall 4.6min
+step 84: E/N -1.10349 VarE/N 0.0347 |step| 22.732 sample 0.9s total 2.9s wall 4.7min
+step 85: E/N -1.10370 VarE/N 0.0305 |step| 21.972 sample 0.9s total 2.9s wall 4.7min
+step 86: E/N -1.10396 VarE/N 0.0284 |step| 20.975 sample 0.9s total 2.9s wall 4.8min
+step 87: E/N -1.10369 VarE/N 0.0304 |step| 21.463 sample 0.9s total 2.9s wall 4.8min
+step 88: E/N -1.10442 VarE/N 0.0353 |step| 21.669 sample 0.9s total 2.9s wall 4.9min
+step 89: E/N -1.10442 VarE/N 0.0351 |step| 22.211 sample 0.9s total 2.9s wall 4.9min
+step 90: E/N -1.10448 VarE/N 0.0259 |step| 21.001 sample 1.0s total 2.9s wall 5.0min
+step 91: E/N -1.10448 VarE/N 0.0266 |step| 21.659 sample 0.9s total 2.9s wall 5.0min
+step 92: E/N -1.10515 VarE/N 0.0230 |step| 21.370 sample 0.9s total 2.9s wall 5.1min
+step 93: E/N -1.10537 VarE/N 0.0262 |step| 21.294 sample 0.9s total 3.0s wall 5.1min
+step 94: E/N -1.10532 VarE/N 0.0305 |step| 21.500 sample 0.9s total 3.0s wall 5.2min
+step 95: E/N -1.10538 VarE/N 0.0250 |step| 21.952 sample 1.0s total 3.0s wall 5.2min
+step 96: E/N -1.10610 VarE/N 0.0278 |step| 21.376 sample 1.0s total 3.0s wall 5.3min
+step 97: E/N -1.10593 VarE/N 0.0256 |step| 20.789 sample 1.0s total 3.0s wall 5.3min
+step 98: E/N -1.10699 VarE/N 0.0290 |step| 21.414 sample 0.9s total 3.0s wall 5.4min
+step 99: E/N -1.10657 VarE/N 0.0295 |step| 20.757 sample 0.9s total 3.0s wall 5.4min
+step 100: E/N -1.10649 VarE/N 0.0264 |step| 20.870 sample 1.0s total 3.0s wall 5.5min
+step 101: E/N -1.10686 VarE/N 0.0262 |step| 21.013 sample 1.0s total 3.0s wall 5.5min
+step 102: E/N -1.10773 VarE/N 0.0237 |step| 21.571 sample 1.0s total 3.0s wall 5.6min
+step 103: E/N -1.10697 VarE/N 0.0276 |step| 21.574 sample 0.9s total 3.0s wall 5.6min
+step 104: E/N -1.10720 VarE/N 0.0317 |step| 20.742 sample 0.9s total 3.0s wall 5.7min
+step 105: E/N -1.10773 VarE/N 0.0283 |step| 20.794 sample 1.0s total 3.0s wall 5.7min
+step 106: E/N -1.10733 VarE/N 0.0304 |step| 21.407 sample 0.9s total 3.0s wall 5.8min
+step 107: E/N -1.10740 VarE/N 0.0314 |step| 20.879 sample 1.0s total 3.1s wall 5.8min
+step 108: E/N -1.10871 VarE/N 0.0292 |step| 20.930 sample 0.9s total 3.0s wall 5.9min
+step 109: E/N -1.10857 VarE/N 0.0323 |step| 21.917 sample 1.0s total 3.0s wall 5.9min
+step 110: E/N -1.10796 VarE/N 0.0293 |step| 21.102 sample 0.9s total 3.0s wall 6.0min
+step 111: E/N -1.10845 VarE/N 0.0262 |step| 20.682 sample 1.0s total 3.1s wall 6.0min
+step 112: E/N -1.10891 VarE/N 0.0423 |step| 21.158 sample 1.0s total 3.0s wall 6.1min
+step 113: E/N -1.10845 VarE/N 0.0245 |step| 21.796 sample 0.9s total 3.0s wall 6.1min
+step 114: E/N -1.10903 VarE/N 0.0262 |step| 20.865 sample 0.9s total 2.9s wall 6.2min
+step 115: E/N -1.10929 VarE/N 0.0271 |step| 19.726 sample 0.9s total 2.9s wall 6.2min
+step 116: E/N -1.10970 VarE/N 0.0272 |step| 20.799 sample 0.9s total 3.0s wall 6.3min
+step 117: E/N -1.10964 VarE/N 0.0233 |step| 20.432 sample 1.0s total 3.0s wall 6.3min
+step 118: E/N -1.11101 VarE/N 0.0266 |step| 21.553 sample 0.9s total 3.0s wall 6.4min
+step 119: E/N -1.11050 VarE/N 0.0232 |step| 21.286 sample 0.9s total 3.0s wall 6.4min
+step 120: E/N -1.10892 VarE/N 0.0322 |step| 20.920 sample 0.9s total 3.0s wall 6.5min
+step 121: E/N -1.11032 VarE/N 0.0268 |step| 21.149 sample 1.0s total 3.0s wall 6.5min
+step 122: E/N -1.11005 VarE/N 0.0243 |step| 20.597 sample 0.9s total 2.9s wall 6.6min
+step 123: E/N -1.11026 VarE/N 0.0289 |step| 20.884 sample 1.0s total 2.9s wall 6.6min
+step 124: E/N -1.11056 VarE/N 0.0251 |step| 21.020 sample 0.9s total 2.9s wall 6.7min
+step 125: E/N -1.11094 VarE/N 0.0252 |step| 21.572 sample 0.9s total 2.9s wall 6.7min
+step 126: E/N -1.11051 VarE/N 0.0236 |step| 20.560 sample 0.9s total 3.0s wall 6.8min
+step 127: E/N -1.11105 VarE/N 0.0281 |step| 20.782 sample 1.0s total 3.0s wall 6.8min
+step 128: E/N -1.11112 VarE/N 0.0225 |step| 21.792 sample 0.9s total 3.0s wall 6.9min
+step 129: E/N -1.11063 VarE/N 0.0277 |step| 20.068 sample 0.9s total 3.0s wall 6.9min
+step 130: E/N -1.11117 VarE/N 0.0268 |step| 20.955 sample 0.9s total 3.0s wall 7.0min
+step 131: E/N -1.11165 VarE/N 0.0302 |step| 20.831 sample 0.9s total 3.0s wall 7.0min
+step 132: E/N -1.11177 VarE/N 0.0433 |step| 20.551 sample 1.0s total 3.0s wall 7.1min
+step 133: E/N -1.11149 VarE/N 0.0228 |step| 20.202 sample 1.0s total 3.0s wall 7.1min
+step 134: E/N -1.11165 VarE/N 0.0233 |step| 20.364 sample 0.9s total 3.0s wall 7.2min
+step 135: E/N -1.11270 VarE/N 0.0223 |step| 19.847 sample 0.9s total 2.9s wall 7.2min
+step 136: E/N -1.11163 VarE/N 0.0219 |step| 19.889 sample 1.0s total 2.9s wall 7.2min
+step 137: E/N -1.11183 VarE/N 0.0249 |step| 20.241 sample 0.9s total 2.9s wall 7.3min
+step 138: E/N -1.11232 VarE/N 0.0242 |step| 20.421 sample 0.9s total 3.0s wall 7.3min
+step 139: E/N -1.11290 VarE/N 0.0292 |step| 20.067 sample 0.9s total 2.9s wall 7.4min
+step 140: E/N -1.11303 VarE/N 0.0247 |step| 22.114 sample 0.9s total 3.0s wall 7.4min
+step 141: E/N -1.11274 VarE/N 0.0243 |step| 20.675 sample 0.9s total 2.9s wall 7.5min
+step 142: E/N -1.11323 VarE/N 0.0240 |step| 20.352 sample 1.0s total 2.9s wall 7.5min
+step 143: E/N -1.11236 VarE/N 0.0198 |step| 19.638 sample 1.0s total 3.0s wall 7.6min
+step 144: E/N -1.11276 VarE/N 0.0230 |step| 20.691 sample 1.0s total 3.1s wall 7.6min
+step 145: E/N -1.11305 VarE/N 0.0228 |step| 19.961 sample 1.0s total 3.0s wall 7.7min
+step 146: E/N -1.11349 VarE/N 0.0204 |step| 20.332 sample 1.0s total 3.0s wall 7.7min
+step 147: E/N -1.11362 VarE/N 0.0238 |step| 19.237 sample 1.0s total 3.0s wall 7.8min
+step 148: E/N -1.11325 VarE/N 0.0726 |step| 19.737 sample 1.0s total 3.1s wall 7.8min
+step 149: E/N -1.11433 VarE/N 0.0265 |step| 20.819 sample 1.0s total 3.0s wall 7.9min
+step 150: E/N -1.11446 VarE/N 0.0200 |step| 20.206 sample 1.0s total 3.0s wall 7.9min
+step 151: E/N -1.11307 VarE/N 0.0204 |step| 20.027 sample 0.9s total 2.9s wall 8.0min
+step 152: E/N -1.11441 VarE/N 0.0307 |step| 20.711 sample 0.9s total 2.9s wall 8.0min
+step 153: E/N -1.11364 VarE/N 0.0297 |step| 19.617 sample 1.0s total 3.0s wall 8.1min
+step 154: E/N -1.11506 VarE/N 0.0230 |step| 19.013 sample 0.9s total 3.0s wall 8.1min
+step 155: E/N -1.11430 VarE/N 0.0229 |step| 19.786 sample 1.0s total 3.1s wall 8.2min
+step 156: E/N -1.11475 VarE/N 0.0239 |step| 20.198 sample 1.0s total 3.0s wall 8.2min
+step 157: E/N -1.11507 VarE/N 0.0231 |step| 20.346 sample 1.0s total 3.0s wall 8.3min
+step 158: E/N -1.11473 VarE/N 0.0297 |step| 21.153 sample 1.0s total 3.0s wall 8.3min
+step 159: E/N -1.11514 VarE/N 0.0212 |step| 19.540 sample 0.9s total 3.1s wall 8.4min
+step 160: E/N -1.11584 VarE/N 0.0252 |step| 19.324 sample 1.0s total 3.0s wall 8.4min
+step 161: E/N -1.11482 VarE/N 0.0251 |step| 19.652 sample 1.0s total 3.1s wall 8.5min
+step 162: E/N -1.11638 VarE/N 0.0226 |step| 19.086 sample 1.0s total 3.0s wall 8.5min
+step 163: E/N -1.11615 VarE/N 0.0192 |step| 20.342 sample 1.0s total 3.1s wall 8.6min
+step 164: E/N -1.11584 VarE/N 0.0267 |step| 19.067 sample 1.0s total 3.0s wall 8.7min
+step 165: E/N -1.11638 VarE/N 0.0244 |step| 19.987 sample 1.0s total 3.1s wall 8.7min
+step 166: E/N -1.11674 VarE/N 0.0232 |step| 19.823 sample 0.9s total 3.1s wall 8.8min
+step 167: E/N -1.11654 VarE/N 0.0206 |step| 19.881 sample 1.0s total 3.0s wall 8.8min
+step 168: E/N -1.11590 VarE/N 0.0238 |step| 19.707 sample 0.9s total 3.0s wall 8.9min
+step 169: E/N -1.11640 VarE/N 0.0225 |step| 19.102 sample 0.9s total 3.0s wall 8.9min
+step 170: E/N -1.11658 VarE/N 0.0206 |step| 19.410 sample 0.9s total 3.0s wall 9.0min
+step 171: E/N -1.11684 VarE/N 0.0224 |step| 19.959 sample 0.9s total 3.0s wall 9.0min
+step 172: E/N -1.11690 VarE/N 0.0203 |step| 20.162 sample 1.0s total 3.0s wall 9.1min
+step 173: E/N -1.11716 VarE/N 0.0207 |step| 19.881 sample 1.0s total 3.0s wall 9.1min
+step 174: E/N -1.11751 VarE/N 0.0193 |step| 19.563 sample 1.0s total 2.9s wall 9.2min
+step 175: E/N -1.11774 VarE/N 0.0199 |step| 19.671 sample 0.9s total 2.9s wall 9.2min
+step 176: E/N -1.11836 VarE/N 0.0220 |step| 20.007 sample 0.9s total 2.9s wall 9.3min
+step 177: E/N -1.11786 VarE/N 0.0182 |step| 19.660 sample 0.9s total 3.0s wall 9.3min
+step 178: E/N -1.11770 VarE/N 0.0184 |step| 19.775 sample 1.0s total 2.9s wall 9.3min
+step 179: E/N -1.11828 VarE/N 0.0274 |step| 20.282 sample 1.0s total 3.0s wall 9.4min
+step 180: E/N -1.11899 VarE/N 0.0236 |step| 19.720 sample 0.9s total 2.9s wall 9.4min
+step 181: E/N -1.11845 VarE/N 0.0194 |step| 19.116 sample 1.0s total 2.9s wall 9.5min
+step 182: E/N -1.11906 VarE/N 0.0194 |step| 19.590 sample 1.0s total 3.0s wall 9.5min
+step 183: E/N -1.11860 VarE/N 0.0245 |step| 20.029 sample 0.9s total 4.7s wall 9.6min
+step 184: E/N -1.11853 VarE/N 0.0275 |step| 20.482 sample 1.0s total 3.0s wall 9.7min
+step 185: E/N -1.11891 VarE/N 0.0301 |step| 18.849 sample 1.0s total 3.0s wall 9.7min
+step 186: E/N -1.11893 VarE/N 0.0218 |step| 18.816 sample 1.0s total 3.0s wall 9.8min
+step 187: E/N -1.11895 VarE/N 0.0213 |step| 19.589 sample 1.0s total 3.1s wall 9.8min
+step 188: E/N -1.11922 VarE/N 0.0264 |step| 20.093 sample 1.0s total 3.0s wall 9.9min
+step 189: E/N -1.11968 VarE/N 0.0246 |step| 20.201 sample 0.9s total 3.0s wall 9.9min
+step 190: E/N -1.11891 VarE/N 0.0212 |step| 19.250 sample 1.0s total 3.0s wall 10.0min
+step 191: E/N -1.11944 VarE/N 0.0223 |step| 19.816 sample 1.0s total 3.0s wall 10.0min
+step 192: E/N -1.12013 VarE/N 0.0302 |step| 19.502 sample 0.9s total 3.0s wall 10.1min
+step 193: E/N -1.12108 VarE/N 0.0235 |step| 19.367 sample 1.0s total 3.1s wall 10.1min
+step 194: E/N -1.12065 VarE/N 0.0207 |step| 20.044 sample 1.0s total 3.0s wall 10.2min
+step 195: E/N -1.12050 VarE/N 0.0237 |step| 19.694 sample 1.0s total 3.0s wall 10.2min
+step 196: E/N -1.12100 VarE/N 0.0217 |step| 18.986 sample 1.0s total 3.0s wall 10.3min
+step 197: E/N -1.12099 VarE/N 0.0179 |step| 19.183 sample 0.9s total 3.0s wall 10.3min
+step 198: E/N -1.12019 VarE/N 0.0375 |step| 19.530 sample 1.0s total 2.9s wall 10.4min
+step 199: E/N -1.12088 VarE/N 0.0196 |step| 19.565 sample 1.0s total 3.0s wall 10.4min
+step 200: E/N -1.12086 VarE/N 0.0236 |step| 19.331 sample 0.9s total 3.0s wall 10.5min
+step 201: E/N -1.12142 VarE/N 0.0205 |step| 19.721 sample 1.0s total 3.1s wall 10.5min
+step 202: E/N -1.12061 VarE/N 0.0196 |step| 20.032 sample 1.0s total 3.0s wall 10.6min
+step 203: E/N -1.12179 VarE/N 0.0217 |step| 19.660 sample 0.9s total 3.0s wall 10.6min
+step 204: E/N -1.12158 VarE/N 0.0267 |step| 19.865 sample 1.0s total 2.9s wall 10.7min
+step 205: E/N -1.12145 VarE/N 0.0190 |step| 19.807 sample 0.9s total 3.0s wall 10.7min
+step 206: E/N -1.12211 VarE/N 0.0324 |step| 19.369 sample 1.0s total 3.0s wall 10.8min
+step 207: E/N -1.12219 VarE/N 0.0212 |step| 19.317 sample 1.0s total 3.0s wall 10.8min
+step 208: E/N -1.12211 VarE/N 0.0187 |step| 18.882 sample 1.0s total 3.0s wall 10.9min
+step 209: E/N -1.12223 VarE/N 0.0217 |step| 19.211 sample 1.0s total 3.1s wall 10.9min
+step 210: E/N -1.12216 VarE/N 0.0210 |step| 20.441 sample 1.0s total 3.0s wall 11.0min
+step 211: E/N -1.12288 VarE/N 0.0232 |step| 19.808 sample 1.0s total 3.0s wall 11.0min
+step 212: E/N -1.12271 VarE/N 0.0221 |step| 19.997 sample 1.0s total 3.0s wall 11.1min
+step 213: E/N -1.12314 VarE/N 0.0179 |step| 19.217 sample 1.0s total 3.0s wall 11.1min
+step 214: E/N -1.12356 VarE/N 0.0214 |step| 19.684 sample 1.0s total 3.0s wall 11.2min
+step 215: E/N -1.12331 VarE/N 0.0171 |step| 19.291 sample 1.0s total 3.0s wall 11.2min
+step 216: E/N -1.12381 VarE/N 0.0247 |step| 19.932 sample 1.0s total 3.0s wall 11.3min
+step 217: E/N -1.12317 VarE/N 0.0180 |step| 18.979 sample 0.9s total 3.1s wall 11.3min
+step 218: E/N -1.12304 VarE/N 0.0379 |step| 19.632 sample 0.9s total 3.0s wall 11.4min
+step 219: E/N -1.12230 VarE/N 0.0220 |step| 19.489 sample 1.0s total 3.0s wall 11.4min
+step 220: E/N -1.12333 VarE/N 0.0161 |step| 18.345 sample 1.0s total 3.0s wall 11.5min
+step 221: E/N -1.12375 VarE/N 0.0241 |step| 19.349 sample 0.9s total 3.0s wall 11.5min
+step 222: E/N -1.12381 VarE/N 0.0190 |step| 19.365 sample 1.0s total 3.0s wall 11.6min
+step 223: E/N -1.12415 VarE/N 0.0202 |step| 19.522 sample 1.0s total 3.0s wall 11.6min
+step 224: E/N -1.12406 VarE/N 0.0161 |step| 19.521 sample 1.0s total 3.0s wall 11.7min
+step 225: E/N -1.12382 VarE/N 0.0204 |step| 19.568 sample 1.0s total 2.9s wall 11.7min
+step 226: E/N -1.12488 VarE/N 0.0176 |step| 19.555 sample 0.9s total 2.9s wall 11.8min
+step 227: E/N -1.12465 VarE/N 0.0238 |step| 19.164 sample 1.0s total 3.0s wall 11.8min
+step 228: E/N -1.12489 VarE/N 0.0150 |step| 19.389 sample 1.0s total 3.0s wall 11.9min
+step 229: E/N -1.12436 VarE/N 0.0172 |step| 19.122 sample 1.0s total 3.1s wall 11.9min
+step 230: E/N -1.12434 VarE/N 0.0179 |step| 19.823 sample 1.0s total 2.9s wall 12.0min
+step 231: E/N -1.12484 VarE/N 0.0201 |step| 19.526 sample 0.9s total 3.0s wall 12.0min
+step 232: E/N -1.12499 VarE/N 0.0191 |step| 19.246 sample 1.0s total 2.9s wall 12.1min
+step 233: E/N -1.12492 VarE/N 0.0210 |step| 19.340 sample 1.0s total 3.0s wall 12.1min
+step 234: E/N -1.12564 VarE/N 0.0157 |step| 19.852 sample 0.9s total 3.0s wall 12.2min
+step 235: E/N -1.12497 VarE/N 0.0167 |step| 19.289 sample 1.0s total 3.1s wall 12.2min
+step 236: E/N -1.12565 VarE/N 0.0200 |step| 20.587 sample 1.0s total 3.0s wall 12.3min
+step 237: E/N -1.12620 VarE/N 0.0186 |step| 19.547 sample 0.9s total 3.0s wall 12.3min
+step 238: E/N -1.12509 VarE/N 0.0379 |step| 19.314 sample 1.0s total 3.0s wall 12.4min
+step 239: E/N -1.12609 VarE/N 0.0144 |step| 18.725 sample 1.0s total 3.0s wall 12.4min
+step 240: E/N -1.12580 VarE/N 0.0163 |step| 19.518 sample 1.0s total 3.0s wall 12.5min
+step 241: E/N -1.12575 VarE/N 0.0193 |step| 20.093 sample 1.0s total 3.0s wall 12.5min
+step 242: E/N -1.12609 VarE/N 0.0175 |step| 19.487 sample 0.9s total 2.9s wall 12.6min
+step 243: E/N -1.12580 VarE/N 0.0208 |step| 19.804 sample 1.0s total 3.0s wall 12.6min
+step 244: E/N -1.12579 VarE/N 0.0181 |step| 19.035 sample 1.0s total 2.9s wall 12.7min
+step 245: E/N -1.12664 VarE/N 0.0183 |step| 19.452 sample 0.9s total 3.0s wall 12.7min
+step 246: E/N -1.12615 VarE/N 0.0180 |step| 19.525 sample 1.0s total 3.0s wall 12.8min
+step 247: E/N -1.12608 VarE/N 0.0154 |step| 19.534 sample 0.9s total 3.0s wall 12.8min
+step 248: E/N -1.12683 VarE/N 0.0236 |step| 19.258 sample 1.0s total 3.0s wall 12.9min
+step 249: E/N -1.12677 VarE/N 0.0255 |step| 19.299 sample 1.0s total 3.0s wall 12.9min
+step 250: E/N -1.12665 VarE/N 0.0272 |step| 19.466 sample 1.0s total 3.1s wall 13.0min
+step 251: E/N -1.12708 VarE/N 0.0150 |step| 20.218 sample 1.0s total 3.1s wall 13.0min
+step 252: E/N -1.12662 VarE/N 0.0217 |step| 19.198 sample 0.9s total 3.0s wall 13.1min
+step 253: E/N -1.12701 VarE/N 0.0126 |step| 18.802 sample 0.9s total 3.1s wall 13.1min
+step 254: E/N -1.12689 VarE/N 0.0153 |step| 18.699 sample 1.0s total 3.0s wall 13.2min
+step 255: E/N -1.12672 VarE/N 0.0128 |step| 19.285 sample 1.0s total 3.0s wall 13.2min
+step 256: E/N -1.12681 VarE/N 0.0157 |step| 19.733 sample 1.0s total 3.0s wall 13.3min
+step 257: E/N -1.12695 VarE/N 0.0147 |step| 19.482 sample 1.0s total 3.0s wall 13.3min
+step 258: E/N -1.12691 VarE/N 0.0159 |step| 19.880 sample 1.0s total 3.0s wall 13.4min
+step 259: E/N -1.12702 VarE/N 0.0168 |step| 19.875 sample 1.0s total 3.1s wall 13.4min
+step 260: E/N -1.12732 VarE/N 0.0179 |step| 19.976 sample 1.0s total 3.0s wall 13.5min
+step 261: E/N -1.12759 VarE/N 0.0150 |step| 19.583 sample 1.0s total 3.0s wall 13.5min
+step 262: E/N -1.12715 VarE/N 0.0156 |step| 19.246 sample 1.0s total 2.9s wall 13.6min
+step 263: E/N -1.12725 VarE/N 0.0145 |step| 19.050 sample 1.0s total 3.0s wall 13.6min
+step 264: E/N -1.12720 VarE/N 0.0127 |step| 20.182 sample 1.0s total 3.0s wall 13.7min
+step 265: E/N -1.12763 VarE/N 0.0129 |step| 18.781 sample 1.0s total 2.9s wall 13.7min
+step 266: E/N -1.12752 VarE/N 0.0130 |step| 18.785 sample 1.0s total 3.0s wall 13.8min
+step 267: E/N -1.12764 VarE/N 0.0139 |step| 20.318 sample 1.0s total 3.0s wall 13.8min
+step 268: E/N -1.12764 VarE/N 0.0129 |step| 18.676 sample 1.0s total 3.0s wall 13.9min
+step 269: E/N -1.12782 VarE/N 0.0160 |step| 19.193 sample 0.9s total 3.0s wall 13.9min
+step 270: E/N -1.12800 VarE/N 0.0135 |step| 20.293 sample 1.0s total 2.9s wall 14.0min
+step 271: E/N -1.12794 VarE/N 0.0114 |step| 18.748 sample 1.0s total 2.9s wall 14.0min
+step 272: E/N -1.12745 VarE/N 0.0137 |step| 19.313 sample 0.9s total 3.0s wall 14.1min
+step 273: E/N -1.12768 VarE/N 0.0127 |step| 19.647 sample 0.9s total 3.0s wall 14.1min
+step 274: E/N -1.12783 VarE/N 0.0144 |step| 20.264 sample 1.0s total 3.0s wall 14.2min
+step 275: E/N -1.12732 VarE/N 0.0154 |step| 20.226 sample 0.9s total 3.0s wall 14.2min
+step 276: E/N -1.12804 VarE/N 0.0140 |step| 19.659 sample 0.9s total 3.0s wall 14.3min
+step 277: E/N -1.12796 VarE/N 0.0137 |step| 19.281 sample 1.0s total 2.9s wall 14.3min
+step 278: E/N -1.12848 VarE/N 0.0188 |step| 20.070 sample 1.0s total 3.0s wall 14.4min
+step 279: E/N -1.12885 VarE/N 0.0143 |step| 18.760 sample 0.9s total 3.0s wall 14.4min
+step 280: E/N -1.12835 VarE/N 0.0150 |step| 19.258 sample 0.9s total 3.0s wall 14.5min
+step 281: E/N -1.12816 VarE/N 0.0173 |step| 19.699 sample 0.9s total 3.0s wall 14.5min
+step 282: E/N -1.12827 VarE/N 0.0172 |step| 19.214 sample 0.9s total 3.0s wall 14.6min
+step 283: E/N -1.12865 VarE/N 0.0177 |step| 20.404 sample 1.0s total 3.0s wall 14.6min
+step 284: E/N -1.12852 VarE/N 0.0169 |step| 19.043 sample 1.0s total 3.0s wall 14.7min
+step 285: E/N -1.12779 VarE/N 0.0117 |step| 19.588 sample 1.0s total 3.0s wall 14.7min
+step 286: E/N -1.12869 VarE/N 0.0114 |step| 19.506 sample 1.0s total 3.0s wall 14.8min
+step 287: E/N -1.12823 VarE/N 0.0181 |step| 19.593 sample 1.0s total 3.0s wall 14.8min
+step 288: E/N -1.12884 VarE/N 0.0131 |step| 19.490 sample 0.9s total 2.8s wall 14.9min
+step 289: E/N -1.12871 VarE/N 0.0104 |step| 19.632 sample 1.0s total 3.0s wall 14.9min
+step 290: E/N -1.12854 VarE/N 0.0207 |step| 19.025 sample 0.9s total 3.0s wall 15.0min
+step 291: E/N -1.12834 VarE/N 0.0130 |step| 18.738 sample 0.9s total 2.9s wall 15.0min
+step 292: E/N -1.12808 VarE/N 0.0119 |step| 19.087 sample 0.9s total 2.9s wall 15.1min
+step 293: E/N -1.12857 VarE/N 0.0118 |step| 20.051 sample 1.0s total 3.0s wall 15.1min
+step 294: E/N -1.12881 VarE/N 0.0103 |step| 19.439 sample 1.0s total 3.0s wall 15.2min
+step 295: E/N -1.12824 VarE/N 0.0118 |step| 20.441 sample 0.9s total 2.9s wall 15.2min
+step 296: E/N -1.12903 VarE/N 0.0144 |step| 20.152 sample 0.9s total 2.8s wall 15.3min
+step 297: E/N -1.12939 VarE/N 0.0186 |step| 19.930 sample 1.0s total 2.9s wall 15.3min
+step 298: E/N -1.12807 VarE/N 0.0208 |step| 19.415 sample 0.9s total 2.9s wall 15.4min
+step 299: E/N -1.12821 VarE/N 0.0130 |step| 19.889 sample 0.9s total 2.9s wall 15.4min
+step 300: E/N -1.12825 VarE/N 0.0099 |step| 18.893 sample 0.9s total 3.0s wall 15.5min
+step 301: E/N -1.12839 VarE/N 0.0149 |step| 19.241 sample 0.9s total 3.0s wall 15.5min
+step 302: E/N -1.12830 VarE/N 0.0130 |step| 18.245 sample 0.9s total 2.9s wall 15.6min
+step 303: E/N -1.12913 VarE/N 0.0128 |step| 19.081 sample 0.9s total 2.8s wall 15.6min
+step 304: E/N -1.12880 VarE/N 0.0099 |step| 19.171 sample 1.0s total 2.9s wall 15.7min
+step 305: E/N -1.12888 VarE/N 0.0106 |step| 18.254 sample 0.9s total 3.0s wall 15.7min
+step 306: E/N -1.12913 VarE/N 0.0107 |step| 20.030 sample 1.0s total 3.0s wall 15.8min
+step 307: E/N -1.12856 VarE/N 0.0154 |step| 19.385 sample 1.0s total 3.2s wall 15.8min
+step 308: E/N -1.12840 VarE/N 0.0114 |step| 19.464 sample 0.9s total 2.9s wall 15.9min
+step 309: E/N -1.12872 VarE/N 0.0130 |step| 20.352 sample 1.0s total 2.9s wall 15.9min
+step 310: E/N -1.12882 VarE/N 0.0109 |step| 19.010 sample 1.0s total 2.9s wall 16.0min
+step 311: E/N -1.12881 VarE/N 0.0091 |step| 20.063 sample 1.0s total 3.0s wall 16.0min
+step 312: E/N -1.12945 VarE/N 0.0129 |step| 19.688 sample 1.0s total 3.0s wall 16.1min
+step 313: E/N -1.12917 VarE/N 0.0139 |step| 20.723 sample 1.0s total 3.0s wall 16.1min
+step 314: E/N -1.12920 VarE/N 0.0113 |step| 19.533 sample 0.9s total 2.9s wall 16.2min
+step 315: E/N -1.12906 VarE/N 0.0109 |step| 19.779 sample 0.9s total 2.9s wall 16.2min
+step 316: E/N -1.12854 VarE/N 0.0123 |step| 19.760 sample 1.0s total 2.9s wall 16.3min
+step 317: E/N -1.12914 VarE/N 0.0132 |step| 19.927 sample 0.9s total 2.9s wall 16.3min
+step 318: E/N -1.12954 VarE/N 0.0196 |step| 20.712 sample 1.0s total 2.9s wall 16.4min
+step 319: E/N -1.12897 VarE/N 0.0115 |step| 19.489 sample 0.9s total 3.0s wall 16.4min
+step 320: E/N -1.12904 VarE/N 0.0116 |step| 19.092 sample 0.9s total 3.0s wall 16.5min
+step 321: E/N -1.12920 VarE/N 0.0104 |step| 19.073 sample 0.9s total 3.0s wall 16.5min
+step 322: E/N -1.12895 VarE/N 0.0216 |step| 19.250 sample 1.0s total 3.0s wall 16.6min
+step 323: E/N -1.12841 VarE/N 0.0154 |step| 19.413 sample 1.0s total 3.0s wall 16.6min
+step 324: E/N -1.12920 VarE/N 0.0115 |step| 19.739 sample 1.0s total 2.9s wall 16.7min
+step 325: E/N -1.12929 VarE/N 0.0109 |step| 19.375 sample 0.9s total 3.0s wall 16.7min
+step 326: E/N -1.12950 VarE/N 0.0180 |step| 19.858 sample 1.0s total 2.9s wall 16.7min
+step 327: E/N -1.12952 VarE/N 0.0116 |step| 20.699 sample 0.9s total 2.9s wall 16.8min
+step 328: E/N -1.12922 VarE/N 0.0215 |step| 18.482 sample 0.9s total 3.0s wall 16.8min
+step 329: E/N -1.12948 VarE/N 0.0094 |step| 19.796 sample 0.9s total 2.9s wall 16.9min
+step 330: E/N -1.12884 VarE/N 0.0141 |step| 19.429 sample 0.9s total 3.0s wall 16.9min
+step 331: E/N -1.12913 VarE/N 0.0162 |step| 19.420 sample 1.0s total 3.0s wall 17.0min
+step 332: E/N -1.12897 VarE/N 0.0164 |step| 19.662 sample 1.0s total 2.9s wall 17.0min
+step 333: E/N -1.12913 VarE/N 0.0122 |step| 19.958 sample 1.0s total 2.9s wall 17.1min
+step 334: E/N -1.12942 VarE/N 0.0120 |step| 19.647 sample 0.9s total 2.9s wall 17.1min
+step 335: E/N -1.12910 VarE/N 0.0137 |step| 19.698 sample 1.0s total 2.9s wall 17.2min
+step 336: E/N -1.12922 VarE/N 0.0110 |step| 20.408 sample 0.9s total 2.9s wall 17.2min
+step 337: E/N -1.12896 VarE/N 0.0100 |step| 19.551 sample 0.9s total 2.9s wall 17.3min
+step 338: E/N -1.12893 VarE/N 0.0112 |step| 19.333 sample 1.0s total 2.9s wall 17.3min
+step 339: E/N -1.12884 VarE/N 0.0143 |step| 20.423 sample 1.0s total 3.0s wall 17.4min
+step 340: E/N -1.12922 VarE/N 0.0116 |step| 20.554 sample 1.0s total 3.0s wall 17.4min
+step 341: E/N -1.12929 VarE/N 0.0125 |step| 19.011 sample 1.0s total 3.0s wall 17.5min
+step 342: E/N -1.12900 VarE/N 0.0101 |step| 19.815 sample 1.0s total 3.0s wall 17.5min
+step 343: E/N -1.12921 VarE/N 0.0193 |step| 19.733 sample 1.0s total 3.0s wall 17.6min
+step 344: E/N -1.12941 VarE/N 0.0118 |step| 19.297 sample 1.0s total 3.1s wall 17.6min
+step 345: E/N -1.12901 VarE/N 0.0093 |step| 19.477 sample 1.0s total 3.0s wall 17.7min
+step 346: E/N -1.12909 VarE/N 0.0169 |step| 20.831 sample 1.0s total 3.0s wall 17.7min
+step 347: E/N -1.12992 VarE/N 0.0166 |step| 19.746 sample 1.0s total 3.0s wall 17.8min
+step 348: E/N -1.12948 VarE/N 0.0136 |step| 20.004 sample 0.9s total 2.9s wall 17.8min
+step 349: E/N -1.12907 VarE/N 0.0083 |step| 18.645 sample 0.9s total 3.0s wall 17.9min
+step 350: E/N -1.12909 VarE/N 0.0126 |step| 18.930 sample 1.0s total 3.0s wall 17.9min
+step 351: E/N -1.13008 VarE/N 0.0188 |step| 20.295 sample 1.0s total 3.1s wall 18.0min
+step 352: E/N -1.12929 VarE/N 0.0225 |step| 19.619 sample 1.0s total 3.0s wall 18.0min
+step 353: E/N -1.12940 VarE/N 0.0121 |step| 19.762 sample 1.0s total 2.9s wall 18.1min
+step 354: E/N -1.12906 VarE/N 0.0142 |step| 19.376 sample 0.9s total 2.9s wall 18.1min
+step 355: E/N -1.12948 VarE/N 0.0135 |step| 18.917 sample 1.0s total 3.0s wall 18.2min
+step 356: E/N -1.12949 VarE/N 0.0100 |step| 19.766 sample 1.0s total 3.0s wall 18.2min
+step 357: E/N -1.12926 VarE/N 0.0100 |step| 19.779 sample 1.0s total 2.9s wall 18.3min
+step 358: E/N -1.12940 VarE/N 0.0107 |step| 19.763 sample 1.0s total 3.0s wall 18.3min
+step 359: E/N -1.12926 VarE/N 0.0120 |step| 20.765 sample 1.0s total 3.0s wall 18.4min
+step 360: E/N -1.12837 VarE/N 0.0513 |step| 20.803 sample 0.9s total 3.0s wall 18.4min
+step 361: E/N -1.12944 VarE/N 0.0089 |step| 19.467 sample 1.0s total 3.0s wall 18.5min
+step 362: E/N -1.12983 VarE/N 0.0142 |step| 19.790 sample 1.0s total 3.0s wall 18.5min
+step 363: E/N -1.12923 VarE/N 0.0213 |step| 19.262 sample 0.9s total 2.9s wall 18.6min
+step 364: E/N -1.12920 VarE/N 0.0087 |step| 19.012 sample 1.0s total 3.0s wall 18.6min
+step 365: E/N -1.12922 VarE/N 0.0124 |step| 19.210 sample 0.9s total 2.9s wall 18.7min
+step 366: E/N -1.12996 VarE/N 0.0127 |step| 20.182 sample 1.0s total 3.0s wall 18.7min
+step 367: E/N -1.12969 VarE/N 0.0091 |step| 20.024 sample 1.0s total 3.1s wall 18.8min
+step 368: E/N -1.12913 VarE/N 0.0110 |step| 19.574 sample 1.0s total 3.0s wall 18.8min
+step 369: E/N -1.12976 VarE/N 0.0096 |step| 20.288 sample 1.0s total 3.0s wall 18.9min
+step 370: E/N -1.12962 VarE/N 0.0124 |step| 20.515 sample 1.0s total 3.0s wall 18.9min
+step 371: E/N -1.12968 VarE/N 0.0105 |step| 19.477 sample 1.0s total 3.0s wall 19.0min
+step 372: E/N -1.12978 VarE/N 0.0169 |step| 19.504 sample 1.0s total 3.0s wall 19.0min
+step 373: E/N -1.12919 VarE/N 0.0104 |step| 19.342 sample 1.0s total 3.0s wall 19.1min
+step 374: E/N -1.12988 VarE/N 0.0131 |step| 19.275 sample 0.9s total 3.0s wall 19.1min
+step 375: E/N -1.12981 VarE/N 0.0146 |step| 19.370 sample 1.0s total 3.0s wall 19.2min
+step 376: E/N -1.12920 VarE/N 0.0121 |step| 19.963 sample 1.0s total 3.0s wall 19.2min
+step 377: E/N -1.12924 VarE/N 0.0105 |step| 18.810 sample 0.9s total 3.0s wall 19.3min
+step 378: E/N -1.12989 VarE/N 0.0121 |step| 19.615 sample 1.0s total 3.0s wall 19.3min
+step 379: E/N -1.12990 VarE/N 0.0208 |step| 19.974 sample 0.9s total 3.0s wall 19.4min
+step 380: E/N -1.12925 VarE/N 0.0112 |step| 20.187 sample 1.0s total 3.0s wall 19.4min
+step 381: E/N -1.12995 VarE/N 0.0131 |step| 19.923 sample 1.0s total 3.0s wall 19.5min
+step 382: E/N -1.12951 VarE/N 0.0103 |step| 19.672 sample 1.0s total 3.0s wall 19.5min
+step 383: E/N -1.12885 VarE/N 0.0274 |step| 20.467 sample 1.0s total 3.0s wall 19.6min
+step 384: E/N -1.12960 VarE/N 0.0101 |step| 20.136 sample 0.9s total 3.0s wall 19.6min
+step 385: E/N -1.12978 VarE/N 0.0140 |step| 20.499 sample 1.0s total 3.0s wall 19.7min
+step 386: E/N -1.12973 VarE/N 0.0143 |step| 19.564 sample 1.0s total 3.0s wall 19.7min
+step 387: E/N -1.12971 VarE/N 0.0096 |step| 20.374 sample 1.0s total 3.0s wall 19.8min
+step 388: E/N -1.12981 VarE/N 0.0103 |step| 19.382 sample 1.0s total 3.0s wall 19.8min
+step 389: E/N -1.12949 VarE/N 0.0117 |step| 20.470 sample 1.0s total 3.0s wall 19.9min
+step 390: E/N -1.12985 VarE/N 0.0129 |step| 20.900 sample 0.9s total 2.9s wall 19.9min
+step 391: E/N -1.12929 VarE/N 0.0113 |step| 20.004 sample 1.0s total 2.9s wall 20.0min
+step 392: E/N -1.12927 VarE/N 0.0121 |step| 19.705 sample 0.9s total 2.8s wall 20.0min
+step 393: E/N -1.12923 VarE/N 0.0111 |step| 19.745 sample 0.9s total 2.8s wall 20.1min
+step 394: E/N -1.12921 VarE/N 0.0118 |step| 19.707 sample 1.0s total 2.9s wall 20.1min
+step 395: E/N -1.12962 VarE/N 0.0091 |step| 19.615 sample 0.9s total 2.9s wall 20.2min
+step 396: E/N -1.12938 VarE/N 0.0140 |step| 19.786 sample 1.0s total 2.9s wall 20.2min
+step 397: E/N -1.12958 VarE/N 0.0109 |step| 19.847 sample 1.0s total 2.9s wall 20.3min
+step 398: E/N -1.12954 VarE/N 0.0105 |step| 19.559 sample 0.9s total 2.9s wall 20.3min
+step 399: E/N -1.12941 VarE/N 0.0114 |step| 20.426 sample 1.0s total 2.9s wall 20.4min
+step 400: E/N -1.12905 VarE/N 0.0137 |step| 19.916 sample 1.0s total 3.0s wall 20.4min
+step 401: E/N -1.12980 VarE/N 0.0115 |step| 19.571 sample 1.0s total 3.0s wall 20.5min
+step 402: E/N -1.12888 VarE/N 0.0394 |step| 20.314 sample 1.0s total 3.0s wall 20.5min
+step 403: E/N -1.12896 VarE/N 0.0606 |step| 19.898 sample 0.9s total 3.0s wall 20.6min
+step 404: E/N -1.12974 VarE/N 0.0117 |step| 19.079 sample 0.9s total 2.9s wall 20.6min
+step 405: E/N -1.12975 VarE/N 0.0130 |step| 20.739 sample 1.0s total 3.0s wall 20.7min
+step 406: E/N -1.12972 VarE/N 0.0080 |step| 19.661 sample 0.9s total 2.9s wall 20.7min
+step 407: E/N -1.12919 VarE/N 0.0122 |step| 19.261 sample 0.9s total 2.9s wall 20.8min
+step 408: E/N -1.12975 VarE/N 0.0153 |step| 19.975 sample 0.9s total 3.0s wall 20.8min
+step 409: E/N -1.12939 VarE/N 0.0095 |step| 19.514 sample 0.9s total 2.9s wall 20.9min
+step 410: E/N -1.12909 VarE/N 0.0099 |step| 19.531 sample 0.9s total 2.9s wall 20.9min
+step 411: E/N -1.12903 VarE/N 0.0140 |step| 20.099 sample 1.0s total 3.0s wall 21.0min
+step 412: E/N -1.12991 VarE/N 0.0090 |step| 18.795 sample 1.0s total 3.0s wall 21.0min
+step 413: E/N -1.12976 VarE/N 0.0128 |step| 20.015 sample 1.0s total 3.0s wall 21.1min
+step 414: E/N -1.12957 VarE/N 0.0108 |step| 20.143 sample 0.9s total 2.9s wall 21.1min
+step 415: E/N -1.12953 VarE/N 0.0092 |step| 19.550 sample 1.0s total 2.8s wall 21.2min
+step 416: E/N -1.12942 VarE/N 0.0096 |step| 20.225 sample 0.9s total 2.9s wall 21.2min
+step 417: E/N -1.12963 VarE/N 0.0113 |step| 19.624 sample 1.0s total 3.0s wall 21.3min
+step 418: E/N -1.12957 VarE/N 0.0124 |step| 20.464 sample 1.0s total 3.0s wall 21.3min
+step 419: E/N -1.12930 VarE/N 0.0116 |step| 20.137 sample 1.0s total 3.0s wall 21.4min
+step 420: E/N -1.12927 VarE/N 0.0104 |step| 20.377 sample 1.0s total 3.0s wall 21.4min
+step 421: E/N -1.12947 VarE/N 0.0094 |step| 20.208 sample 1.0s total 2.9s wall 21.5min
+step 422: E/N -1.12947 VarE/N 0.0114 |step| 19.852 sample 0.9s total 3.0s wall 21.5min
+step 423: E/N -1.12965 VarE/N 0.0160 |step| 19.864 sample 1.0s total 3.0s wall 21.6min
+step 424: E/N -1.12925 VarE/N 0.0090 |step| 19.509 sample 0.9s total 3.0s wall 21.6min
+step 425: E/N -1.12948 VarE/N 0.0105 |step| 20.333 sample 0.9s total 3.0s wall 21.7min
+step 426: E/N -1.12997 VarE/N 0.0079 |step| 19.047 sample 1.0s total 3.0s wall 21.7min
+step 427: E/N -1.12926 VarE/N 0.0099 |step| 19.471 sample 1.0s total 3.0s wall 21.8min
+step 428: E/N -1.13013 VarE/N 0.0151 |step| 20.248 sample 1.0s total 3.0s wall 21.8min
+step 429: E/N -1.12970 VarE/N 0.0094 |step| 19.432 sample 0.9s total 3.0s wall 21.9min
+step 430: E/N -1.12857 VarE/N 0.0889 |step| 19.462 sample 1.0s total 3.0s wall 21.9min
+step 431: E/N -1.12932 VarE/N 0.0116 |step| 20.048 sample 1.0s total 3.0s wall 22.0min
+step 432: E/N -1.12935 VarE/N 0.0201 |step| 19.955 sample 1.0s total 3.0s wall 22.0min
+step 433: E/N -1.13007 VarE/N 0.0094 |step| 19.534 sample 0.9s total 3.0s wall 22.1min
+step 434: E/N -1.12939 VarE/N 0.0101 |step| 20.260 sample 1.0s total 3.1s wall 22.1min
+step 435: E/N -1.12979 VarE/N 0.0206 |step| 19.863 sample 1.0s total 3.0s wall 22.2min
+step 436: E/N -1.12895 VarE/N 0.0091 |step| 20.001 sample 0.9s total 3.0s wall 22.2min
+step 437: E/N -1.13001 VarE/N 0.0115 |step| 19.676 sample 1.0s total 2.9s wall 22.3min
+step 438: E/N -1.12961 VarE/N 0.0077 |step| 19.037 sample 0.9s total 2.9s wall 22.3min
+step 439: E/N -1.12955 VarE/N 0.0086 |step| 19.176 sample 1.0s total 3.0s wall 22.4min
+step 440: E/N -1.13030 VarE/N 0.0623 |step| 19.874 sample 0.9s total 3.0s wall 22.4min
+step 441: E/N -1.12961 VarE/N 0.0088 |step| 19.602 sample 0.9s total 3.0s wall 22.5min
+step 442: E/N -1.12919 VarE/N 0.0096 |step| 18.975 sample 0.9s total 3.0s wall 22.5min
+step 443: E/N -1.12932 VarE/N 0.0083 |step| 20.394 sample 1.0s total 2.9s wall 22.6min
+step 444: E/N -1.12990 VarE/N 0.0100 |step| 20.056 sample 1.0s total 3.0s wall 22.6min
+step 445: E/N -1.12964 VarE/N 0.0108 |step| 19.665 sample 0.9s total 3.0s wall 22.7min
+step 446: E/N -1.12963 VarE/N 0.0098 |step| 20.026 sample 0.9s total 3.0s wall 22.7min
+step 447: E/N -1.12950 VarE/N 0.0114 |step| 19.269 sample 0.9s total 2.9s wall 22.8min
+step 448: E/N -1.12918 VarE/N 0.0120 |step| 20.443 sample 0.9s total 2.9s wall 22.8min
+step 449: E/N -1.12985 VarE/N 0.0119 |step| 20.484 sample 1.0s total 2.9s wall 22.8min
+step 450: E/N -1.12964 VarE/N 0.0133 |step| 20.224 sample 0.9s total 3.0s wall 22.9min
+step 451: E/N -1.12944 VarE/N 0.0151 |step| 21.034 sample 1.0s total 3.0s wall 23.0min
+step 452: E/N -1.12950 VarE/N 0.0089 |step| 20.319 sample 1.0s total 3.0s wall 23.0min
+step 453: E/N -1.12958 VarE/N 0.0121 |step| 20.338 sample 0.9s total 3.0s wall 23.1min
+step 454: E/N -1.12997 VarE/N 0.0121 |step| 19.847 sample 1.0s total 3.0s wall 23.1min
+step 455: E/N -1.12978 VarE/N 0.0082 |step| 19.760 sample 1.0s total 3.0s wall 23.2min
+step 456: E/N -1.12989 VarE/N 0.0124 |step| 19.622 sample 1.0s total 3.1s wall 23.2min
+step 457: E/N -1.12952 VarE/N 0.0121 |step| 19.372 sample 1.0s total 3.0s wall 23.3min
+step 458: E/N -1.12972 VarE/N 0.0094 |step| 19.943 sample 1.0s total 3.0s wall 23.3min
+step 459: E/N -1.12997 VarE/N 0.0080 |step| 19.552 sample 1.0s total 3.0s wall 23.4min
+step 460: E/N -1.12992 VarE/N 0.0152 |step| 20.854 sample 1.0s total 3.0s wall 23.4min
+step 461: E/N -1.12965 VarE/N 0.0096 |step| 18.930 sample 1.0s total 3.1s wall 23.5min
+step 462: E/N -1.12978 VarE/N 0.0075 |step| 18.857 sample 1.0s total 3.1s wall 23.5min
+step 463: E/N -1.12945 VarE/N 0.0106 |step| 20.540 sample 1.0s total 3.0s wall 23.6min
+step 464: E/N -1.12960 VarE/N 0.0102 |step| 19.663 sample 1.0s total 3.0s wall 23.6min
+step 465: E/N -1.12970 VarE/N 0.0104 |step| 20.058 sample 0.9s total 3.0s wall 23.7min
+step 466: E/N -1.12912 VarE/N 0.0079 |step| 19.096 sample 1.0s total 3.0s wall 23.7min
+step 467: E/N -1.12940 VarE/N 0.0122 |step| 19.162 sample 1.0s total 3.0s wall 23.8min
+step 468: E/N -1.12942 VarE/N 0.0097 |step| 19.986 sample 1.0s total 3.0s wall 23.8min
+step 469: E/N -1.12964 VarE/N 0.0139 |step| 20.294 sample 1.0s total 3.1s wall 23.9min
+step 470: E/N -1.12977 VarE/N 0.0093 |step| 19.801 sample 1.0s total 3.0s wall 23.9min
+step 471: E/N -1.12945 VarE/N 0.0094 |step| 19.040 sample 0.9s total 3.0s wall 24.0min
+step 472: E/N -1.12939 VarE/N 0.0097 |step| 19.372 sample 1.0s total 3.1s wall 24.0min
+step 473: E/N -1.12978 VarE/N 0.0094 |step| 19.836 sample 0.9s total 3.0s wall 24.1min
+step 474: E/N -1.12981 VarE/N 0.0084 |step| 19.066 sample 1.0s total 3.0s wall 24.1min
+step 475: E/N -1.12972 VarE/N 0.0070 |step| 18.803 sample 0.9s total 2.9s wall 24.2min
+step 476: E/N -1.12980 VarE/N 0.0112 |step| 19.450 sample 1.0s total 3.0s wall 24.2min
+step 477: E/N -1.13064 VarE/N 0.2485 |step| 19.857 sample 0.9s total 2.9s wall 24.3min
+step 478: E/N -1.12933 VarE/N 0.0096 |step| 19.902 sample 1.0s total 3.0s wall 24.3min
+step 479: E/N -1.12964 VarE/N 0.0082 |step| 19.034 sample 1.0s total 3.0s wall 24.4min
+step 480: E/N -1.12955 VarE/N 0.0092 |step| 18.837 sample 1.0s total 3.0s wall 24.4min
+step 481: E/N -1.12986 VarE/N 0.0091 |step| 19.050 sample 1.0s total 2.9s wall 24.5min
+step 482: E/N -1.12964 VarE/N 0.0104 |step| 20.042 sample 0.9s total 2.9s wall 24.5min
+step 483: E/N -1.12956 VarE/N 0.0112 |step| 20.360 sample 0.9s total 2.9s wall 24.6min
+step 484: E/N -1.12981 VarE/N 0.0096 |step| 20.176 sample 1.0s total 3.1s wall 24.6min
+step 485: E/N -1.12886 VarE/N 0.0103 |step| 19.599 sample 0.9s total 3.1s wall 24.7min
+step 486: E/N -1.12939 VarE/N 0.0141 |step| 19.979 sample 0.9s total 3.0s wall 24.7min
+step 487: E/N -1.12980 VarE/N 0.0089 |step| 19.055 sample 1.0s total 3.0s wall 24.8min
+step 488: E/N -1.12937 VarE/N 0.0097 |step| 18.703 sample 1.0s total 3.0s wall 24.8min
+step 489: E/N -1.12962 VarE/N 0.0081 |step| 18.359 sample 1.0s total 3.0s wall 24.9min
+step 490: E/N -1.12941 VarE/N 0.0094 |step| 18.984 sample 1.0s total 3.0s wall 24.9min
+step 491: E/N -1.12858 VarE/N 0.0140 |step| 20.617 sample 1.0s total 3.0s wall 25.0min
+step 492: E/N -1.12970 VarE/N 0.0167 |step| 19.588 sample 0.9s total 3.0s wall 25.0min
+step 493: E/N -1.12984 VarE/N 0.0086 |step| 20.472 sample 1.0s total 2.9s wall 25.1min
+step 494: E/N -1.12975 VarE/N 0.0068 |step| 18.636 sample 1.0s total 2.9s wall 25.1min
+step 495: E/N -1.12990 VarE/N 0.0090 |step| 19.985 sample 0.9s total 3.0s wall 25.2min
+step 496: E/N -1.12968 VarE/N 0.0081 |step| 19.713 sample 1.0s total 3.0s wall 25.2min
+step 497: E/N -1.12964 VarE/N 0.0103 |step| 19.935 sample 0.9s total 3.1s wall 25.3min
+step 498: E/N -1.12954 VarE/N 0.0085 |step| 19.415 sample 1.0s total 3.1s wall 25.3min
+step 499: E/N -1.13008 VarE/N 0.0127 |step| 20.249 sample 1.0s total 3.1s wall 25.4min
+step 500: E/N -1.12952 VarE/N 0.0123 |step| 19.134 sample 1.0s total 3.1s wall 25.4min
+step 501: E/N -1.13030 VarE/N 0.0101 |step| 19.785 sample 1.0s total 3.0s wall 25.5min
+step 502: E/N -1.12996 VarE/N 0.0136 |step| 19.380 sample 1.0s total 3.0s wall 25.5min
+step 503: E/N -1.12940 VarE/N 0.0110 |step| 19.921 sample 1.1s total 3.8s wall 25.6min
+step 504: E/N -1.12908 VarE/N 0.0099 |step| 19.656 sample 1.0s total 3.1s wall 25.6min
+step 505: E/N -1.12987 VarE/N 0.0095 |step| 18.960 sample 1.0s total 3.0s wall 25.7min
+step 506: E/N -1.12938 VarE/N 0.0091 |step| 19.465 sample 1.0s total 3.1s wall 25.7min
+step 507: E/N -1.12931 VarE/N 0.0096 |step| 18.380 sample 1.0s total 3.0s wall 25.8min
+step 508: E/N -1.12975 VarE/N 0.0118 |step| 20.823 sample 1.0s total 3.1s wall 25.8min
+step 509: E/N -1.12981 VarE/N 0.0084 |step| 20.138 sample 1.0s total 3.1s wall 25.9min
+step 510: E/N -1.12952 VarE/N 0.0083 |step| 20.104 sample 1.0s total 3.0s wall 25.9min
+step 511: E/N -1.12933 VarE/N 0.0098 |step| 19.497 sample 1.0s total 3.0s wall 26.0min
+step 512: E/N -1.13006 VarE/N 0.0105 |step| 19.301 sample 1.0s total 3.0s wall 26.0min
+step 513: E/N -1.12916 VarE/N 0.0149 |step| 18.876 sample 1.0s total 3.0s wall 26.1min
+step 514: E/N -1.12899 VarE/N 0.0241 |step| 18.858 sample 1.0s total 3.0s wall 26.1min
+step 515: E/N -1.12983 VarE/N 0.0088 |step| 19.763 sample 1.0s total 3.0s wall 26.2min
+step 516: E/N -1.12979 VarE/N 0.0131 |step| 19.895 sample 1.0s total 2.9s wall 26.2min
+step 517: E/N -1.12962 VarE/N 0.0089 |step| 19.586 sample 0.9s total 3.0s wall 26.3min
+step 518: E/N -1.12995 VarE/N 0.0230 |step| 19.720 sample 1.0s total 3.0s wall 26.3min
+step 519: E/N -1.13007 VarE/N 0.0091 |step| 19.291 sample 0.9s total 3.0s wall 26.4min
+step 520: E/N -1.12972 VarE/N 0.0405 |step| 18.668 sample 1.0s total 2.9s wall 26.4min
+step 521: E/N -1.12989 VarE/N 0.0103 |step| 20.413 sample 1.0s total 2.9s wall 26.5min
+step 522: E/N -1.12941 VarE/N 0.0239 |step| 20.542 sample 1.0s total 2.9s wall 26.5min
+step 523: E/N -1.12981 VarE/N 0.0122 |step| 19.948 sample 0.9s total 3.0s wall 26.6min
+step 524: E/N -1.12947 VarE/N 0.0079 |step| 19.027 sample 1.0s total 3.0s wall 26.6min
+step 525: E/N -1.12942 VarE/N 0.0098 |step| 20.068 sample 1.0s total 3.0s wall 26.7min
+step 526: E/N -1.12948 VarE/N 0.0103 |step| 19.571 sample 1.0s total 3.0s wall 26.7min
+step 527: E/N -1.13012 VarE/N 0.0128 |step| 19.872 sample 1.0s total 3.0s wall 26.8min
+step 528: E/N -1.12984 VarE/N 0.0119 |step| 18.717 sample 1.0s total 3.0s wall 26.8min
+step 529: E/N -1.12953 VarE/N 0.0073 |step| 18.556 sample 1.0s total 3.0s wall 26.9min
+step 530: E/N -1.12970 VarE/N 0.0097 |step| 18.923 sample 0.9s total 3.0s wall 26.9min
+step 531: E/N -1.12999 VarE/N 0.0115 |step| 19.709 sample 1.0s total 3.0s wall 27.0min
+step 532: E/N -1.12950 VarE/N 0.0104 |step| 20.130 sample 0.9s total 3.0s wall 27.0min
+step 533: E/N -1.12981 VarE/N 0.0142 |step| 19.927 sample 1.0s total 3.0s wall 27.1min
+step 534: E/N -1.12924 VarE/N 0.0117 |step| 18.957 sample 1.0s total 3.0s wall 27.1min
+step 535: E/N -1.13006 VarE/N 0.0136 |step| 18.531 sample 0.9s total 3.0s wall 27.2min
+step 536: E/N -1.12934 VarE/N 0.0121 |step| 20.087 sample 1.0s total 2.9s wall 27.2min
+step 537: E/N -1.12922 VarE/N 0.0164 |step| 19.748 sample 1.0s total 3.1s wall 27.3min
+step 538: E/N -1.12953 VarE/N 0.0126 |step| 19.405 sample 1.0s total 3.0s wall 27.3min
+step 539: E/N -1.12958 VarE/N 0.0110 |step| 19.317 sample 1.0s total 3.0s wall 27.4min
+step 540: E/N -1.12926 VarE/N 0.0094 |step| 18.991 sample 1.0s total 3.0s wall 27.4min
+step 541: E/N -1.13005 VarE/N 0.0088 |step| 19.320 sample 1.0s total 3.0s wall 27.5min
+step 542: E/N -1.12975 VarE/N 0.0092 |step| 19.536 sample 0.9s total 3.0s wall 27.5min
+step 543: E/N -1.12926 VarE/N 0.0093 |step| 19.183 sample 1.0s total 2.9s wall 27.6min
+step 544: E/N -1.12952 VarE/N 0.0088 |step| 19.698 sample 0.9s total 3.0s wall 27.6min
+step 545: E/N -1.12952 VarE/N 0.0097 |step| 19.525 sample 1.0s total 3.0s wall 27.7min
+step 546: E/N -1.12953 VarE/N 0.0092 |step| 19.269 sample 1.0s total 3.1s wall 27.7min
+step 547: E/N -1.12952 VarE/N 0.0138 |step| 18.810 sample 0.9s total 3.0s wall 27.8min
+step 548: E/N -1.12979 VarE/N 0.0155 |step| 19.678 sample 1.0s total 3.1s wall 27.8min
+step 549: E/N -1.13002 VarE/N 0.0105 |step| 19.514 sample 1.0s total 3.0s wall 27.9min
+step 550: E/N -1.12935 VarE/N 0.0204 |step| 19.788 sample 1.0s total 3.0s wall 27.9min
+step 551: E/N -1.12951 VarE/N 0.0097 |step| 19.638 sample 0.9s total 3.1s wall 28.0min
+step 552: E/N -1.12958 VarE/N 0.0143 |step| 20.297 sample 1.0s total 3.0s wall 28.0min
+step 553: E/N -1.12964 VarE/N 0.0110 |step| 19.628 sample 1.0s total 3.0s wall 28.1min
+step 554: E/N -1.12977 VarE/N 0.0084 |step| 19.160 sample 0.9s total 3.0s wall 28.1min
+step 555: E/N -1.12936 VarE/N 0.0090 |step| 19.728 sample 1.0s total 3.0s wall 28.2min
+step 556: E/N -1.13015 VarE/N 0.0101 |step| 18.393 sample 1.0s total 3.0s wall 28.2min
+step 557: E/N -1.12919 VarE/N 0.0106 |step| 20.063 sample 1.0s total 3.0s wall 28.3min
+step 558: E/N -1.12987 VarE/N 0.0096 |step| 20.371 sample 0.9s total 3.0s wall 28.3min
+step 559: E/N -1.12977 VarE/N 0.0110 |step| 20.489 sample 1.0s total 2.9s wall 28.4min
+step 560: E/N -1.12940 VarE/N 0.0437 |step| 19.634 sample 0.9s total 2.8s wall 28.4min
+step 561: E/N -1.12980 VarE/N 0.0132 |step| 19.914 sample 0.9s total 2.8s wall 28.5min
+step 562: E/N -1.12961 VarE/N 0.0086 |step| 20.146 sample 1.0s total 2.9s wall 28.5min
+step 563: E/N -1.12941 VarE/N 0.0108 |step| 19.336 sample 1.0s total 3.0s wall 28.6min
+step 564: E/N -1.12914 VarE/N 0.0073 |step| 18.732 sample 1.0s total 2.9s wall 28.6min
+step 565: E/N -1.12925 VarE/N 0.0092 |step| 19.165 sample 1.0s total 2.9s wall 28.7min
+step 566: E/N -1.12987 VarE/N 0.0086 |step| 18.308 sample 1.0s total 2.9s wall 28.7min
+step 567: E/N -1.12956 VarE/N 0.0119 |step| 19.647 sample 1.0s total 3.0s wall 28.8min
+step 568: E/N -1.12931 VarE/N 0.0103 |step| 18.799 sample 1.0s total 3.0s wall 28.8min
+step 569: E/N -1.12990 VarE/N 0.0092 |step| 19.760 sample 0.9s total 3.0s wall 28.9min
+step 570: E/N -1.12914 VarE/N 0.0091 |step| 18.191 sample 1.0s total 3.0s wall 28.9min
+step 571: E/N -1.12959 VarE/N 0.0091 |step| 19.262 sample 1.0s total 3.0s wall 29.0min
+step 572: E/N -1.12910 VarE/N 0.0181 |step| 20.036 sample 1.0s total 3.0s wall 29.0min
+step 573: E/N -1.12966 VarE/N 0.0086 |step| 19.220 sample 0.9s total 3.1s wall 29.1min
+step 574: E/N -1.12958 VarE/N 0.0122 |step| 19.714 sample 1.0s total 3.1s wall 29.1min
+step 575: E/N -1.12944 VarE/N 0.0100 |step| 19.414 sample 0.9s total 3.0s wall 29.2min
+step 576: E/N -1.12970 VarE/N 0.0125 |step| 20.067 sample 1.0s total 3.1s wall 29.2min
+step 577: E/N -1.12947 VarE/N 0.0091 |step| 19.432 sample 1.0s total 3.0s wall 29.3min
+step 578: E/N -1.12982 VarE/N 0.0095 |step| 19.414 sample 1.0s total 3.0s wall 29.3min
+step 579: E/N -1.12961 VarE/N 0.0097 |step| 19.708 sample 0.9s total 2.9s wall 29.4min
+step 580: E/N -1.12990 VarE/N 0.0112 |step| 19.375 sample 1.0s total 3.0s wall 29.4min
+step 581: E/N -1.12934 VarE/N 0.0118 |step| 19.536 sample 1.0s total 3.0s wall 29.5min
+step 582: E/N -1.12948 VarE/N 0.0097 |step| 19.692 sample 1.0s total 3.0s wall 29.5min
+step 583: E/N -1.12945 VarE/N 0.0117 |step| 19.251 sample 1.0s total 3.0s wall 29.6min
+step 584: E/N -1.12970 VarE/N 0.0087 |step| 18.706 sample 0.9s total 3.0s wall 29.6min
+step 585: E/N -1.12983 VarE/N 0.0138 |step| 20.782 sample 1.0s total 3.0s wall 29.7min
+step 586: E/N -1.12929 VarE/N 0.0138 |step| 19.680 sample 1.0s total 3.2s wall 29.7min
+step 587: E/N -1.12937 VarE/N 0.0085 |step| 19.571 sample 0.9s total 2.9s wall 29.8min
+step 588: E/N -1.12944 VarE/N 0.0074 |step| 20.238 sample 1.0s total 3.0s wall 29.8min
+step 589: E/N -1.13008 VarE/N 0.0107 |step| 20.036 sample 0.9s total 2.9s wall 29.9min
+step 590: E/N -1.12968 VarE/N 0.0103 |step| 19.699 sample 1.0s total 3.0s wall 29.9min
+step 591: E/N -1.13006 VarE/N 0.0129 |step| 19.852 sample 0.9s total 2.9s wall 30.0min
+step 592: E/N -1.12916 VarE/N 0.0103 |step| 19.186 sample 0.9s total 3.0s wall 30.0min
+step 593: E/N -1.12936 VarE/N 0.0081 |step| 19.363 sample 1.0s total 2.9s wall 30.1min
+step 594: E/N -1.12962 VarE/N 0.0178 |step| 20.127 sample 0.9s total 2.9s wall 30.1min
+step 595: E/N -1.12925 VarE/N 0.0089 |step| 19.605 sample 0.9s total 3.0s wall 30.2min
+step 596: E/N -1.13013 VarE/N 0.0175 |step| 20.914 sample 1.0s total 2.9s wall 30.2min
+step 597: E/N -1.12996 VarE/N 0.0109 |step| 19.491 sample 1.0s total 2.9s wall 30.3min
+step 598: E/N -1.12983 VarE/N 0.0079 |step| 19.443 sample 1.0s total 3.0s wall 30.3min
+step 599: E/N -1.12956 VarE/N 0.0079 |step| 19.232 sample 0.9s total 2.9s wall 30.4min
+step 600: E/N -1.12967 VarE/N 0.0086 |step| 19.153 sample 1.0s total 3.0s wall 30.4min
+step 601: E/N -1.13003 VarE/N 0.0118 |step| 19.979 sample 1.0s total 3.0s wall 30.5min
+step 602: E/N -1.13022 VarE/N 0.0097 |step| 18.365 sample 0.9s total 2.9s wall 30.5min
+step 603: E/N -1.12993 VarE/N 0.0099 |step| 19.973 sample 0.9s total 2.9s wall 30.6min
+step 604: E/N -1.12960 VarE/N 0.0131 |step| 19.846 sample 1.0s total 2.9s wall 30.6min
+step 605: E/N -1.12982 VarE/N 0.0097 |step| 18.983 sample 0.9s total 2.9s wall 30.7min
+step 606: E/N -1.12967 VarE/N 0.0101 |step| 19.886 sample 1.0s total 3.0s wall 30.7min
+step 607: E/N -1.12926 VarE/N 0.0114 |step| 18.859 sample 1.0s total 3.0s wall 30.8min
+step 608: E/N -1.12981 VarE/N 0.0138 |step| 19.275 sample 1.0s total 2.9s wall 30.8min
+step 609: E/N -1.12967 VarE/N 0.0134 |step| 19.403 sample 1.0s total 2.9s wall 30.9min
+step 610: E/N -1.12973 VarE/N 0.0078 |step| 19.167 sample 1.0s total 2.9s wall 30.9min
+step 611: E/N -1.12966 VarE/N 0.0085 |step| 19.138 sample 0.9s total 2.9s wall 31.0min
+step 612: E/N -1.12940 VarE/N 0.0128 |step| 19.071 sample 1.0s total 2.9s wall 31.0min
+step 613: E/N -1.12972 VarE/N 0.0071 |step| 17.866 sample 0.9s total 2.9s wall 31.0min
+step 614: E/N -1.12983 VarE/N 0.0117 |step| 19.190 sample 1.0s total 3.0s wall 31.1min
+step 615: E/N -1.12998 VarE/N 0.0111 |step| 19.109 sample 0.9s total 2.9s wall 31.1min
+step 616: E/N -1.12912 VarE/N 0.0116 |step| 19.303 sample 1.0s total 2.9s wall 31.2min
+step 617: E/N -1.12962 VarE/N 0.0109 |step| 19.401 sample 1.0s total 3.0s wall 31.2min
+step 618: E/N -1.12950 VarE/N 0.0079 |step| 19.045 sample 0.9s total 3.0s wall 31.3min
+step 619: E/N -1.12970 VarE/N 0.0084 |step| 19.915 sample 1.0s total 3.0s wall 31.3min
+step 620: E/N -1.12922 VarE/N 0.0129 |step| 19.028 sample 0.9s total 2.8s wall 31.4min
+step 621: E/N -1.12971 VarE/N 0.0095 |step| 18.266 sample 0.9s total 2.9s wall 31.4min
+step 622: E/N -1.12971 VarE/N 0.0093 |step| 19.400 sample 0.9s total 2.9s wall 31.5min
+step 623: E/N -1.12958 VarE/N 0.0091 |step| 20.284 sample 1.0s total 3.0s wall 31.5min
+step 624: E/N -1.12935 VarE/N 0.0099 |step| 19.649 sample 0.9s total 3.0s wall 31.6min
+step 625: E/N -1.12973 VarE/N 0.0111 |step| 19.746 sample 1.0s total 2.9s wall 31.6min
+step 626: E/N -1.12945 VarE/N 0.0083 |step| 18.649 sample 1.0s total 3.0s wall 31.7min
+step 627: E/N -1.12955 VarE/N 0.0101 |step| 19.787 sample 0.9s total 2.9s wall 31.7min
+step 628: E/N -1.12947 VarE/N 0.0101 |step| 20.254 sample 0.9s total 2.9s wall 31.8min
+step 629: E/N -1.12940 VarE/N 0.0150 |step| 20.470 sample 1.0s total 3.0s wall 31.8min
+step 630: E/N -1.12947 VarE/N 0.0108 |step| 19.090 sample 0.9s total 2.9s wall 31.9min
+step 631: E/N -1.12923 VarE/N 0.0108 |step| 19.001 sample 1.0s total 3.0s wall 31.9min
+step 632: E/N -1.12984 VarE/N 0.0102 |step| 19.383 sample 0.9s total 2.9s wall 32.0min
+Traceback (most recent call last):
+  File "/root/run_rect.py", line 218, in <module>
+    step = opt.get_step(samples)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/optimizer/qngd.py", line 263, in get_step
+    Ebar = self.get_Ebar(samples)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/optimizer/qngd.py", line 256, in get_Ebar
+    return self._grad.ebar(self._state, samples)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/optimizer/gradient.py", line 77, in ebar
+    Eloc = self._hamiltonian.Oloc(state, samples).astype(get_default_dtype())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 841, in Oloc
+    return _Oloc(state, samples, self.jax_op_list)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 342, in _Oloc
+    Olocx, psi_out = get_Olocx_terms(spins, psi, internal, off_diags)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 261, in chunked_f
+    out = fn_loop(static_args, *dynamic_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 252, in fn_loop
+    outputs = [f(*eqx.combine(args, static_args)) for args in dynamic_args]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 331, in get_Olocx_terms
+    psi_conn = state(s_conn)
+               ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/state/variational.py", line 444, in __call__
+    psi = self._direct_forward(self.model, s)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 261, in chunked_f
+    out = fn_loop(static_args, *dynamic_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 252, in fn_loop
+    outputs = [f(*eqx.combine(args, static_args)) for args in dynamic_args]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/state/variational.py", line 332, in <lambda>
+    sharded_forward = lambda model, s: self._batch_forward(
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 209, in __call__
+    return _call(self, False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 271, in _call
+    marker.block_until_ready()
+KeyboardInterrupt

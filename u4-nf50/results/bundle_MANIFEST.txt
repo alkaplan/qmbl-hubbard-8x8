@@ -1,0 +1,30 @@
+Official bundle, QMBL Hubbard/square_64_P_25_4, seeds 1 (first sampler) + 2 (--second); state_hash 2befe0c159cdf938
+Bundle (flat directory, uploaded to the qmbl-lanczos Modal volume, one copy per seed under
+  /sq64u4n50_off_b4_r2_s1_first and /sq64u4n50_off_b4_r2_s2_second):
+  inst.json ls_fast.py pf_fast.py pf_state.py ls_b4.npz op_verify.py qrec_verify/ requirements.txt MANIFEST.sha256
+  (ls_b4.npz is state.npz here, byte-identical.)
+Run: detached Modal .spawn() of run_remote_dir on the deployed qmbl-lanczos app (one H100 80GB per seed), image =
+  CUDA 12.9.1, Python 3.13, jax[cuda12]==0.8.3, jaxlib 0.8.3, netket 3.22.4, flatbuffers==25.12.19, cupy-cuda12x;
+  image env XLA_PYTHON_CLIENT_PREALLOCATE=false. Started 2026-12-16 16:36 UTC.
+Command per seed:
+  PF_CHUNK=2048 python -u op_verify.py score --instance-file inst.json --state jax:ls_fast.py:build \
+    --params ls_b4.npz --chunk-size 512 --seed 1 --max-hours 4 --out out/score_1.json
+  PF_CHUNK=2048 python -u op_verify.py score --instance-file inst.json --state jax:ls_fast.py:build \
+    --params ls_b4.npz --chunk-size 512 --seed 2 --second --max-hours 4 --out out/score_2.json
+  python op_verify.py combine --instance-file inst.json score_1.json score_2.json --out combine.json
+  (PF_SMALL=64 and PF_DEDUP=1 at their defaults.)
+A first launch of the same pair failed at import (pf_state.py missing from the bundle) before any sample was drawn;
+  the pair above is the relaunch with pf_state.py added.
+state_hash: the verifier hashes the parameter tree of a jax state, so 2befe0c159cdf938 depends on state.npz only
+  (recomputed locally through both ls_fast.py:build and qmbl_state.py:build).
+sha256:
+  state.npz    cf2b65e47155d18e08dfd5651ae60c45c9d61799c9cc925f2ee6560bdd779727
+  ls_fast.py   50ff6dbaeb798c5cb88bab5c6b561f57d832065af9489c3ac8eb1e432eb8e67b
+  pf_fast.py   ec312f51a2d4f5617af8f89120f9312b846a44b23eb60780378877f886123b5e
+  pf_state.py  d1c9dd14534ea5f36f45f830676399205a8083e77552a99b7fc27e589d34096d
+  inst.json    905bc821adcf16a6bcdb3e949e07aad0d257e224d4b56fff89b6e9d59c4c27d8
+  op_verify.py 388b66f79d6b25e596f4104886c67569605ea90056e7f2818ede343e0915e515f
+verifier: quantum-many-body-leaderboard/verifier @ d5127395347b61d7900e420af5a0549d2fcf1c82 (v1.13)
+code: alkaplan/qmbl-hubbard @ 53ac389ef195b767e905b37ad96955caeebbc3fd (branch devin/1797419998-pf-fast-verifier, PR #52):
+  ls_fast.py, pf_fast.py and pf_state.py identical to neuralhubbard/ in that commit
+qmbl_state.py (QMBL entry point) is not part of the scored bundle; see ../README.md.

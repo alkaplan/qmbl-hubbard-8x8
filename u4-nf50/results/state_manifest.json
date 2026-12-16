@@ -1,0 +1,9 @@
+{
+ "state_npz_sha256": "cf2b65e47155d18e08dfd5651ae60c45c9d61799c9cc925f2ee6560bdd779727",
+ "state_hash": "2befe0c159cdf938",
+ "source": "qmbl-neuralhubbard:/sq64u4n50_pf_b4/params.eqx (build/params.eqx; 4 blocks 0,5,10,15 of the 16-block sq64u4n50_pf_c01 state, W x 5/17, then 1150 unprojected SR steps)",
+ "symm": null,
+ "alpha": 0.0158593,
+ "alpha_source": "one-Lanczos-step alpha minimising <psi_LS|H|psi_LS>/<psi_LS|psi_LS> on the 16-block state (ls_energy.py), reused unchanged",
+ "clean_eval": "E0 -1.12947(7)/site, E_LS -1.13087(7)/site, 47,104 samples, float32 quantax, dedup estimator (build/logs/lsd_b4_ls.json)"
+}

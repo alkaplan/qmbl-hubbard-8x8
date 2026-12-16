@@ -1,0 +1,457 @@
+{
+  "model": "Hubbard",
+  "lattice": "square",
+  "n_sites": 64,
+  "boundary": "P",
+  "params": {
+    "Nf": 25,
+    "U": 4
+  },
+  "instance_id": "Hubbard/square_64_P_25_4",
+  "rows": [
+    {
+      "energy": -72.344,
+      "sigma": 0.000331,
+      "energy_variance": 0.59,
+      "dof": 50,
+      "einf": 39.0625,
+      "v_score": 0.002376845513757116,
+      "method": "VMC",
+      "ansatz": "PP + RBM",
+      "method_detail": "Lanczos steps, α = 8, 1x1 RBM subspace; projected: SU(2), K = 0",
+      "method_as_published": "mVMC with SU(2) and momentum projections (gamma point) + RBM + Lanczos, (U=4), alpha = 8 with 1x1 RBM subspace",
+      "family": "RBM",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 5130,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 800,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": 1000,
+        "vmc_schedule": {
+          "kind": "mvmc",
+          "code": "mVMC_RBM 1.1.0 (varbench/methods programs/mVMC_RBM, def files from programs/mVMC_makedef/make_all.py @ ed31bb0)",
+          "n_proc": 8,
+          "NVMCSample": 100,
+          "NSplitSize": 1,
+          "NVMCInterval": 1,
+          "NVMCWarmUp": 100,
+          "NSROptItrStep": 1000,
+          "NMPTrans": 64,
+          "NSPGaussLeg": 8,
+          "NQPOptTrans": 1,
+          "NExUpdatePath": 0,
+          "NSRCG": 0,
+          "complex": true,
+          "n_size": 50,
+          "parameters_real": 10260
+        },
+        "reported_as": "scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh: \"python3 ../../../../programs/mVMC_makedef/make_all.py\" ; \"mpiexec -np 8 ../../../../../programs/mVMC_RBM/build/src/mVMC/vmc.out -e namelist.def\" || scripts/Hubbard/square_64_P_25_4/mVMC/dat_input_makedef.txt: \"Lx 8\" \"Ly 8\" \"Ne 50\" \"U 4.0\" \"alpha 8\" \"APFlag 0\" || programs/mVMC_makedef/sub_modpara_namelist.py: \"def make_modpara(..., NSROptItrStep=1000,NSROptItrSmp=100, NVMCWarmUp=100, NVMCInterval=1, NVMCSample=100, NSplitSize=1,...)\" ; optimisation call \"make_modpara(dir_def,pre=\"\",post=\"\",NVMCCalMode=0,NLanczosMode=0,NDataIdxStart=1,NDataQtySmp=1,\" ; modpara lines \"NSPGaussLeg    8\", \"NMPTrans       {}\".format(APsgn*Nsite), \"NneuronGeneral {}\".format(alpha*Nsite) || programs/mVMC_makedef/sub_orbitalidx.py: \"NOrbitalIdx {}\".format(Nsite**2), \"ComplexType 1\" ; sub_rbm_hlayeridx.py: \"NRBM_HiddenLayerIdx \"+\"{}\".format(alpha) ; sub_rbm_playeridx.py: \"NRBM_PhysLayerIdx \"+\"{}\".format(2) ; sub_rbm_phidx.py: \"NRBM_HiddenLayerIdx \"+\"{}\".format(2*alpha*Nsite) || mVMC 1.1.0 manual (programs/mVMC_RBM/mVMC-v1.1.0-en.pdf): \"NVMCSample ... The sample numbers to calculate the expected values.\" ; \"NVMCInterval ... The local update will be performed Nsite x NVMCInterval times.\" ; \"NSplitSize ... The number of processes of MPI parallelization.\" ; \"NSROptItrStep ... The whole step number to optimize variational parameters by SR method.\" || programs/mVMC_makedef/README.txt: \"For simplicity, we focus on the case of Ns=8x8, Ne=50 or 64, U=4 or 8\" ; \"1. Optimize f_ij of pair wave function only using the unrestricted Hartree-Fock solution. 2. Once you get the optimized f_ij, turn on RBM parameters and optimize them. 3. ... turn on the spin and momentum projections and optimize f_ij and RBM again. 4. When you optimize all the parameters, apply the Lanczos method to calculate the ground-state energy.\" || VarBench Hubbard/supplements/Imada_group_overview.md: \"-72.344(4) | 0.000331 | 0.59(2) | 0.00494(1) | (3*pi/4, pi) | mVMC with SU(2) and momentum projections (gamma point) + RBM + Lanczos, (U=4) (Ne = 50) | alpha = 8, with 1x1 subblattice\" || scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh: \"python3 ../../../../programs/mVMC_makedef/make_all.py\" ... \"mpiexec -np 8 ../../../../../programs/mVMC_RBM/build/src/mVMC/vmc.out -e namelist.def\"; dat_input_makedef.txt: \"Lx 8\", \"Ly 8\", \"Ne 50\", \"alpha 8\", \"APFlag 0\" || programs/mVMC_makedef/sub_modpara_namelist.py L52-61: \"def make_modpara(output, ..., NSROptItrStep=1000, NSROptItrSmp=100, NVMCWarmUp=100, NVMCInterval=1, NVMCSample=100, NSplitSize=1, rnd=12345, alpha=4)\"; L84-103: \"Nsite {}\", \"Ncond {}\", \"NSPGaussLeg 8\", \"NMPTrans {}\".format(APsgn*Nsite), \"NVMCWarmUp {}\", \"NVMCInterval {}\", \"NVMCSample {}\", \"NExUpdatePath 0\", \"NSplitSize {}\", \"NStore 1\"; L110-111 (optimisation call): \"make_modpara(dir_def,pre=\\\"\\\",post=\\\"\\\",NVMCCalMode=0,NLanczosMode=0,NDataIdxStart=1,NDataQtySmp=1, Nsite=Nsite,Ne=Ne,APsgn=APsgn,rnd=rnd,alpha=alpha)\" || programs/mVMC_makedef/sub_orbitalidx.py: \"NOrbitalIdx {}\".format(Nsite**2), \"ComplexType 1\"; sub_rbm_hlayeridx.py / sub_rbm_playeridx.py / sub_rbm_phidx.py: \"ComplexType 1\" || programs/mVMC_RBM/src/mVMC/readdef.c L575: \"bufInt[IdxNe] = (bufInt[IdxNLocSpin] + bufInt[IdxNCond]) / 2\"; L726-728: \"if (NMPTrans < 0) { ... NMPTrans *= -1;\"; L741: \"Nsize = 2 * Ne;\"; L762-763: \"NQPFix = NSPGaussLeg * NMPTrans; NQPFull = NQPFix * NQPOptTrans;\"; L1835: \"bufInt[IdxNQPOptTrans] = 1;\"; L1864: \"NSRCG = 0;\" (SetDefaultValuesModPara; modpara.def writes neither) || calib/raw/runs/hub_np8/output/zvo_SRinfo.dat (QMBL calibration run of this script's def files, 2026-09-25): \"#Npara Msize ...\" / \" 5130 10258 ...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/mVMC/dat_input_makedef.txt ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/sub_modpara_namelist.py#L52 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/sub_modpara_namelist.py#L110 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/sub_orbitalidx.py ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/sub_rbm_phidx.py ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/README.txt ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_RBM/src/mVMC/vmcmain.c#L239 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_RBM/src/mVMC/average.c#L41 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_RBM/mVMC-v1.1.0-en.pdf ; https://github.com/varbench/varbench/blob/390a21eab7eb6898d663bc594bc139d1ec616711/Hubbard/supplements/Imada_group_overview.md (compute pass 2026-09-24) || https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/mVMC/dat_input_makedef.txt ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/sub_modpara_namelist.py#L52 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_makedef/sub_orbitalidx.py ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_RBM/src/mVMC/readdef.c#L726 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/mVMC_RBM/src/mVMC/readdef.c#L1797 ; qmbl-runs/cost-routes-2026-09-24/calib/ (CALIB.md, raw/runs/hub_defs, raw/runs/hub_np8) (pass 2026-09-27) (compute pass 2026-09-27)",
+        "scope": "row",
+        "confidence": "low",
+        "note": "parameters = Nsite^2 + alpha + 2 + 2 alpha Nsite = 64^2 + 8 + 2 + 2*8*64 = 5130 COMPLEX parameters (ComplexType 1 in every def file; 10260 real numbers): pair-product orbitals f_ij without sublattice structure (NOrbitalIdx = Nsite^2), RBM hidden biases (alpha), physical-layer biases (2, one per spin), and translation-invariant RBM weights (2 alpha Nsite, the 1x1 RBM sublattice sub_rbm_phidx.py generates, as the method string states). samples = NVMCSample x MPI processes / NSplitSize = 100 x 8 / 1 = 800 per SR step: with NSplitSize = 1 every rank is its own sampling group (vmcmain.c \"group1 = rank0/NSplitSize\"), draws NVMCSample samples after NVMCWarmUp = 100 (each separated by NVMCInterval x Nsite = 64 proposals) and WeightAverageWE sums the weights over all ranks (average.c); iterations = NSROptItrStep = 1000 SR steps (the parameters are averaged over the last NSROptItrSmp = 100). All of these are the defaults of make_modpara, not overridden by the optimisation call. Each amplitude sums a Pfaffian of the 50-electron pair-product state over NSPGaussLeg x |NMPTrans| = 8 x 64 = 512 spin/momentum projection points. Doubt (why confidence is low): the script is the simplified template of programs/mVMC_makedef/README.txt (\"For simplicity, we focus on the case of Ns=8x8\"). It runs ONE optimisation stage with the projections and the RBM on from the start, while the README's protocol has three optimisation stages (f_ij alone from the UHF solution, then the RBM, then the projections) whose step counts are not stated anywhere, and it never runs the Lanczos step the energy includes: make_all.py also writes namelist_aft.def/modpara_aft.def (NVMCCalMode=1, NLanczosMode=1, NVMCWarmUp=500, NVMCInterval=5, NVMCSample=5000, NDataQtySmp=10) but mVMC.sh does not call it. So the counts are the script's single stage, not the published run's total. No time is recorded anywhere; \"mpiexec -np 8\" names MPI processes, not hardware. || pass 2026-09-27: vmc_schedule read from the def files the script generates: n_proc 8 (mpiexec -np 8); NVMCSample 100, NVMCWarmUp 100, NVMCInterval 1, NSplitSize 1, NSROptItrStep 1000 (make_modpara defaults, not overridden by the optimisation call); NSPGaussLeg 8; NExUpdatePath 0 (hops); NQPOptTrans 1 and NSRCG 0 are mVMC defaults (no qpopttrans.def in namelist.def, no NSRCG line in modpara.def). NMPTrans = 64: modpara.def writes APsgn x Nsite = 64; N_QP = NSPGaussLeg x NMPTrans = 512 projection terms. n_size = 2 Ne = Ncond = 50 (NlocalSpin 0 for Hubbard). complex true: every def file has ComplexType 1. parameters_real = 2 x 5130 = 10260 (N^2 + alpha + 2 + 2 alpha N complex parameters = 64^2 + 8 + 2 + 1024; the calibration run of these def files printed Npara 5130 in zvo_SRinfo.dat). As before: one optimisation stage only (the README's three-stage protocol and the Lanczos step, namelist_aft.def with NVMCSample 5000, are not run by mVMC.sh), so confidence stays low."
+      },
+      "verified": {
+        "checked_on": "2026-09-29",
+        "scope": "config",
+        "method": "scripts/Hubbard/square_64_P_25_4/mVMC/{mVMC.sh, dat_input_makedef.txt}; programs/mVMC_makedef/{make_all.py, sub_trans.py, sub_coulombinter.py, sub_qptransidx.py, sub_modpara_namelist.py, sub_rbm_phidx.py} and mVMC source (programs/mVMC_RBM/src/mVMC/readdef.c, calham.c) read (varbench/methods@ed31bb0); VarBench Hubbard/supplements/Imada_group_overview.md (created ca26677, M. Schmid, 2021-11-14); VarBench history (git clone of github.com/varbench/varbench, partial, read with git log --follow; old names normalised)",
+        "location": "dat_input_makedef.txt: 'Lx 8', 'Ly 8', 'Ne 50', 'U 4.0', 'alpha 8', 'APFlag 0' ('## x: P, y: P'); modpara: '2Sz 0', 'NSPGaussLeg 8', 'NSPStot 0' (S = 0), qptransidx all 64 translations weight 1.0 (K = 0); _aft run 'NVMCCalMode=1,NLanczosMode=1' (one Lanczos step)",
+        "reported_as": "-72.344(4) | 0.000331 | 0.59(2) | ... (U=4) (Ne = 50) | alpha = 8, with 1x1 subblattice (overview); VarBench file: '-72.344(4) | 3.31e-4 | 0.59(2) | mVMC ... (U=4), alpha = 8 with 1x1 RBM subspace'",
+        "conversion": "none (total energy; stored without the parenthetical)",
+        "note": "The generator targets exactly these runs (README: 'we focus on the case of Ns=8x8, Ne=50 or 64, U=4 or 8'): 8x8 torus P-P, t = 1 (trans.def writes 1.0, mVMC H_T = -sum t_ij c+c per calham.c), U n_up n_dn, 25 + 25 electrons (Ne total 50, 2Sz 0), SU(2) and K = 0 projections, one Lanczos step, RBM with translation-invariant (1x1) weights (sub_rbm_phidx.py), alpha 8: the instance and method as printed; variational (Lanczos-step energy of a variational state) right. History: first uploaded 2021-10-05 (2ab3a17) as '-1.130374 | 6.65e-6 | 1.13e-4': the energy per site (x 64 = -72.3439), the sigma per electron (x 50 = 3.3e-4) and the variance relative to E^2 (x 72.344^2 = 0.59), i.e. the same state; as totals -72.344(4) | 3.31e-4 | 0.59(2) since 2021-10-21 (16077f2), unchanged. See the separate sigma question.",
+        "source_entry": "VB2-varbench-code-hubbard#94 (qmbl-verify 2026-09-29; reader verification, not in a skeptic's scope; applied by ruling A2, 2026-10-02)",
+        "secondary_of": null
+      },
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh",
+        "script": "scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/mVMC/mVMC.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/square_64_P_25_4.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -72.11732,
+      "sigma": 0.00089,
+      "energy_variance": 1.43,
+      "dof": 50,
+      "einf": 39.0625,
+      "v_score": 0.005784343942887791,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Jastrow + backflow",
+      "method_as_published": "VMC with uniform pairing (+Jastrow and backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-08, commit cdf9ed5) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 20,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh: \"../../../../programs/vmc_hubbard/Prep_uniform_wf.x < datprep.d > prep.out\" ; \"../../../../programs/vmc_hubbard/Main_uniform_wf.x < datasvmc.d > VMC.out\" ; \"echo \\\"0 1000 5 0\\\" | .../Energy.x  #energy (<H>/N) + error\" || scripts/Hubbard/square_64_P_25_4/VMC-uniform/datasvmc.d: \"itestr=2\" \"ngen=2000000\" \"nscra=200\" \"&vmc nbra=64\" \"&optimization nbra=64 ... nweight=5000 ibinit=50 ... tau=0.02\" || scripts/Hubbard/square_64_P_25_4/VMC-uniform/datprep.d &wavefunction: iesd=14 iback(1)=1 iback(2)=1 iback(3)=1 iback(4)=1 iesfree=1 ieskin=1 ; &nelectrons nelup=25 neldo=39 || programs/vmc_hubbard/Main_uniform_wf.f: \"np=iesm+iesd+iesh+ibacktot+iesfree+iessw+iesup+ieskin\"; \"c     itestr=2 VMC ... c     itestr=-2 Full Minimizator\"; \"parameter(nx=45,L=270,...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/VMC-uniform/datasvmc.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/square_64_P_25_4/VMC-uniform/datprep.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L205 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L152 (compute pass 2026-09-24)",
+        "scope": "row",
+        "confidence": "medium",
+        "note": "parameters = np = iesm + iesd + iesh + (iback(1..4)) + iesfree + iessw + iesup + ieskin = 0 + 14 + 0 + 4 + 1 + 0 + 0 + 1 = 20 variational parameters (the code's own formula, Main_uniform_wf.f), matching the 20 optimised values listed in datprep.d after the namelists (Jastrow, backflow, pairing/field and chemical-potential terms, in the order the code reads them; &nelectrons nelup=25 neldo=39; one determinant of backflow orbitals per configuration). The script does NOT optimise: datasvmc.d sets itestr=2 (\"VMC\", measurement with the fixed parameters read from datprep.d; itestr=-2 is the minimiser) and the program README says the input files contain \"the optimal variational parameters\". The run it scripts is one measurement of ngen = 2000000 Monte Carlo generations of nbra = 64 = N single-electron proposals each (one walker, nw=1), from which Energy.x takes bins of 1000 and drops the first 5. The &optimization namelist in the same file (nweight=5000 generations per SR step, ibinit=50, tau=0.02) is not read at itestr=2, and no file states how many optimisation steps produced the parameters, so samples and iterations (per optimisation step, and optimisation steps) are null. Doubt: the Fortran as committed is compiled for nx=45, L=270 (Main_uniform_wf.f parameter statement), so for this 64-site instance the program must be edited and recompiled before the script can run. Searched for the optimisation run: the script, both input files, programs/vmc_hubbard (README, Main_*/Prep_* sources), the VarBench data file and Hubbard/supplements (Imada_group_overview.md, AFQMC.md), the VarBench paper (arXiv:2302.04919, Sec. S3 on VMC). No time is recorded anywhere."
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-08, commit cdf9ed5) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh)",
+          "reported_as": "VarBench upload cdf9ed5: -72.11732",
+          "location": "VarBench history of Hubbard/square_64_P_25_4.md: 2021-10-08, commit cdf9ed5",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds no valid cluster, not this instance; the inputs otherwise match it (VB2). Levy et al. quote the 8 x 8 VMC energies as 'VMC [14]' (arXiv:2308.08594 Table I), but the reader found the stored digits only in the upload. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#84 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh",
+        "script": "scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-08, commit cdf9ed5) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/VMC-uniform/vmc_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/square_64_P_25_4.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -72.2174,
+      "sigma": 0.0006,
+      "energy_variance": null,
+      "dof": 50,
+      "einf": 39.0625,
+      "v_score": null,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Jastrow + backflow",
+      "method_as_published": "FN on the state above",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "fixed[- ]node|^fn\\b|\\bfn",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-13, commit 0a507e7) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/FN-uniform/fn_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-13, commit 0a507e7) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/FN-uniform/fn_hubbard.sh)",
+          "reported_as": "VarBench upload 0a507e7: -72.2174",
+          "location": "VarBench history of Hubbard/square_64_P_25_4.md: 2021-10-13, commit 0a507e7",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds no valid cluster, not this instance; the inputs otherwise match it (VB2). The reader found the stored digits only in the upload. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#85 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/FN-uniform/fn_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/FN-uniform/fn_hubbard.sh",
+        "script": "scripts/Hubbard/square_64_P_25_4/FN-uniform/fn_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-13, commit 0a507e7) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_4/FN-uniform/fn_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/square_64_P_25_4.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -72.48192,
+      "sigma": 0.00192,
+      "energy_variance": null,
+      "dof": 50,
+      "einf": 39.0625,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": null,
+      "method_detail": "",
+      "method_as_published": "AFQMC (constrained-path)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594 (Table I, constrained-path AFQMC, a cell without the release-constraint star; the column names AFQMC [17, 18], H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015), as its method references)",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2308.08594 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "−1.13253(3)",
+        "note": "Table I | 8x8=64 sites P; n=0.78125 filling => Nf=25 per spin; U=4; not starred (not deemed effectively exact); catalogue best_per_site for this instance is -1.130375, so this quoted value is lower (a stronger record) than the current catalogue best",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 6, 013237 (2024), sources/journal/prresearch6-013237.pdf, sha256 6fb243ee; compared arXiv:2308.08594v2 (sources/arxiv/2308.08594v2.pdf, sha256 236ccded): Table I identical cell for cell; pypdf layout mode unless noted",
+          "location": "Table I (p. 013237-4), column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N",
+          "reported_as": "-1.13253(3) (per site, units of t)",
+          "conversion": "-1.13253 x 64 = -72.48192; sigma 0.00003 x 64 = 0.00192",
+          "note": "No release-constraint star on this cell, so constrained-path AFQMC; the methods paragraph says 'Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28,34-36] including self-consistently optimized constraints [37]' (p. 013237-3), i.e. the authors' own run; the value is absent from Ref. [18] (LeBlanc et al. PRX 5, 041041: main text and Data_supplemental.zip searched, no 8x8 AFQMC file) and the starred cells are Ref. [17]'s. bound_type projected is right (not a bound). Fully periodic square lattice (Table I caption 'on a PBC square Hubbard model'); Nf = 25 per spin gives n = 0.78125; U = 4, t' = 0; H = -t sum c^dag c + h.c. + U sum n_up n_dn (Eq. 2), no constant shift. Journal and arXiv v2 values identical. No duplicate on the instance.",
+          "source_entry": "JP10-hubbard-heisenberg#3"
+        }
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "arXiv:1505.02290 (LeBlanc et al., PRX 5, 041041), Sec. II B AFQMC: The second approach we employ, to treat cases where the sign problem does occur, is referred to as the constrained path Monte Carlo method. [...] Both methods obtain the ground state of the Hamiltonian for a supercell of size L x L under twist-averaged boundary conditions. [...] The total projection length is typically beta = 64 in the ground state projection method, although test calculations with imaginary-time lengths several times larger were performed. [...] In the constrained path method, the runs are open-ended and tend to correspond to much larger values of beta. [...] Most calculations reported here use a time-step fixed at Delta tau = 0.01 in units of t. [...] For small systems a large number of Theta values are needed (~200 for 4 x 4 or 6 x 6), but for larger systems, far fewer Theta are required [...] || arXiv:1307.2147 (Shi & Zhang, PRB 88, 125132), Sec. III A (a different 8 x 8 run, N_up = N_dn = 13, U = 4, free projection): The run took ~17 hours on 100 AMD Opteron 2.4GHz cores. [...] Fig. 3/4 captions: The number of walkers was 10^5 [...] The number of walkers is 5 x 10^5, with total 100 separate runs to estimate the error bars. || arXiv:2308.08594 (the citing paper) states nothing about the cost of its refs [17, 18].",
+        "source": "arXiv:1505.02290 Sec. II B (AFQMC method) and Tables IV-V; arXiv:1307.2147 Sec. III A, Fig. 3-4 captions, Tables I-II; arXiv:2308.08594 (citing paper, Sec. I-III), arXiv:1505.02290 (compute pass 2026-09-16)",
+        "scope": "paper",
+        "confidence": "low",
+        "note": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. arXiv:2308.08594, whose own constrained-path runs these are ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), gives no cost for them that the compute pass of 2026-09-16 found. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt."
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.13253(3) (E_AFQMC/N, unstarred = constrained path)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.13253 x 64 = -72.48192; sigma 3e-5 x 64 = 0.00192 (both as stored)",
+          "checked_on": "2026-09-29",
+          "reason": "peer_reviewed is null (M10 'peer_reviewed missing'). Every candidate source is refereed: the quoting paper (Phys. Rev. Research 6, 013237 (2024)) and the two papers the caption cites (Phys. Rev. B 88, 125132 (2013); Phys. Rev. X 5, 041041 (2015)). The value, the 8 x 8 PBC column, Nf and U agree with the quoting paper; bound_type projected is right for an unstarred (constrained-path, no release) AFQMC cell. Its producer is open: see the ambiguous entry.",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#27 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": null
+        },
+        {
+          "field": "reference",
+          "to": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594 (Table I, constrained-path AFQMC, a cell without the release-constraint star; the column names AFQMC [17, 18], H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015), as its method references)",
+          "reported_as": "-1.13253(3) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#28 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#12 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "-1.13253 x 64 = -72.48192; sigma 3e-5 x 64 = 0.00192 (both as stored, unchanged)",
+          "reason": "VP12 asked which calculation produced this cell and at which boundary. Table I of arXiv:2308.08594v2 credits its AFQMC column to [17, 18] and stars the cells that are exact from release-constraint AFQMC [17]; this cell has no star. The reader read neither cited paper's text nor data to contain it: Shi & Zhang (arXiv:1307.2147v3) print 8 x 8 entries at (14,14) and (22,22) only, and LeBlanc et al.'s supplemental data (Caltech authors record k3sdg-d1267) hold densities 0.3, 0.6, 0.8, 0.875 and 1 with no 8 x 8 AFQMC file (their 8 x 8 files are the fixed-node DMC that Table I credits to [18]; their finite-size AFQMC is twist-averaged, arXiv:1505.02290v2 Sec. II). The paper says it obtained constrained-path results itself ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), on the PBC square cluster its caption names, which is this instance. So the number is cited to arXiv:2308.08594 as its own, with [17, 18] named as the method references; a confirmation from S. Zhang would close it. Projected, not a variational bound: no record either way.",
+          "from": "H. Shi and S. Zhang, Phys. Rev. B 88, 125132 (2013) and J. P. F. LeBlanc et al., Phys. Rev. X 5, 041041 (2015) (AFQMC, cited jointly as refs [17,18] in arXiv:2308.08594)"
+        },
+        {
+          "field": "provenance",
+          "to": "primary",
+          "reported_as": "-1.13253(3) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#28 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#12 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none",
+          "reason": "Follows the reference entry: the cell is arXiv:2308.08594's own constrained-path run, not a quote of [17, 18], so the row is primary.",
+          "from": "secondary"
+        },
+        {
+          "field": "verified.secondary_of",
+          "from": "arXiv:2308.08594",
+          "to": null,
+          "reported_as": "-1.13253(3) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#28 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#12 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none",
+          "reason": "The 2026-09-15 reading named arXiv:2308.08594 as the paper quoting the number; it is the paper that produced it (reference entry), so that reading was of the primary source. Left standing, it would also make the row's own identifier read as a quoting source (paperOf, enrich_sources.mjs)."
+        },
+        {
+          "field": "compute.note",
+          "edit": [
+            "Neither original paper states a cost for this 8 x 8 constrained-path AFQMC energy: the finite-size 8 x 8 doped entries (N = 50 and 56 electrons) are in the supplemental data sets of LeBlanc et al., whose main text gives only the generic AFQMC settings",
+            "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings"
+          ],
+          "reported_as": "-1.13253(3) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#28 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#12 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none (text field)",
+          "reason": "The 2026-09-16 compute pass placed this cell in LeBlanc et al.'s supplemental data; the reader of 2026-10-02 found no 8 x 8 AFQMC file there (see the reference entry). Wording only.",
+          "from": "Neither original paper states a cost for this 8 x 8 constrained-path AFQMC energy: the finite-size 8 x 8 doped entries (N = 50 and 56 electrons) are in the supplemental data sets of LeBlanc et al., whose main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. The citing paper arXiv:2308.08594 quotes the numbers without cost information. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt.",
+          "to": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. The citing paper arXiv:2308.08594 quotes the numbers without cost information. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt."
+        },
+        {
+          "field": "compute.note",
+          "edit": [
+            "The citing paper arXiv:2308.08594 quotes the numbers without cost information.",
+            "arXiv:2308.08594, whose own constrained-path runs these are ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), gives no cost for them that the compute pass of 2026-09-16 found."
+          ],
+          "reported_as": "-1.13253(3) (E_AFQMC/N, no release-constraint star)",
+          "location": "arXiv:2308.08594v2 Table I, column 8 x 8, n = 0.78125, U = 4, row E_AFQMC/N; methods paragraph (pypdf layout l. 250-254)",
+          "version_read": "arXiv:2308.08594v2 (= Phys. Rev. Research 6, 013237); LeBlanc et al. supplemental data zip (Caltech record k3sdg-d1267, fetched 2026-10-02); arXiv:1505.02290v2; arXiv:1307.2147v3",
+          "checked_on": "2026-10-02",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#28 (qmbl-verify 2026-09-29, ambiguous), retried as RH2#12 (handoff reader, 2026-10-02) with the recommendation R1 accepts; ruling R1, 2026-10-02",
+          "conversion": "none (text field)",
+          "reason": "The note called arXiv:2308.08594 the citing paper; it produced the number (reference entry). Wording only; no cost statement is added.",
+          "from": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. The citing paper arXiv:2308.08594 quotes the numbers without cost information. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt.",
+          "to": "Neither paper the table credits for its AFQMC column states a cost for this 8 x 8 constrained-path AFQMC energy, and neither holds it (the 2026-10-02 reading of LeBlanc et al.'s supplemental data found no 8 x 8 AFQMC file at this filling): LeBlanc et al.'s main text gives only the generic AFQMC settings (projection length typically beta = 64 for the ground-state projection method, open-ended for constrained path; Delta tau = 0.01; twist averaging), and Shi & Zhang's tables (their Tables I-II) do not contain these fillings at all. The only concrete run-time statement in either paper (~17 hours on 100 AMD Opteron 2.4 GHz cores, 5 x 10^5 walkers x 100 runs) is for a different 8 x 8 free-projection benchmark (N_up = N_dn = 13, U = 4) in Shi & Zhang and is not attributed to this row. arXiv:2308.08594, whose own constrained-path runs these are ('Constrained-path AFQMC results are obtained using protocols similar to those in Refs. [28, 34-36] including self-consistently optimized constraints [37]'), gives no cost for them that the compute pass of 2026-09-16 found. Both originals fetched: fetched/1307.2147.pdf/.txt (pdftotext reported a repairable xref error; text extracted), fetched/1505.02290.pdf/.txt."
+        }
+      ]
+    },
+    {
+      "energy": -72.35072,
+      "sigma": 0.00512,
+      "energy_variance": 0.5,
+      "dof": 50,
+      "einf": 39.0625,
+      "v_score": 0.0020140328803106944,
+      "method": "VAFQMC",
+      "ansatz": null,
+      "method_detail": "N_l = 4",
+      "method_as_published": "VAFQMC (N_l=4)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2308.08594 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "−1.13048(8)",
+        "note": "Table I | same instance as above; text: 'at n=0.78125 we obtain nearly the same energies for U=4 and U=8...to a very sophisticated VMC wave function', i.e. the SU(2)+Lanczos VMC† row | variance reported as 0.5, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 6, 013237 (2024), sources/journal/prresearch6-013237.pdf, sha256 6fb243ee; compared arXiv:2308.08594v2 (sources/arxiv/2308.08594v2.pdf, sha256 236ccded): Table I identical cell for cell; pypdf layout mode unless noted",
+          "location": "Table I (p. 013237-4), column 8 x 8, n = 0.78125, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "reported_as": "-1.13048(8) (per site, units of t); sigma^2_VAFQMC = 0.5(3)",
+          "conversion": "-1.13048 x 64 = -72.35072; sigma 0.00008 x 64 = 0.00512; variance stored as printed central value 0.5 (caption: sigma^2 = <H^2> - <H>^2, i.e. total Var(H); the main text's 'energy variance per site (<H^2>-<H>^2)/N of less than 1' disagrees with its own caption, unchanged from arXiv v2)",
+          "note": "VAFQMC N_l = 4 (caption), energy measured on ~1e6 fresh samples after optimisation; variational. Fully periodic square lattice (Table I caption 'on a PBC square Hubbard model'); Nf = 25 per spin gives n = 0.78125; U = 4, t' = 0; H = -t sum c^dag c + h.c. + U sum n_up n_dn (Eq. 2), no constant shift. Journal and arXiv v2 values identical. No duplicate on the instance.",
+          "source_entry": "JP10-hubbard-heisenberg#4"
+        }
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 189000,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": 180,
+        "reported_as": "Our implementation utilizes Jax [29] to perform automatic differentiation and sampling, alongside the Optax package [30] for optimization. (...) Optimization generally uses around 180 optimization steps with varying and decaying step size (see appendix); gradients are accumulated with 189,000 samples and parameters are updated using a random step with the computed sign [11]. || After optimization, parameters are selected based on the lowest observed average energy. Using this parameter set, observables such as the local energy and electron occupation are measured with approximately 10^6 samples with a thermalization of 10^3 sweeps. || Most of these parameters are in T_l^sigma, with O(N_l * N^2) parameters. || The step sizes during the first 79 steps of optimization is 0.01 and then is lowered to 0.001 for the remaining 100 steps. The optimal point is selected by the lowest energy during the optimization, normally somewhere after the first 80 steps. Optimization was performed with 126 independent walkers contributing to the total sample collection, while the additional measurement of the optimized parameters used 120 walkers. Each measurement was collected after N * N_l Metropolis updates and values reported in the main text were averaged over walkers and a 1000 sweep thermalization time was used. (...) Variance measurement was performed with an additional 10x samples.",
+        "source": "Sec. II A Implementation Details; Sec. II (parameter scaling); Appendix A Further Computational Details, arXiv:2308.08594 (compute pass 2026-09-16) (compute pass 2026-09-24)",
+        "scope": "paper",
+        "confidence": "medium",
+        "note": "Blanket statements for all VAFQMC (N_l = 4) results; nothing is given per system size. samples = the \"approximately 10^6 samples\" used for the final energy measurement; gradients during optimization used 189,000 samples per step; 126 walkers (optimization) / 120 walkers (measurement); 1000-sweep thermalization; variance measured with 10x more samples. iterations = \"around 180 optimization steps\" (79 at step size 0.01 + 100 at 0.001 per Appendix A). Parameter count not stated, only the scaling O(N_l * N^2), dominated by the T_l^sigma hopping matrices. No hardware, GPU/CPU-hours or wall-clock stated anywhere (JAX + Optax implementation; affiliation Flatiron Institute, no machine named). || route2b-pass 2026-09-24: Parameters: only the scaling is stated (\"Most of these parameters are in T_l^sigma, with O(N_l * N^2) parameters\"; alpha = {lambda_i, tau_l^sigma, t_l^sigma_ij}, T_l not Hermitian). Not countable: whether T_l^sigma is a dense N x N matrix, whether lambda_i is per slice, and whether |phi_0> is optimised are not stated. Searched: arXiv v2 (= PRR 6, 013237 text, Sections II-III, Appendices A-B), GitHub (no code by the authors; icf/vafqmc_afqmc is unrelated). DISAGREEMENT with the stored samples: the paper states \"gradients are accumulated with 189,000 samples\" per optimisation step; the stored samples = 1e6 is the post-optimisation measurement (\"measured with approximately 10^6 samples\"). Kept as stored; per DATA.md (samples per optimisation step) the value should be 189,000. VAFQMC is not a network: a cost model needs N_l = 4 slices, the k = 3 product formula for exp(T), the O(N_l N^3) per-sample cost, 126 walkers x N N_l Metropolis updates per measurement, 189,000 samples x 180 steps. || Ruling 2026-09-24: samples = 189000 per optimisation step as the quoted sentence states; the stored 1e6 was the measurement count."
+      },
+      "error_metrics": {
+        "fields": [
+          "energy_variance"
+        ],
+        "measured_by": "authors",
+        "checked_on": "2026-09-16",
+        "source": "arXiv:2308.08594v2 Table I, row sigma^2_VAFQMC (printed in the paper; the first reading took only the energy row)",
+        "source_file": "sources/2308.08594-table1.json",
+        "reported_as": "\"8x8 n=0.78125 U=4\": \"0.5(3)\"",
+        "conversion": "var_as_stored",
+        "note": "Printed 0.5(3), stored as the central value; the error on the variance is not carried. The caption defines sigma^2 = <H^2> - <H>^2, and the VMC variances in the same table equal VarBench's stored values for those rows, so the numbers are already in the stored convention (the main text's \"per site\" wording disagrees with its own table)."
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.13048(8) (E_VAFQMC/N, units of t); sigma^2_VAFQMC = 0.5(3)",
+          "location": "Table I, column 8 x 8, n = 0.78125, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.13048 x 64 = -72.35072; sigma 0.00008 x 64 = 0.00512; energy_variance 0.5(3) stored as its central value (total Var(H), see card C7); all equal to the stored values",
+          "checked_on": "2026-09-29",
+          "reason": "arXiv:2308.08594 is published: the abs page (fetched 2026-09-29) gives journal reference 'Phys. Rev. Research 6, 013237 (2024)', DOI 10.1103/PhysRevResearch.6.013237. Answers the M10 flag. Value, sigma, variance, lattice (PBC 8 x 8), Nf = 25 per spin, U, t' = 0 and bound_type variational (fresh 1e6-sample measurement of the optimized state, not an extrapolation) all agree; record row read hardest, own computation ('this work').",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#17 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+          "reported_as": "-1.13048(8) (E_VAFQMC/N, units of t); sigma^2_VAFQMC = 0.5(3)",
+          "location": "Table I, column 8 x 8, n = 0.78125, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.13048 x 64 = -72.35072; sigma 0.00008 x 64 = 0.00512; energy_variance 0.5(3) stored as its central value (total Var(H), see card C7); all equal to the stored values",
+          "checked_on": "2026-09-29",
+          "reason": "The stored reference is the bare arXiv id; the row should name the authors, title and venue (the paper is Phys. Rev. Research 6, 013237 (2024)). The new string still contains 'arXiv:2308.08594', so the loader's duplicate check keeps skipping the second copies of these rows (sweep-rows-2026-09-15.json lines 6034-6254, 'VAFQMC (Nl=4)').",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#18 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": "arXiv:2308.08594"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "checked_on": "2026-09-15",
+      "method": "table harvest of cached arXiv sources (match_tables.mjs --all), every matched paper read for this instance",
+      "screened": [
+        "arXiv:2404.07869",
+        "arXiv:2502.17144",
+        "arXiv:2507.01856",
+        "arXiv:2507.10705",
+        "arXiv:2511.12551",
+        "arXiv:2606.00924",
+        "arXiv:2607.00398"
+      ],
+      "found": 0,
+      "note": "Only papers whose tables matched the instance by size were read; not a citation screen."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the arXiv:2302.04919 benchmark instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 61,
+      "found": 0,
+      "note": "116 citing works, 116 on arXiv, 115 fetched; 61 read in full, 54 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the Hubbard-square instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 26,
+      "found": 0,
+      "note": "53 citing works, 53 on arXiv, 53 fetched; 26 read in full, 27 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "method": "citation screen of the seed papers of the multi-2302_04919 instances, restricted to citing works dated before 2024 whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened": [
+        "arXiv:2303.06672",
+        "arXiv:2303.14108",
+        "arXiv:2210.05871",
+        "arXiv:2306.16877",
+        "arXiv:2308.07669"
+      ],
+      "found": 0,
+      "note": "10 citing works, 10 on arXiv, 10 fetched; 5 read in full, 5 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    }
+  ]
+}

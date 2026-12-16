@@ -1,0 +1,36 @@
+{
+ "args": {
+  "LX": 8,
+  "LY": 8,
+  "nup": 25,
+  "U": 4.0,
+  "tp": 0.0,
+  "ansatz": "pfaffian",
+  "init": "tp0_L16_pfaffian",
+  "nsamples": 2048,
+  "steps": 3000,
+  "symm": null,
+  "solver": "lowmem",
+  "step_offset": 0,
+  "chunk": 64,
+  "thermal": 20,
+  "sweep": 3,
+  "c0": 0.3,
+  "kernel": true,
+  "init_spins": null,
+  "max_minutes": 40.0,
+  "outdir": "/out/sq64u4n50_pf_warm",
+  "save_every": 50
+ },
+ "nparams": 1191936,
+ "hist": [
+  {
+   "step": 0,
+   "E": -0.9450236558914185,
+   "VarE_per_site": 0.5599370002746582,
+   "norm": 45.89759826660156,
+   "t_sample": 3.2687659609999997,
+   "t_step": 26.946663808000004
+  }
+ ]
+}

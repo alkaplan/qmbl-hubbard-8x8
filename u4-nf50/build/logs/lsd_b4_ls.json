@@ -1,0 +1,31 @@
+{
+ "args": {
+  "LX": 8,
+  "LY": 8,
+  "nup": 25,
+  "U": 4.0,
+  "params": "/out/sq64u4n50_pf_b4/params.eqx",
+  "spins": "/out/sq64u4n50_pf_b4/spins.npy",
+  "symm": null,
+  "chains": 1024,
+  "nmeas": 200,
+  "thermal": 10,
+  "sweep": 2,
+  "cb": 32,
+  "chunk": 1024,
+  "kernel": true,
+  "max_minutes": 30.0,
+  "dedup": true,
+  "eval_block": 8192,
+  "outdir": "/out/sq64u4n50_lsd_b4"
+ },
+ "n": 47104,
+ "alpha": 0.015906701446680518,
+ "conn_per_sample": 143.65349014945653,
+ "E0_per_site": -1.129472938965091,
+ "E0_err": 6.587914715304662e-05,
+ "ELS_per_site": -1.1308684438448475,
+ "ELS_err": 7.040063741807946e-05,
+ "VarE0_per_site": 0.013271800732133441,
+ "wall_s": 1813.4041029480002
+}

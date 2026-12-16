@@ -1,0 +1,16 @@
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+[score] Hubbard/square_64_P_25_4: second sampler: hop (graph distance <= 2) 0.50 + site exchange 0.50, 128 chains; budget 131072 samples; cap 4.0 h; seed 2
+[score] burn-in 256/256 sweeps per chain, 0.9 min
+[score] local-energy check (block 0): max |dE| 9.95e-14, pass True
+[score] 16384 samples, 24.1 min, E_total -72.361082, sigma_total 0.00407
+[score] 32768 samples, 45.3 min, E_total -72.364257, sigma_total 0.00284
+[score] 49152 samples, 65.5 min, E_total -72.363826, sigma_total 0.00274
+[score] 65536 samples, 85.5 min, E_total -72.366014, sigma_total 0.00196
+[score] 81920 samples, 105.6 min, E_total -72.365151, sigma_total 0.00194
+[score] 98304 samples, 125.6 min, E_total -72.366201, sigma_total 0.00195
+[score] 114688 samples, 145.6 min, E_total -72.366885, sigma_total 0.00194
+[score] 131072 samples, 165.6 min, E_total -72.367245, sigma_total 0.00145
+[score] E/site -1.13073820 +- 2.3e-05, status warn, qualified True, 131072 samples, 2.76 h

@@ -1,0 +1,100 @@
+Wed Dec 16 08:52:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:00:0F.0 Off |                    0 |
+| N/A   24C    P0             78W /  700W |       4MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+warm start from /root/NeuralHubbard/weights/tp0_L16_pfaffian.eqx
+pfaffian 8x8 U=4.0 t'=0.0 n=(25,25): 1191936 params
+thermalised in 25.2 s
+step 0: E/N -0.94502 VarE/N 0.5599 |step| 45.898 sample 3.3s total 26.9s wall 0.4min
+step 1: E/N -0.94880 VarE/N 0.5491 |step| 33.044 sample 3.2s total 10.6s wall 0.6min
+step 2: E/N -0.95625 VarE/N 0.5293 |step| 30.939 sample 2.9s total 11.2s wall 0.8min
+step 3: E/N -0.96404 VarE/N 0.5253 |step| 30.184 sample 2.7s total 10.9s wall 1.0min
+step 4: E/N -0.97522 VarE/N 0.4355 |step| 30.171 sample 3.1s total 10.4s wall 1.2min
+step 5: E/N -0.98187 VarE/N 0.4316 |step| 30.104 sample 3.0s total 10.5s wall 1.3min
+step 6: E/N -0.99204 VarE/N 0.3519 |step| 29.616 sample 2.9s total 11.6s wall 1.5min
+step 7: E/N -0.99164 VarE/N 0.3776 |step| 29.180 sample 3.2s total 10.8s wall 1.7min
+step 8: E/N -1.00235 VarE/N 0.3867 |step| 29.244 sample 3.2s total 11.8s wall 1.9min
+step 9: E/N -1.00754 VarE/N 0.2972 |step| 27.668 sample 3.1s total 10.7s wall 2.1min
+step 10: E/N -1.01092 VarE/N 0.2723 |step| 28.686 sample 3.3s total 11.1s wall 2.3min
+step 11: E/N -1.01730 VarE/N 0.2687 |step| 27.993 sample 3.2s total 10.7s wall 2.5min
+step 12: E/N -1.02448 VarE/N 0.3439 |step| 28.881 sample 3.3s total 10.8s wall 2.6min
+step 13: E/N -1.02643 VarE/N 0.3078 |step| 28.430 sample 3.3s total 10.9s wall 2.8min
+step 14: E/N -1.03146 VarE/N 0.2344 |step| 28.539 sample 3.2s total 10.7s wall 3.0min
+step 15: E/N -1.03511 VarE/N 0.3163 |step| 28.327 sample 3.3s total 10.8s wall 3.2min
+step 16: E/N -1.03755 VarE/N 0.1961 |step| 28.034 sample 3.1s total 11.0s wall 3.4min
+step 17: E/N -1.04210 VarE/N 0.1849 |step| 28.214 sample 3.2s total 10.7s wall 3.5min
+step 18: E/N -1.04610 VarE/N 0.2986 |step| 28.146 sample 3.3s total 11.2s wall 3.7min
+step 19: E/N -1.04860 VarE/N 0.1617 |step| 27.868 sample 3.2s total 10.7s wall 3.9min
+Traceback (most recent call last):
+  File "/root/run_rect.py", line 218, in <module>
+    step = opt.get_step(samples)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/optimizer/qngd.py", line 263, in get_step
+    Ebar = self.get_Ebar(samples)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/optimizer/qngd.py", line 256, in get_Ebar
+    return self._grad.ebar(self._state, samples)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/optimizer/gradient.py", line 77, in ebar
+    Eloc = self._hamiltonian.Oloc(state, samples).astype(get_default_dtype())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 841, in Oloc
+    return _Oloc(state, samples, self.jax_op_list)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 342, in _Oloc
+    Olocx, psi_out = get_Olocx_terms(spins, psi, internal, off_diags)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 261, in chunked_f
+    out = fn_loop(static_args, *dynamic_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 252, in fn_loop
+    outputs = [f(*eqx.combine(args, static_args)) for args in dynamic_args]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/operator/operator.py", line 331, in get_Olocx_terms
+    psi_conn = state(s_conn)
+               ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/state/variational.py", line 444, in __call__
+    psi = self._direct_forward(self.model, s)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 261, in chunked_f
+    out = fn_loop(static_args, *dynamic_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/utils/function.py", line 252, in fn_loop
+    outputs = [f(*eqx.combine(args, static_args)) for args in dynamic_args]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/quantax/state/variational.py", line 332, in <lambda>
+    sharded_forward = lambda model, s: self._batch_forward(
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 209, in __call__
+    return _call(self, False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 239, in _call
+    dynamic_donate, dynamic_nodonate, static = _preprocess(  # pyright: ignore
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_jit.py", line 81, in _preprocess
+    dynamic_first, static_first = hashable_partition(first_arg, is_array)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/equinox/_compile_utils.py", line 22, in hashable_partition
+    leaves, treedef = jtu.tree_flatten(pytree)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/jax/_src/tree_util.py", line 90, in tree_flatten
+    return default_registry.flatten(tree, is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<generated_flatten__ConvBlock>", line 11, in flatten
+KeyboardInterrupt
