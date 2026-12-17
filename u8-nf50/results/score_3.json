@@ -1,0 +1,412 @@
+{
+ "instance_id": "Hubbard/square_64_P_25_8",
+ "state": "state.npz",
+ "sampler": "second sampler: hop (graph distance <= 2) 0.50 + site exchange 0.50, 128 chains",
+ "energy_total": -58.61547607583313,
+ "sigma_total": 0.0035988868101069376,
+ "energy_per_site": -0.9158668136848926,
+ "sigma_per_site": 5.62326064079209e-05,
+ "variance_total": 1.6575405099177305,
+ "v_score": 0.00443241055486868,
+ "einf": 78.125,
+ "dof": 50,
+ "status": "warn",
+ "gates": [
+  {
+   "name": "chains",
+   "status": "pass",
+   "detail": "M = 128"
+  },
+  {
+   "name": "rhat",
+   "status": "pass",
+   "detail": "max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0040"
+  },
+  {
+   "name": "ess",
+   "status": "pass",
+   "detail": "ESS bulk 127625, tail 122998, IAT 1.02"
+  },
+  {
+   "name": "sigma_agreement",
+   "status": "pass",
+   "detail": "sigma max/min over (IAT, blocking, chain means) = 1.01"
+  },
+  {
+   "name": "thermalisation",
+   "status": "pass",
+   "detail": "Geweke z +1.18, halves z +0.46, MSER cut 0.5% (z -1.55)"
+  },
+  {
+   "name": "tails",
+   "status": "warn",
+   "detail": "Hill tail index 2.50 (sqrt-n 2.53, 0.1% 2.50)"
+  },
+  {
+   "name": "acceptance",
+   "status": "pass",
+   "detail": "mean 0.9990, chain min 0.9990, last/first 1.00, frozen chains 0"
+  },
+  {
+   "name": "modes",
+   "status": "pass",
+   "detail": "high-log|psi| chains 0.000 at +0.00, weight 0"
+  }
+ ],
+ "values": {
+  "e_rhat": 1.000299930914163,
+  "e_rhat_bulk": 1.00005610364637,
+  "e_rhat_folded": 1.000299930914163,
+  "logabs_rhat": 1.003982815194181,
+  "logabs_rhat_bulk": 1.003982815194181,
+  "logabs_rhat_folded": 1.0010304583810332,
+  "ess_bulk": 127624.63828149001,
+  "ess_tail": 122998.02059480609,
+  "ess_raw": 127975.777237037,
+  "iat": 1.0241938187820354,
+  "tau_netket": 0.012096909391017707,
+  "sigma": 0.0035988868101069376,
+  "sigma_iat": 0.0035988868101069376,
+  "sigma_blocking": 0.003597595487878537,
+  "sigma_chain_means": 0.0035520198005971784,
+  "sigma_ratio_max_min": 1.0131944674131264,
+  "blocking_out_of_levels": false,
+  "geweke_z": 1.1815405302531274,
+  "halves_z": 0.45593626580536406,
+  "mser_cut_fraction": 0.004901960784313725,
+  "mser_cut_steps": 5,
+  "mser_cut_z": -1.5452264217531653,
+  "alpha": 2.5047515934593787,
+  "alpha_sqrt_n": 2.5327627579233134,
+  "alpha_0p1pct": 2.5047515934593787,
+  "trim_1e-4_shift_iid_sigma": -0.6029741049327859,
+  "acceptance_mean": 0.9990234375,
+  "acceptance_chain_min": 0.9990234375,
+  "acceptance_last_over_first": 1.003921568627451,
+  "chains_frozen_last_quarter": 0,
+  "high_chain_fraction": 0.0,
+  "high_chain_delta_logabs": 0.0,
+  "mode_weight": 0.0,
+  "logabs_chain_median_spread": 0.8168812410608108
+ },
+ "n_chains": 128,
+ "n_steps": 1024,
+ "n_samples": 131072,
+ "imag_max": 2.4563631598337934e-14,
+ "wall_s": 652.722680192,
+ "device": "cuda:0",
+ "netket": "3.22.4",
+ "jax": "0.8.3",
+ "host": "modal",
+ "seed": 3,
+ "n_burn": 256,
+ "record": {
+  "energy_total": -58.549,
+  "sigma_total": 0.001031,
+  "energy_per_site": -0.914828125,
+  "method": "VMC",
+  "bound_type": "variational",
+  "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/square_64_P_25_8/mVMC/mVMC.sh)"
+ },
+ "margin_per_site": 0.0010386886848926524,
+ "z_vs_record": 17.757001872854687,
+ "beats_qmbl_bar": true,
+ "beats_project_bar": true,
+ "qmbl_record": {
+  "energy_per_site": -0.9252,
+  "bound_type": "projected",
+  "method": "CP-AFQMC"
+ },
+ "below_references": [
+  {
+   "energy_per_site": -0.913753125,
+   "bound_type": "projected",
+   "method": "FN-GFMC"
+  }
+ ],
+ "plausibility": "below a non-variational reference: second measurement with another sampler and local-energy implementation required",
+ "state_hash": "dbb4544a710c4b4a",
+ "stop": "budget",
+ "kernel_checks": [
+  {
+   "n": 32,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 0"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 1"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 2"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 3"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 4"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 5"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 6"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 7"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 8"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 9"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 10"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 11"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 12"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 13"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 14"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 15"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 16"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 17"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 18"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 19"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 20"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 21"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 22"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 23"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 24"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 25"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 26"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 27"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 28"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 29"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 30"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 0.0,
+   "max_rel": 0.0,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 31"
+  }
+ ],
+ "repeat_check": {
+  "n": 1760,
+  "max_diff": 0.0,
+  "tol": 1e-08,
+  "pass": true
+ },
+ "local_energy": "verifier's own estimator over the connected elements (compiled), cross-checked against the unchunked one",
+ "variant": "second",
+ "budget_samples": 131072,
+ "sigma_target_per_site": null,
+ "qualified": true,
+ "__METRIC__": -0.9158668136848926,
+ "scorer": "qrec_verify.score v1.12",
+ "verifier": "op-verify 1 (qrec_verify v1.13)",
+ "state_spec": "python:ls_host.py:build",
+ "state_framework": "python",
+ "isolation": {
+  "isolation": "child process in its own user, mount, network and PID namespaces (unshare -rmnpf); the scorer's files read-only to it",
+  "transport": "log psi over a pipe"
+ },
+ "host_calls": {
+  "calls": 70265,
+  "configurations": 41857656
+ }
+}

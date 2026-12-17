@@ -1,0 +1,52 @@
+{
+ "instance_id": "Hubbard/square_64_P_22_4",
+ "verifier": "op-verify 1 (qrec_verify v1.13)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -1.1851197226158336,
+   "sigma_per_site": 2.3947851463413095e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 131072,
+   "wall_s": 6081.071470393001,
+   "state_hash": "490bf2dbea3219c1",
+   "variant": "first",
+   "verifier": "op-verify 1 (qrec_verify v1.13)"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -1.185158524934867,
+   "sigma_per_site": 2.8903485093441948e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 131072,
+   "wall_s": 6222.414712482,
+   "state_hash": "490bf2dbea3219c1",
+   "variant": "first",
+   "verifier": "op-verify 1 (qrec_verify v1.13)"
+  }
+ ],
+ "variants": [
+  "first",
+  "first"
+ ],
+ "second_sampler": false,
+ "agreement_sigmas": 1.0337508888526799,
+ "energy_per_site": -1.185135517164538,
+ "sigma_per_site": 1.8440597192975738e-05,
+ "energy_total": -75.84867309853043,
+ "sigma_total": 0.0011801982203504472,
+ "target": {
+  "energy_per_site": -1.1846,
+  "sigma_per_site": null,
+  "method": "VMC",
+  "reference": "Liang, Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856"
+ },
+ "gap": -0.0004520658150749731,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true,
+ "claim_ready": true
+}

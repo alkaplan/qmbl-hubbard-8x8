@@ -1,0 +1,450 @@
+{
+  "model": "Hubbard",
+  "lattice": "square",
+  "n_sites": 64,
+  "boundary": "P",
+  "params": {
+    "Nf": 22,
+    "U": 4
+  },
+  "instance_id": "Hubbard/square_64_P_22_4",
+  "rows": [
+    {
+      "energy": -75.8912,
+      "sigma": 0.0128,
+      "energy_variance": null,
+      "dof": 44,
+      "einf": 30.25,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": null,
+      "method_detail": "constraint release",
+      "method_as_published": "CP AFQMC with Constraint Release; no strict upper bound property",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "no strict upper bound|co",
+      "reference": "[paper](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.88.125132)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": "Oak Ridge Leadership Computing Facility (INCITE award; acknowledgement only, machine not named for these runs)",
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "TABLE II: Energy per site in some open-shell Hubbard square lattices at U = 4. The symmetry of the ground state, S^2 = 0, Kx = Ky = 0, is preserved in the trial wave function used in CP/SYM and RC/SYM. The UHF trial wave function is generated with U = 0.5 as has been done before. (...) The RC results in Table II are essentially exact ground-state energies. || From a converged CP calculation, one can release the constraint (...) CP calculations will scale as a low power of the system size; FP and RC will of course have exponential scaling from the sign problem, albeit at a much reduced level with the proposed symmetry improvements. || Cost statements exist only for other calculations in the paper: Fig. 2 (FP, 8x8, N_up = N_dn = 32, U = 8, Hartree-Fock trial wave function): \"The number of walkers was 10^5, with a total 20 separate runs to obtain the final averages and estimate the error bars.\"; Fig. 3 (FP, 4x4, N_up = N_dn = 7, U = 8): \"The number of walkers is 5 x 10^5, with total 100 separate runs to estimate the error bars.\"; Fig. 4 (FP, periodic 8x8, N_up = N_dn = 13, U = 4): \"The run took ~ 17 hours on 100 AMD Opteron 2.4GHz cores.\"; Fig. 5 (RC, 4x4, N_up = N_dn = 7, U = 8): \"The number of walkers is 1 x 10^5, with total 100 runs in the RC portion to collect statistics.\"; Sec. III C example: \"CPMC has 10,000 walkers, with back-propagation beta = 1.\" || We also acknowledge a DOE CMCSN award for facilitating stimulating interactions, and an INCITE award for computing using resources of the Oak Ridge Leadership Computing Facility at the Oak Ridge National Laboratory.",
+        "source": "Table II and Sec. III D (RC/SYM energies); Sec. II C Release Constraint; Figs. 4-7 captions/text (other runs); Acknowledgments, arXiv:1307.2147 (compute pass 2026-09-16)",
+        "scope": "paper",
+        "confidence": "low",
+        "note": "Row is the RC/SYM column of Table II (released-constraint AFQMC from a symmetry-preserving multi-determinant CP calculation). No walker count, number of runs, projection time, Trotter step, core count or wall-clock is stated for the Table II runs themselves; the \"17 hours on 100 AMD Opteron 2.4GHz cores\" and the 10^5 / 5 x 10^5 walker statements belong to the 8x8 (32,32), 4x4 (7,7) and 8x8 (13,13) illustrations of Figs. 2-5, which are not in this worklist. The Trotter error is said to be \"within the statistical error\" for the calculations of the paper (Sec. II A)."
+      },
+      "verified": {
+        "checked_on": "2026-09-29",
+        "scope": "value",
+        "method": "arXiv:1307.2147v3 (28 Sep 2013), v1 (8 Jul 2013) and v2 (31 Aug 2013) PDFs, pypdf plain + layout (sources/1307.2147v{1,2,3}.va5.*); Table II identical in all three versions; journal PDF not read",
+        "location": "Table II, row '8x 8 (22,22)', column RC/SYM (U = 4)",
+        "reported_as": "-1.1858(2) per site (E/L, units of t)",
+        "conversion": "-1.1858 x 64 = -75.8912; sigma 0.0002 x 64 = 0.0128",
+        "note": "Stored energy and sigma equal the printed RC/SYM cell x N exactly. Instance agrees: square 8 x 8, PBC, N_up = N_dn = 22, U = 4, t' = 0, standard Hubbard form (no shift; Einf 30.25 = U N_up N_dn / N). bound_type projected agrees with RULES 4 (constraint release; the paper's 'essentially exact' is not a bound and not an established exact result, since RC 'can converge from below or above'). Primary source: the paper's own computation; VarBench upload by Yiqi Yang d7277fa 2022-03-17 with this reference, never changed. Venue PRB (peer reviewed). Other rows: Tensor-Backflow -75.7312 and + 1 Lanczos step -75.8144 (arXiv:2507.01856), VAFQMC (N_l=4) -75.78816(448) (arXiv:2308.08594), all above. No duplicate. Same-source values not in the table: CP/UHF -1.18580(2), CP/SYM -1.18673(2) (Table II).",
+        "source_entry": "VA5-hubbard-heisenberg-tfising-j1j2#59 (qmbl-verify 2026-09-29; reader verification, not in a skeptic's scope; applied by ruling A2, 2026-10-02)",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. B 88, 125132 (2013), sources/journal/prb88-125132.pdf, sha256 2e0b4883, pypdf layout + plain; arXiv:1307.2147v3 compared (Table II identical, qmbl-verify/sources/1307.2147v3.txt)",
+          "location": "Table II (p. 11), row '8 x 8 (22, 22)', column RC/SYM",
+          "reported_as": "-1.1858(2) per site (E/L, units of t)",
+          "conversion": "-1.1858 x 64 = -75.8912; sigma 0.0128",
+          "note": "Table II caption: 'Energy per site in some open-shell Hubbard square lattices at U = 4. The symmetry of the ground state, S^2 = 0, Kx = Ky = 0, is preserved in the trial wave function used in CP/SYM and RC/SYM.' Text: 'The RC results in Table II are essentially exact ground-state energies.' Sec. II C: 'The RC energy will asymptotically converge to the exact ground-state energy. However, it can converge from below or above' — no bound, consistent with 'projected; no strict upper bound property'. Boundary not stated in the table; the paper's clusters are periodic supercells ('the periodic 8 x 8 supercell with N_up = N_dn = 13'), accepted as inferred (2026-10-03 practice). H = -t sum c+c + U sum n_up n_dn, t = 1 (Eq. 1). Own computation; the Science SM cites it as ref. [146] for its constraint-release results. Published 23 September 2013, peer reviewed. CP/UHF prints -1.18580(2) for the same cluster, the same digits; the stored row is the RC/SYM column (method string, sigma 0.0128 = (2) on four decimals). No duplicate on the instance.",
+          "source_entry": "JA1-hubbard-j1j2-tv-heisenberg#47"
+        }
+      }
+    },
+    {
+      "energy": -75.7312,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 44,
+      "einf": 30.25,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "tensor BF",
+      "method_detail": "direct optimization",
+      "method_as_published": "Tensor-Backflow (no Lanczos step, Ep=0), direct optimization, 8x8 lattice, PBC",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Liang, Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2507.01856 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-1.1833",
+        "note": "Table I row '44/64 8x8': Ep=0=-1.1833, Ep=1=-1.1846, Ref=-1.186744 (p.5). | n=44/64=0.6875 => Nf=22 on 64 sites, U=4, PBC matches Hubbard/square_64_P_22_4 exactly.",
+        "secondary_of": null
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 45000,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "Energy results achieved by wave-functions before and after a Lanczos step are evaluated with the MC sample number in the magnitude of O(4.5×10^4). [Sec. III] ... (1) With a sample size of O(4.5×10^4), the step size is initially set to 2×10^−3 and then reduced to 2×10^−4. (2) With a sample size of O(4.5×10^4), the step size is initially set to 2×10^−3, the sample size is then increased to O(4.5×10^5) while maintaining the step size, and finally, the step size is reduced to 2×10^−4. ... For lattices larger than 64 sites, both strategies require no more than 2×10^4 optimization steps to achieve full convergence. [Sec. III.A] ... X. Liang thanks Eric J. Walter for resource allocations on the William & Mary Sciclone cluster. The author acknowledges William & Mary Research Computing and the Texas Advanced Computing Center (TACC) at The University of Texas at Austin for providing computational resources that have contributed to the results reported within this paper. Part of numerical results were obtained on the Bridges-2 at Pittsburgh Supercomputing Center through allocation (phy240244). [Sec. V Acknowledgement]",
+        "source": "Sec. III (opening), Sec. III.A Optimization details, Sec. V Acknowledgement, arXiv:2507.01856 (compute pass 2026-09-16)",
+        "scope": "paper",
+        "confidence": "medium",
+        "note": "No device, GPU/CPU count, wall-clock or core-hours stated anywhere (main text, Tables I-VII, Figs. 1-14 captions, Appendices A-D); the acknowledgement names the Sciclone, TACC and Bridges-2 clusters without quantities. samples = order-of-magnitude statement O(4.5×10^4) for energy evaluation (optimization used O(4.5e4) rising to O(4.5e5) in strategy 2; 46,080 samples are quoted for structure factors in App. B / Fig. 8). The \"no more than 2×10^4 steps\" statement is for lattices larger than 64 sites, so iterations is left null here."
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856",
+          "reported_as": "-1.1833 (per site, units of t)",
+          "location": "Table I, row n = 44/64, U = 4, 8x8, PBC, column E_p=0, p. 5 of v4",
+          "version_read": "arXiv:2507.01856v4 (2026-03-26), pypdf layout + plain and a 170-dpi render of pp. 5 and 7; the same cell in v1 (2025-07-02), v2 (2025-07-06), v3 (2025-10-02); journal Phys. Rev. B 113, 155121 (2026) not read (paywalled)",
+          "conversion": "-1.1833 x 64 = -75.7312 (per site x N; stored -75.7312)",
+          "checked_on": "2026-09-29",
+          "reason": "Published as Phys. Rev. B 113, 155121 (2026), doi:10.1103/dqc7-zsvc: Crossref record (api.crossref.org/works/10.1103/dqc7-zsvc: container 'Physical Review B', volume 113, issue 15, article 155121, received 2025-07-07, published 2026-04-10); the arXiv abs page lists the same DOI. This answers metric flag M10 ('preprint older than 12 months ... published since?'): yes. sources/openalex.json still lists the paper as an arXiv preprint (checked 2026-09-16) and should be refreshed. Value, instance and class confirmed from the source: 8x8 PBC, 44 electrons, Nf = 22, U = 4, t' = 0; variational; 'direct optimization' inferred, not stated for Table I. No error bar is printed anywhere for Tensor-Backflow energies (O(4.5e4) MC samples; C7), so sigma stays null. No duplicate on the instance (checked data/Hubbard/square_64_P_22_4.json).",
+          "source_entry": "VP9-tv-hubbard-heisenberg#54 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": "Investigating the Fermi-Hubbard model by the tensor-backflow method, arXiv:2507.01856"
+        },
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.1833 (per site, units of t)",
+          "location": "Table I, row n = 44/64, U = 4, 8x8, PBC, column E_p=0, p. 5 of v4",
+          "version_read": "arXiv:2507.01856v4 (2026-03-26), pypdf layout + plain and a 170-dpi render of pp. 5 and 7; the same cell in v1 (2025-07-02), v2 (2025-07-06), v3 (2025-10-02); journal Phys. Rev. B 113, 155121 (2026) not read (paywalled)",
+          "conversion": "-1.1833 x 64 = -75.7312 (per site x N; stored -75.7312)",
+          "checked_on": "2026-09-29",
+          "reason": "Published as Phys. Rev. B 113, 155121 (2026), doi:10.1103/dqc7-zsvc: Crossref record (api.crossref.org/works/10.1103/dqc7-zsvc: container 'Physical Review B', volume 113, issue 15, article 155121, received 2025-07-07, published 2026-04-10); the arXiv abs page lists the same DOI. This answers metric flag M10 ('preprint older than 12 months ... published since?'): yes. sources/openalex.json still lists the paper as an arXiv preprint (checked 2026-09-16) and should be refreshed. Phys. Rev. B is a physics-numerics venue (RULES 8.1).",
+          "source_entry": "VP9-tv-hubbard-heisenberg#55 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Liang, Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856",
+          "reported_as": "Author line of the published article: 'Xiao Liang' (sole author; APS citation_author meta tag 'Xiao Liang'; Crossref author 'Liang')",
+          "location": "Title page of Phys. Rev. B 113, 155121 (2026)",
+          "version_read": "published PDF Phys. Rev. B 113, 155121 (2026), doi:10.1103/dqc7-zsvc, sources/journal/prb113-155121.pdf, sha256 310788ff (APS, ETH network; no Supplemental Material linked on the abstract page); arXiv:2507.01856v4 compared (sources/2507.01856v4.pdf): every table cell identical",
+          "conversion": "none",
+          "checked_on": "2026-10-15",
+          "reason": "Every other QMBL reference string starts with the author list; this one has none. The value itself is verified against the journal: Table I, row n = 44/64, U = 4, 8 x 8, PBC, column Ep=0: -1.1833 (per site) x 64 = -75.7312 equals the stored energy; sigma null (no error bar printed; energies 'evaluated with the MC sample number in the magnitude of O(4.5 x 10^4)', Sec. III). Boundary, filling and U agree (N_up = N_dn not stated; the energy is an upper bound on the instance ground state in any S^z sector).",
+          "source_entry": "JP8-j1j2-hubbard-heisenberg#39",
+          "from": "Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856"
+        }
+      ]
+    },
+    {
+      "energy": -75.8144,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 44,
+      "einf": 30.25,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "tensor BF",
+      "method_detail": "direct optimization, 1 Lanczos step",
+      "method_as_published": "Tensor-Backflow + 1 Lanczos step (Ep=1), direct optimization, 8x8 lattice, PBC",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Liang, Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2507.01856 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-1.1846",
+        "note": "Table I row '44/64 8x8' (p.5). | Same as above.",
+        "secondary_of": null
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 45000,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "Energy results achieved by wave-functions before and after a Lanczos step are evaluated with the MC sample number in the magnitude of O(4.5×10^4). [Sec. III] ... (1) With a sample size of O(4.5×10^4), the step size is initially set to 2×10^−3 and then reduced to 2×10^−4. (2) With a sample size of O(4.5×10^4), the step size is initially set to 2×10^−3, the sample size is then increased to O(4.5×10^5) while maintaining the step size, and finally, the step size is reduced to 2×10^−4. ... For lattices larger than 64 sites, both strategies require no more than 2×10^4 optimization steps to achieve full convergence. [Sec. III.A] ... X. Liang thanks Eric J. Walter for resource allocations on the William & Mary Sciclone cluster. The author acknowledges William & Mary Research Computing and the Texas Advanced Computing Center (TACC) at The University of Texas at Austin for providing computational resources that have contributed to the results reported within this paper. Part of numerical results were obtained on the Bridges-2 at Pittsburgh Supercomputing Center through allocation (phy240244). [Sec. V Acknowledgement]",
+        "source": "Sec. III (opening), Sec. III.A Optimization details, Sec. V Acknowledgement, arXiv:2507.01856 (compute pass 2026-09-16)",
+        "scope": "paper",
+        "confidence": "medium",
+        "note": "No device, GPU/CPU count, wall-clock or core-hours stated anywhere (main text, Tables I-VII, Figs. 1-14 captions, Appendices A-D); the acknowledgement names the Sciclone, TACC and Bridges-2 clusters without quantities. samples = order-of-magnitude statement O(4.5×10^4) for energy evaluation (optimization used O(4.5e4) rising to O(4.5e5) in strategy 2; 46,080 samples are quoted for structure factors in App. B / Fig. 8). The \"no more than 2×10^4 steps\" statement is for lattices larger than 64 sites, so iterations is left null here."
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856",
+          "reported_as": "-1.1846 (per site, units of t)",
+          "location": "Table I, row n = 44/64, U = 4, 8x8, PBC, column E_p=1, p. 5 of v4",
+          "version_read": "arXiv:2507.01856v4 (2026-03-26), pypdf layout + plain and a 170-dpi render of pp. 5 and 7; the same cell in v1 (2025-07-02), v2 (2025-07-06), v3 (2025-10-02); journal Phys. Rev. B 113, 155121 (2026) not read (paywalled)",
+          "conversion": "-1.1846 x 64 = -75.8144 (per site x N; stored -75.8144)",
+          "checked_on": "2026-09-29",
+          "reason": "Published as Phys. Rev. B 113, 155121 (2026), doi:10.1103/dqc7-zsvc: Crossref record (api.crossref.org/works/10.1103/dqc7-zsvc: container 'Physical Review B', volume 113, issue 15, article 155121, received 2025-07-07, published 2026-04-10); the arXiv abs page lists the same DOI. This answers metric flag M10 ('preprint older than 12 months ... published since?'): yes. sources/openalex.json still lists the paper as an arXiv preprint (checked 2026-09-16) and should be refreshed. Value, instance and class confirmed from the source: as the E_p=0 row, plus one Lanczos step. No error bar is printed anywhere for Tensor-Backflow energies (O(4.5e4) MC samples; C7), so sigma stays null. No duplicate on the instance (checked data/Hubbard/square_64_P_22_4.json).",
+          "source_entry": "VP9-tv-hubbard-heisenberg#56 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": "Investigating the Fermi-Hubbard model by the tensor-backflow method, arXiv:2507.01856"
+        },
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.1846 (per site, units of t)",
+          "location": "Table I, row n = 44/64, U = 4, 8x8, PBC, column E_p=1, p. 5 of v4",
+          "version_read": "arXiv:2507.01856v4 (2026-03-26), pypdf layout + plain and a 170-dpi render of pp. 5 and 7; the same cell in v1 (2025-07-02), v2 (2025-07-06), v3 (2025-10-02); journal Phys. Rev. B 113, 155121 (2026) not read (paywalled)",
+          "conversion": "-1.1846 x 64 = -75.8144 (per site x N; stored -75.8144)",
+          "checked_on": "2026-09-29",
+          "reason": "Published as Phys. Rev. B 113, 155121 (2026), doi:10.1103/dqc7-zsvc: Crossref record (api.crossref.org/works/10.1103/dqc7-zsvc: container 'Physical Review B', volume 113, issue 15, article 155121, received 2025-07-07, published 2026-04-10); the arXiv abs page lists the same DOI. This answers metric flag M10 ('preprint older than 12 months ... published since?'): yes. sources/openalex.json still lists the paper as an arXiv preprint (checked 2026-09-16) and should be refreshed. Phys. Rev. B is a physics-numerics venue (RULES 8.1).",
+          "source_entry": "VP9-tv-hubbard-heisenberg#57 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Liang, Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856",
+          "reported_as": "Author line of the published article: 'Xiao Liang' (sole author; APS citation_author meta tag 'Xiao Liang'; Crossref author 'Liang')",
+          "location": "Title page of Phys. Rev. B 113, 155121 (2026)",
+          "version_read": "published PDF Phys. Rev. B 113, 155121 (2026), doi:10.1103/dqc7-zsvc, sources/journal/prb113-155121.pdf, sha256 310788ff (APS, ETH network; no Supplemental Material linked on the abstract page); arXiv:2507.01856v4 compared (sources/2507.01856v4.pdf): every table cell identical",
+          "conversion": "none",
+          "checked_on": "2026-10-15",
+          "reason": "Every other QMBL reference string starts with the author list; this one has none. The value itself is verified against the journal: Table I, row n = 44/64, U = 4, 8 x 8, PBC, column Ep=1: -1.1846 (per site) x 64 = -75.8144 equals the stored energy; sigma null (no error bar printed; energies 'evaluated with the MC sample number in the magnitude of O(4.5 x 10^4)', Sec. III). Boundary, filling and U agree (N_up = N_dn not stated; the energy is an upper bound on the instance ground state in any S^z sector).",
+          "source_entry": "JP8-j1j2-hubbard-heisenberg#40",
+          "from": "Investigating the Fermi-Hubbard model by the tensor-backflow method, Phys. Rev. B 113, 155121 (2026), arXiv:2507.01856"
+        }
+      ]
+    },
+    {
+      "energy": -75.78816,
+      "sigma": 0.00448,
+      "energy_variance": 0.3,
+      "dof": 44,
+      "einf": 30.25,
+      "v_score": 0.0011739499047434736,
+      "method": "VAFQMC",
+      "ansatz": null,
+      "method_detail": "N_l = 4",
+      "method_as_published": "VAFQMC (N_l=4)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-09-15",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-15",
+        "method": "source text of arXiv:2308.08594 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "−1.18419(7)",
+        "note": "Table I | same instance as above | variance reported as 0.3, not stored: convention not verified",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 6, 013237 (2024), sources/journal/prresearch6-013237.pdf, sha256 6fb243ee; compared arXiv:2308.08594v2 (sources/arxiv/2308.08594v2.pdf, sha256 236ccded): Table I identical cell for cell; pypdf layout mode unless noted",
+          "location": "Table I (p. 013237-4), column 8 x 8, n = 0.6875, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "reported_as": "-1.18419(7) (per site, units of t); sigma^2_VAFQMC = 0.3(3)",
+          "conversion": "-1.18419 x 64 = -75.78816; sigma 0.00007 x 64 = 0.00448; variance stored as printed central value 0.3 (caption: sigma^2 = <H^2> - <H>^2, i.e. total Var(H); the main text's 'energy variance per site (<H^2>-<H>^2)/N of less than 1' disagrees with its own caption, unchanged from arXiv v2)",
+          "note": "VAFQMC N_l = 4 (caption), energy measured on ~1e6 fresh samples after optimisation; variational. Fully periodic square lattice (Table I caption 'on a PBC square Hubbard model'); Nf = 22 per spin gives n = 0.68750; U = 4, t' = 0; H = -t sum c^dag c + h.c. + U sum n_up n_dn (Eq. 2), no constant shift. Journal and arXiv v2 values identical. No duplicate on the instance.",
+          "source_entry": "JP10-hubbard-heisenberg#2"
+        }
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 189000,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": 180,
+        "reported_as": "Our implementation utilizes Jax [29] to perform automatic differentiation and sampling, alongside the Optax package [30] for optimization. (...) Optimization generally uses around 180 optimization steps with varying and decaying step size (see appendix); gradients are accumulated with 189,000 samples and parameters are updated using a random step with the computed sign [11]. || After optimization, parameters are selected based on the lowest observed average energy. Using this parameter set, observables such as the local energy and electron occupation are measured with approximately 10^6 samples with a thermalization of 10^3 sweeps. || Most of these parameters are in T_l^sigma, with O(N_l * N^2) parameters. || The step sizes during the first 79 steps of optimization is 0.01 and then is lowered to 0.001 for the remaining 100 steps. The optimal point is selected by the lowest energy during the optimization, normally somewhere after the first 80 steps. Optimization was performed with 126 independent walkers contributing to the total sample collection, while the additional measurement of the optimized parameters used 120 walkers. Each measurement was collected after N * N_l Metropolis updates and values reported in the main text were averaged over walkers and a 1000 sweep thermalization time was used. (...) Variance measurement was performed with an additional 10x samples.",
+        "source": "Sec. II A Implementation Details; Sec. II (parameter scaling); Appendix A Further Computational Details, arXiv:2308.08594 (compute pass 2026-09-16) (compute pass 2026-09-24)",
+        "scope": "paper",
+        "confidence": "medium",
+        "note": "Blanket statements for all VAFQMC (N_l = 4) results; nothing is given per system size. samples = the \"approximately 10^6 samples\" used for the final energy measurement; gradients during optimization used 189,000 samples per step; 126 walkers (optimization) / 120 walkers (measurement); 1000-sweep thermalization; variance measured with 10x more samples. iterations = \"around 180 optimization steps\" (79 at step size 0.01 + 100 at 0.001 per Appendix A). Parameter count not stated, only the scaling O(N_l * N^2), dominated by the T_l^sigma hopping matrices. No hardware, GPU/CPU-hours or wall-clock stated anywhere (JAX + Optax implementation; affiliation Flatiron Institute, no machine named). || route2b-pass 2026-09-24: Parameters: only the scaling is stated (\"Most of these parameters are in T_l^sigma, with O(N_l * N^2) parameters\"; alpha = {lambda_i, tau_l^sigma, t_l^sigma_ij}, T_l not Hermitian). Not countable: whether T_l^sigma is a dense N x N matrix, whether lambda_i is per slice, and whether |phi_0> is optimised are not stated. Searched: arXiv v2 (= PRR 6, 013237 text, Sections II-III, Appendices A-B), GitHub (no code by the authors; icf/vafqmc_afqmc is unrelated). DISAGREEMENT with the stored samples: the paper states \"gradients are accumulated with 189,000 samples\" per optimisation step; the stored samples = 1e6 is the post-optimisation measurement (\"measured with approximately 10^6 samples\"). Kept as stored; per DATA.md (samples per optimisation step) the value should be 189,000. VAFQMC is not a network: a cost model needs N_l = 4 slices, the k = 3 product formula for exp(T), the O(N_l N^3) per-sample cost, 126 walkers x N N_l Metropolis updates per measurement, 189,000 samples x 180 steps. || Ruling 2026-09-24: samples = 189000 per optimisation step as the quoted sentence states; the stored 1e6 was the measurement count."
+      },
+      "error_metrics": {
+        "fields": [
+          "energy_variance"
+        ],
+        "measured_by": "authors",
+        "checked_on": "2026-09-16",
+        "source": "arXiv:2308.08594v2 Table I, row sigma^2_VAFQMC (printed in the paper; the first reading took only the energy row)",
+        "source_file": "sources/2308.08594-table1.json",
+        "reported_as": "\"8x8 n=0.6875 U=4\": \"0.3(3)\"",
+        "conversion": "var_as_stored",
+        "note": "Printed 0.3(3), stored as the central value; the error on the variance is not carried. The caption defines sigma^2 = <H^2> - <H>^2, and the VMC variances in the same table equal VarBench's stored values for those rows, so the numbers are already in the stored convention (the main text's \"per site\" wording disagrees with its own table)."
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.18419(7) (E_VAFQMC/N, units of t); sigma^2_VAFQMC = 0.3(3)",
+          "location": "Table I, column 8 x 8, n = 0.6875, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.18419 x 64 = -75.78816; sigma 0.00007 x 64 = 0.00448; energy_variance 0.3(3) stored as its central value (total Var(H), see card C7); all equal to the stored values",
+          "checked_on": "2026-09-29",
+          "reason": "arXiv:2308.08594 is published: the abs page (fetched 2026-09-29) gives journal reference 'Phys. Rev. Research 6, 013237 (2024)', DOI 10.1103/PhysRevResearch.6.013237. Answers the M10 flag. Value, sigma, variance, lattice (PBC 8 x 8), Nf = 22 per spin, U, t' = 0 and bound_type variational (fresh 1e6-sample measurement of the optimized state, not an extrapolation) all agree; record row read hardest, own computation ('this work').",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#15 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Levy, Morales & Zhang, Automatic Order Detection and Restoration Through Systematically Improvable Variational Wave Functions, Phys. Rev. Research 6, 013237 (2024), arXiv:2308.08594",
+          "reported_as": "-1.18419(7) (E_VAFQMC/N, units of t); sigma^2_VAFQMC = 0.3(3)",
+          "location": "Table I, column 8 x 8, n = 0.6875, U = 4, row E_VAFQMC/N and row sigma^2_VAFQMC",
+          "version_read": "arXiv:2308.08594v2 (9 Feb 2024, 'Revised version'; Phys. Rev. Research 6, 013237 (2024) per the arXiv abs page): PDF pypdf layout (sources/vp12_2308.08594v2.layout.txt) and arXiv HTML v2 parsed with node (sources/vp12_2308.08594v2.html), which agree cell for cell; v1 PDF also read (sources/vp12_2308.08594v1.layout.txt). Journal PDF not compared (journals.aps.org 403)",
+          "conversion": "-1.18419 x 64 = -75.78816; sigma 0.00007 x 64 = 0.00448; energy_variance 0.3(3) stored as its central value (total Var(H), see card C7); all equal to the stored values",
+          "checked_on": "2026-09-29",
+          "reason": "The stored reference is the bare arXiv id; the row should name the authors, title and venue (the paper is Phys. Rev. Research 6, 013237 (2024)). The new string still contains 'arXiv:2308.08594', so the loader's duplicate check keeps skipping the second copies of these rows (sweep-rows-2026-09-15.json lines 6034-6254, 'VAFQMC (Nl=4)').",
+          "source_entry": "VP12-heisenberg-j1j2-hubbard#16 (qmbl-verify 2026-09-29; skeptic upheld)",
+          "from": "arXiv:2308.08594"
+        }
+      ]
+    },
+    {
+      "energy": -75.8912,
+      "sigma": 0.00128,
+      "energy_variance": null,
+      "dof": 44,
+      "einf": 30.25,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": "UHF",
+      "method_detail": "",
+      "method_as_published": "CP/UHF",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Shi & Zhang, Symmetry in auxiliary-field quantum Monte Carlo calculations, Phys. Rev. B 88, 125132 (2013), arXiv:1307.2147",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-30",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-30",
+        "method": "source text of arXiv:1307.2147 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading; convention re-read 2026-11-29: implied",
+        "reported_as": "-1.18580(2)",
+        "note": "T II 8x8 (22,22) | implied: Table II caption: \"Energy per site in some open-shell Hubbard square lattices at U = 4. The symmetry of the ground state, S2 = 0, Kx = Ky = 0, is preserved in the trial wave function used in CP/SYM and RC/SYM.\" Sec. II: \"Here L is the number of lattice sites ... set t = 1.\" Fig. 4 caption: \"The syst (Table II caption and rows; Sec. II; Fig. 4 caption); Normalisation is printed (caption: energy per site). Boundary is implied: the caption states the ground-state symmetry as Kx = Ky = 0 (a crystal-momentum label, meaningful only on a translation-invariant torus) for the L x L supercells, and the same paper describes its 8x8 supercell as periodic; no ",
+        "secondary_of": null
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.18580(2)",
+          "location": "Table II (journal p. 125132-10; arXiv v3 p. 12), row 8 x 8 (22, 22), column CP/UHF",
+          "version_read": "Phys. Rev. B 88, 125132 (2013) publisher PDF (journals.aps.org, fetched 2026-12-01) and arXiv:1307.2147v1, v2, v3 PDFs, all pypdf layout + plain mode; Tables I and II identical in all four (v2 and v3 text identical)",
+          "conversion": "-1.1858 x 64 = -75.8912; sigma 0.00002 x 64 = 0.00128",
+          "checked_on": "2026-12-01",
+          "reason": "Published: Phys. Rev. B 88, 125132 (2013), DOI 10.1103/PhysRevB.88.125132 (arXiv abs page journal-ref 'Phys. Rev. B 88, 125132 (2013)'; Crossref title 'Symmetry in auxiliary-field quantum Monte Carlo calculations', authors Hao Shi, Shiwei Zhang, issued 2013-09-23). The publisher PDF was read. Value check passed: printed -1.18580(2) per site (E/L, t = 1) in all four versions; -1.1858 x 64 = -75.8912; sigma 0.00002 x 64 = 0.00128; stored energy -75.8912, sigma 0.00128. 8 x 8, N_up = N_dn = 22, U = 4, t = 1, Eq. 1 without constant shift; boundary periodic as implied (ground-state label Kx = Ky = 0 needs a translation-invariant cluster; the paper's other 8 x 8 runs are 'the periodic 8 x 8 supercell', Fig. 4 caption and Sec. III A); no twist stated for Table II. Bound type projected: constrained-path AFQMC, mixed estimate Eq. 16, 'the mixed estimate in Eq. (16) is not variational' (Sec. II B). Method string matches the column header. Own computation.",
+          "source_entry": "RP1-arxiv-1307-2147#78",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Shi & Zhang, Symmetry in auxiliary-field quantum Monte Carlo calculations, Phys. Rev. B 88, 125132 (2013), arXiv:1307.2147",
+          "reported_as": "-1.18580(2)",
+          "location": "Table II (journal p. 125132-10; arXiv v3 p. 12), row 8 x 8 (22, 22), column CP/UHF",
+          "version_read": "Phys. Rev. B 88, 125132 (2013) publisher PDF (journals.aps.org, fetched 2026-12-01) and arXiv:1307.2147v1, v2, v3 PDFs, all pypdf layout + plain mode; Tables I and II identical in all four (v2 and v3 text identical)",
+          "conversion": "-1.1858 x 64 = -75.8912; sigma 0.00002 x 64 = 0.00128",
+          "checked_on": "2026-12-01",
+          "reason": "The bare arXiv id omits the journal version; format as the 2026-11-29 journal-reference corrections (authors, title, journal, arXiv id). Title, authors and venue from Crossref 10.1103/PhysRevB.88.125132 (2026-12-01). The instances' VarBench rows already cite the same paper by its APS link.",
+          "source_entry": "RP1-arxiv-1307-2147#79",
+          "from": "arXiv:1307.2147"
+        }
+      ]
+    },
+    {
+      "energy": -75.95072,
+      "sigma": 0.00128,
+      "energy_variance": null,
+      "dof": 44,
+      "einf": 30.25,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": "S² and K of the ground state",
+      "method_detail": "",
+      "method_as_published": "CP/SYM",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Shi & Zhang, Symmetry in auxiliary-field quantum Monte Carlo calculations, Phys. Rev. B 88, 125132 (2013), arXiv:1307.2147",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-30",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-30",
+        "method": "source text of arXiv:1307.2147 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading; convention re-read 2026-11-29: implied",
+        "reported_as": "-1.18673(2)",
+        "note": "T II 8x8 (22,22) | implied: Table II caption: \"Energy per site in some open-shell Hubbard square lattices at U = 4. The symmetry of the ground state, S2 = 0, Kx = Ky = 0, is preserved in the trial wave function used in CP/SYM and RC/SYM.\" Sec. II: \"Here L is the number of lattice sites ... set t = 1.\" Fig. 4 caption: \"The syst (Table II caption and rows; Sec. II; Fig. 4 caption); Normalisation is printed (caption: energy per site). Boundary is implied: the caption states the ground-state symmetry as Kx = Ky = 0 (a crystal-momentum label, meaningful only on a translation-invariant torus) for the L x L supercells, and the same paper describes its 8x8 supercell as periodic; no ",
+        "secondary_of": null
+      },
+      "defect": {
+        "flag": "source-says-biased",
+        "finding": "The source places this CP/SYM energy 0.00093 per site (4.6 combined sigma) below its own RC/SYM -1.1858(2), which it calls 'essentially exact ground-state energies', and says CP/UHF is 'even closer to the exact answer than the CP/SYM'. RULES.md 6.2 withholds a projected row more than 2 sigma below an exact row, but here the reference value is itself classed projected, so no automatic flag fires. Ruled 2026-12-01: listed, not a best of its class.",
+        "source_entry": "RP1-arxiv-1307-2147#82 (qmbl-verify 2026-11-30)"
+      },
+      "corrections": [
+        {
+          "field": "peer_reviewed",
+          "to": true,
+          "reported_as": "-1.18673(2)",
+          "location": "Table II (journal p. 125132-10; arXiv v3 p. 12), row 8 x 8 (22, 22), column CP/SYM",
+          "version_read": "Phys. Rev. B 88, 125132 (2013) publisher PDF (journals.aps.org, fetched 2026-12-01) and arXiv:1307.2147v1, v2, v3 PDFs, all pypdf layout + plain mode; Tables I and II identical in all four (v2 and v3 text identical)",
+          "conversion": "-1.18673 x 64 = -75.95072; sigma 0.00002 x 64 = 0.00128",
+          "checked_on": "2026-12-01",
+          "reason": "Published: Phys. Rev. B 88, 125132 (2013), DOI 10.1103/PhysRevB.88.125132 (arXiv abs page journal-ref 'Phys. Rev. B 88, 125132 (2013)'; Crossref title 'Symmetry in auxiliary-field quantum Monte Carlo calculations', authors Hao Shi, Shiwei Zhang, issued 2013-09-23). The publisher PDF was read. Value check passed: printed -1.18673(2) per site (E/L, t = 1) in all four versions; -1.18673 x 64 = -75.95072; sigma 0.00002 x 64 = 0.00128; stored energy -75.95072, sigma 0.00128. 8 x 8, N_up = N_dn = 22, U = 4, t = 1, Eq. 1 without constant shift; boundary periodic as implied (ground-state label Kx = Ky = 0 needs a translation-invariant cluster; the paper's other 8 x 8 runs are 'the periodic 8 x 8 supercell', Fig. 4 caption and Sec. III A); no twist stated for Table II. Bound type projected: constrained-path AFQMC, mixed estimate Eq. 16, 'the mixed estimate in Eq. (16) is not variational' (Sec. II B). Method string matches the column header. Own computation.",
+          "source_entry": "RP1-arxiv-1307-2147#80",
+          "from": false
+        },
+        {
+          "field": "reference",
+          "to": "Shi & Zhang, Symmetry in auxiliary-field quantum Monte Carlo calculations, Phys. Rev. B 88, 125132 (2013), arXiv:1307.2147",
+          "reported_as": "-1.18673(2)",
+          "location": "Table II (journal p. 125132-10; arXiv v3 p. 12), row 8 x 8 (22, 22), column CP/SYM",
+          "version_read": "Phys. Rev. B 88, 125132 (2013) publisher PDF (journals.aps.org, fetched 2026-12-01) and arXiv:1307.2147v1, v2, v3 PDFs, all pypdf layout + plain mode; Tables I and II identical in all four (v2 and v3 text identical)",
+          "conversion": "-1.18673 x 64 = -75.95072; sigma 0.00002 x 64 = 0.00128",
+          "checked_on": "2026-12-01",
+          "reason": "The bare arXiv id omits the journal version; format as the 2026-11-29 journal-reference corrections (authors, title, journal, arXiv id). Title, authors and venue from Crossref 10.1103/PhysRevB.88.125132 (2026-12-01). The instances' VarBench rows already cite the same paper by its APS link.",
+          "source_entry": "RP1-arxiv-1307-2147#81",
+          "from": "arXiv:1307.2147"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "checked_on": "2026-09-15",
+      "method": "table harvest of cached arXiv sources (match_tables.mjs --all), every matched paper read for this instance",
+      "screened": [
+        "arXiv:2502.17144",
+        "arXiv:2507.01856",
+        "arXiv:2507.10705",
+        "arXiv:2511.12551",
+        "arXiv:2606.00924",
+        "arXiv:2607.00398"
+      ],
+      "found": 1,
+      "note": "Only papers whose tables matched the instance by size were read; not a citation screen. Energies from: arXiv:2507.01856."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the Hubbard-square instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 26,
+      "found": 0,
+      "note": "53 citing works, 53 on arXiv, 53 fetched; 26 read in full, 27 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    }
+  ]
+}

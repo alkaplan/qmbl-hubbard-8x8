@@ -1,0 +1,3 @@
+# The state imports only numpy and jax (ls_host.py, pf_state.py), so nothing beyond the verifier's own
+# requirements.txt and its GPU plugin jax[cuda12]==0.8.3 on a CUDA 12 host. The scored image also carried
+# cupy-cuda12x and nvidia-cublas-cu12, which this state does not use.

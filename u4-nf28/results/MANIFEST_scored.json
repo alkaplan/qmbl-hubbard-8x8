@@ -1,0 +1,9 @@
+{"instance": "Hubbard/square_64_P_14_4", "record": "none (no variational row; first state)",
+ "state": "NeuralHubbard Pfaffian backflow, c4v:B2:+1 projected (16 images), 217-step B2 continuation (qmbl-neuralhubbard /sq64u4n28_pf_b2/params.eqx) of the 600-step unprojected warm start /sq64u4n28_pf_warm; sector screen B2+ 0.38, A2+ 0.21, E 0.33, B1 0.08; dumped by sq_tools.py dump",
+ "clean_eval": "-1.071513(19) per site, 65536 samples (eval_e.py)",
+ "timing": "capped first-sampler score seed 99: 8192 samples in 5.9 min -> ~1.6 h per 131072",
+ "verifier_commit": "d5127395347b61d7900e420af5a0549d2fcf1c82",
+ "code": "ls_host.py + pf_state.py from alkaplan/qmbl-hubbard @ 20f8084 (neuralhubbard/)",
+ "cmd": "PF_CONV=matmul PF_PFAFF=shrink PF_CHUNK=1024 PF_MIN_CHUNK=64 python -u op_verify.py score --instance-file inst.json --state python:ls_host.py:build --params state.npz --seed SEED --max-hours 4 --out out/score_SEED.json",
+ "second": "not used: no projected row lies above the state",
+ "sha256": {"state.npz": "b8a0992b7bb0fdbf8e742ff98ee7593f23814d140254ee1d227814d3f3317fc7", "ls_host.py": "daf7819f790d24f34c9ab2aa49eeb60134e7eac35339c7d2afb53bec8d731162", "pf_state.py": "8c363b51813fb9e0a26df50eb255c58518a0bcafa8ae9f163a3025aeafc1686f", "inst.json": "7212d5a15e05f5aaee99fd01e898824bcfc62fb035f2f9ed7e7a21d6131f5e3c", "op_verify.py": "388b66f79d6b25e596f4104886c67569605ea90056e7f2818ede343e091e515f"}}
