@@ -38,8 +38,8 @@ itself is `pf_state.py`).
 | seed 2, `--second` (128 chains) | -1.13073820(2.26e-5) | -72.36725(145) | qualified, warn (tails) |
 | `combine` | **-1.13073720(1.58e-5)** | **-72.36718(101)** | verified, claim_ready, new_record |
 
-The best variational energy on QMBL is VAFQMC -1.13048(8)/site. The combined value is 0.000228/site (0.0146 total)
-lower: 2.8 sigma including the reference's error, 14 sigma on our error alone. The seeds agree to 0.06 sigma. The
+The best variational energy on QMBL is VAFQMC -1.13048(8)/site. The combined value is 0.000257/site (0.0165 total)
+lower: 3.15 sigma including the reference's error, 16.3 sigma on our error alone. The seeds agree to 0.06 sigma. The
 projected FN-GFMC row (-1.12840) lies above this energy, so the second measurement uses `--second`, as the entry
 rule requires.
 

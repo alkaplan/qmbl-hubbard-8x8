@@ -1,1 +1,1 @@
-Hubbard/square_64_P_25_4: NeuralHubbard Pfaffian backflow + one Lanczos step (Devin), -1.1307372(16)/site
+Hubbard/square_64_P_25_4: NeuralHubbard Pfaffian backflow + one Lanczos step (Devin), -1.130737(16)/site

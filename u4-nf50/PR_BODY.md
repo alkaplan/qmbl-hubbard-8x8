@@ -20,7 +20,7 @@ state_hash `2befe0c159cdf938` on both):
 | `combine` | **-1.13073720 ± 0.0000158** | **-72.36718 ± 0.00101** | verified, claim_ready, new_record; agreement 0.06 sigma |
 
 **Margin.** The live best variational value is VAFQMC -1.13048 ± 0.00008/site. The combined value is
-0.000228/site (0.0146 total) lower: **2.8 sigma** including the reference's error. The projected FN-GFMC row
+0.000257/site (0.0165 total) lower: **3.15 sigma** including the reference's error. The projected FN-GFMC row
 (-1.12840) lies above this energy, so the second measurement used `--second`.
 
 **Gate warnings, stated plainly.**
@@ -28,7 +28,7 @@ state_hash `2befe0c159cdf938` on both):
   level of 3 (the gate only warns). Above 2 the variance is finite, but each seed's sigma is less reliable than with
   a light tail. The two seeds, with different samplers and local-energy code, agree to 0.06 sigma.
 - Every other gate passes on both seeds, including thermalisation on the second sampler (Geweke z +1.53, halves
-  z +0.88). Burn-in was the verifier's 256 sweeps per chain.
+  z +0.88). The verifier requested 256 burn-in sweeps per chain; see [issue #2](https://github.com/quantum-many-body-leaderboard/verifier/issues/2) about effective burn-in.
 - QMBL's re-measurement draws its own seeds, so its numbers will differ within these errors.
 
 **Verifier environment and what QMBL's re-run needs.**

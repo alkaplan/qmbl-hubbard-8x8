@@ -26,7 +26,7 @@ The projected FN-GFMC row (-1.00864) lies above this energy, so the second measu
 - **tails (warn) on both seeds:** Hill tail index 2.41 (seed 1) and 2.77 (seed 2), below the gate's pass level of
   3 (the gate only warns). Above 2 the variance is finite, but each seed's sigma is less reliable than with a light
   tail. The two seeds, with different samplers and local-energy code, agree to 0.10 sigma.
-- Every other gate passes on both seeds. Burn-in was the verifier's 256 sweeps per chain.
+- Every other gate passes on both seeds. The verifier requested 256 burn-in sweeps per chain; see [issue #2](https://github.com/quantum-many-body-leaderboard/verifier/issues/2) about effective burn-in.
 - QMBL's re-measurement draws its own seeds, so its numbers will differ within these errors.
 
 **Verifier environment and what QMBL's re-run needs.**
